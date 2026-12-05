@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>La fourmilière</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a curious kitchen-table experiment
+   IDEA un coin de terre vu de dessus : les fourmis cherchent, trouvent, et tracent des routes avec leurs odeurs
+   PICTURE the soil canvas: blue trails "vers le nid", amber trails "vers la nourriture", ants as dark dots
+   COLOUR earth #c8b48a, nest dark #4a3524, home trail blue #3c6fb4, food trail amber #e08a1e, crumbs cream
+   TYPE Fredoka + Nunito Sans
+   LAYOUT header row with tools and counters, canvas fills the rest */
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+:root{color-scheme:light dark;--bg:light-dark(#efe7d6,#1d1a15);--ink:light-dark(#2d2418,#efe6d4);--muted:light-dark(#6c5f4b,#ab9f88);--line:light-dark(#cdbd9d,#4b4234);--acc:#e08a1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{font:600 clamp(26px,3.6vw,36px)/1.05 Fredoka,sans-serif;margin:0}
+.sub{color:var(--muted);font-size:15px;margin:0;flex:1 1 260px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:700 14px 'Nunito Sans',sans-serif;border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{font-weight:700;font-variant-numeric:tabular-nums}
+.cnt b{color:var(--acc)}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.box{position:relative;flex:1;min-height:300px;margin:0 max(4vw,16px) max(14px,env(safe-area-inset-bottom,0px));border-radius:12px;overflow:hidden;background:#c8b48a}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#g{image-rendering:auto}
+</style>
+<header><h1>La fourmilière</h1><p class="sub">Aucune fourmi ne connaît le chemin. Chacune suit l'odeur des autres (et un vague sens de l'orientation pour rentrer), et les routes se dessinent toutes seules.</p>
+<div class="tools"><button id="t-food" aria-pressed="true">Poser des miettes</button><button id="t-wall" aria-pressed="false">Poser des cailloux</button><button id="rs">Recommencer</button><span class="cnt">Réserve <b id="st">0</b></span></div>
+<div class="legend"><span><i style="background:#3c6fb4"></i>odeur du nid</span><span><i style="background:#e08a1e"></i>odeur de nourriture</span></div></header>
+<div class="box" id="box"><canvas id="g"></canvas><canvas id="a"></canvas></div>
+<script>
+{
+const box=document.getElementById('box'),gc=document.getElementById('g'),ac=document.getElementById('a'),gx=gc.getContext('2d'),ax=ac.getContext('2d');
+const CS=4;let GW,GH,W,H,home,food,crumbs,wall,img,ants=[],nest,store=0,tool='food';
+function init(){W=box.clientWidth;H=box.clientHeight;const d=devicePixelRatio||1;ac.width=W*d;ac.height=H*d;ax.setTransform(d,0,0,d,0,0);
+ GW=Math.ceil(W/CS);GH=Math.ceil(H/CS);gc.width=GW;gc.height=GH;img=gx.createImageData(GW,GH);
+ home=new Float32Array(GW*GH);food=new Float32Array(GW*GH);crumbs=new Uint8Array(GW*GH);wall=new Uint8Array(GW*GH);
+ nest={x:W*.22,y:H*.55};store=0;ants=Array.from({length:Math.min(420,Math.round(W*H/1800))},()=>({x:nest.x,y:nest.y,a:Math.random()*6.28,c:0}));
+ pile(W*.78,H*.3,26);pile(W*.68,H*.8,20);
+ for(let i=0;i<14;i++)stone(W*.47+Math.sin(i*.5)*10,H*.25+i*CS*3,12)}
+const idx=(px,py)=>{const i=px/CS|0,j=py/CS|0;return(i<0||j<0||i>=GW||j>=GH)?-1:j*GW+i};
+function pile(px,py,r){for(let y=-r;y<=r;y+=CS)for(let x=-r;x<=r;x+=CS)if(x*x+y*y<r*r){const k=idx(px+x,py+y);if(k>=0&&!wall[k])crumbs[k]=Math.min(255,crumbs[k]+6)}}
+function stone(px,py,r){for(let y=-r;y<=r;y+=CS)for(let x=-r;x<=r;x+=CS)if(x*x+y*y<r*r){const k=idx(px+x,py+y);if(k>=0){wall[k]=1;crumbs[k]=0}}}
+function sense(ant,off,field){const d=14,a=ant.a+off,k=idx(ant.x+Math.cos(a)*d,ant.y+Math.sin(a)*d);if(k<0||wall[k])return -1;return field[k]+(ant.c?0:crumbs[k]*5)}
+function step(){
+ for(let k=0;k<home.length;k++){home[k]*=.985;food[k]*=.985}
+ for(const t of ants){
+  const field=t.c?home:food,L=sense(t,-.5,field),C=sense(t,0,field),Rr=sense(t,.5,field);
+  if(C<L&&C<Rr)t.a+=(L>Rr?-.35:.35);else if(L>C)t.a-=.25;else if(Rr>C)t.a+=.25;
+  t.a+=(Math.random()-.5)*.5;
+  if(t.c){const dx=nest.x-t.x,dy=nest.y-t.y,dd=Math.hypot(dx,dy),want=Math.atan2(dy,dx);let df=((want-t.a)%6.2832+9.4248)%6.2832-3.1416;if(dd<70)t.a=want;else t.a+=df*.04}
+  const nx=t.x+Math.cos(t.a)*1.6,ny=t.y+Math.sin(t.a)*1.6,k=idx(nx,ny);
+  if(k<0||wall[k]){t.a+=Math.PI*(0.6+Math.random()*.8);continue}
+  t.x=nx;t.y=ny;
+  if(t.c){food[k]=Math.min(1,food[k]+.12*t.s);t.s*=.996;if(Math.hypot(t.x-nest.x,t.y-nest.y)<12){t.c=0;store++;t.a+=Math.PI;t.s=1}}
+  else{home[k]=Math.min(1,home[k]+.12*(t.s??1));t.s=(t.s??1)*.996;if(crumbs[k]){crumbs[k]--;t.c=1;t.a+=Math.PI;t.s=1}}
+  if(!t.c&&Math.hypot(t.x-nest.x,t.y-nest.y)<12)t.s=1}}
+function draw(){const D=img.data;for(let k=0;k<home.length;k++){const j=k*4;let r=200,g=180,b=138;
+ if(wall[k]){r=120;g=112;b=104}else if(crumbs[k]){r=248;g=238;b=210}else{const h=Math.min(1,home[k]*1.4),f=Math.min(1,food[k]*1.4);r=r*(1-h*.7)+60*h*.7;g=g*(1-h*.7)+111*h*.7;b=b*(1-h*.7)+180*h*.7;r=r*(1-f*.8)+224*f*.8;g=g*(1-f*.8)+138*f*.8;b=b*(1-f*.8)+30*f*.8}
+ D[j]=r;D[j+1]=g;D[j+2]=b;D[j+3]=255}gx.putImageData(img,0,0);
+ ax.clearRect(0,0,W,H);ax.fillStyle='#4a3524';ax.beginPath();ax.arc(nest.x,nest.y,16,0,7);ax.fill();ax.fillStyle='#2a1d12';ax.beginPath();ax.arc(nest.x,nest.y,7,0,7);ax.fill();
+ for(const t of ants){ax.fillStyle=t.c?'#fff3d6':'#1d140c';ax.save();ax.translate(t.x,t.y);ax.rotate(t.a);ax.fillStyle='#1d140c';ax.fillRect(-2.5,-1.1,5,2.2);if(t.c){ax.fillStyle='#fff3d6';ax.fillRect(2.5,-1.2,2.4,2.4)}ax.restore()}
+ document.getElementById('st').textContent=store+' miettes'}
+let down=false;const at=e=>{const r=ac.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;tool=='food'?pile(px,py,14):stone(px,py,10)};
+ac.addEventListener('pointerdown',e=>{down=true;ac.setPointerCapture(e.pointerId);at(e)});ac.addEventListener('pointermove',e=>{if(down)at(e)});ac.addEventListener('pointerup',()=>down=false);
+['food','wall'].forEach(t=>document.getElementById('t-'+t).onclick=()=>{tool=t;['food','wall'].forEach(u=>document.getElementById('t-'+u).setAttribute('aria-pressed',u==t))});
+document.getElementById('rs').onclick=init;
+function loop(){step();step();draw();requestAnimationFrame(loop)}
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(init,150)}).observe(box);init();for(let i=0;i<500;i++)step();loop();
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

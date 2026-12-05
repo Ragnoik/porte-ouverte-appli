@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Carnet de nuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and literary
+   IDEA un carnet posé sous la lampe : chaque page est un poème, chaque mot se rature et se réécrit
+   PICTURE the notebook page itself, large, with the poem in ink
+   COLOUR ink-blue night ground, warm paper, blue-black ink, one vermilion for the struck word
+   TYPE Cormorant Garamond + Karla
+   LAYOUT title line, then the page centred, buttons under it; phone: page full width */
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#20324a,#0d1522);--paper:light-dark(#fbf6ea,#f3ecda);--ink:#1d2a44;--red:#c8432b;--soft:#e9e2cf;--fg:#eef1f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3b5374 0%,var(--bg) 60%);background-color:var(--bg);color:var(--fg);font:16px/1.55 Karla,system-ui,sans-serif;min-height:100vh}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:860px;margin:0 auto}
+h1{font:600 clamp(34px,5vw,48px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:0 0 4px}
+.sub{margin:0 0 22px;color:#c9d3e2}
+.page{position:relative;background:var(--paper);color:var(--ink);border-radius:4px 10px 10px 4px;padding:clamp(28px,6vw,60px) clamp(24px,7vw,72px);box-shadow:0 1px 0 #d8cfb8,0 2px 0 #e9e1cc,0 3px 0 #d0c6ad,0 20px 40px -20px rgba(0,0,0,.6);min-height:420px}
+.page::before{content:'';position:absolute;left:clamp(14px,4vw,40px);top:0;bottom:0;border-left:1.5px solid rgba(200,67,43,.35)}
+.title{font:italic 500 clamp(24px,3.4vw,30px)/1.2 'Cormorant Garamond',serif;margin:0 0 16px}
+.poem{font:500 clamp(20px,2.8vw,25px)/38px 'Cormorant Garamond',serif;margin:0}
+.poem p{margin:0}
+.poem .gap{height:38px}
+.w{cursor:pointer;border-radius:3px;transition:background .2s}
+.w:hover{background:rgba(200,67,43,.12)}
+.w.new{animation:ink 1.2s ease-out}
+@keyframes ink{from{color:var(--red);filter:blur(1.5px)}to{color:var(--ink);filter:none}}
+.date{margin-top:22px;font:italic 500 17px 'Cormorant Garamond',serif;color:#6b6450;text-align:right}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+button{font:700 15px Karla,sans-serif;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;border:1.5px solid #c9d3e2;background:transparent;color:var(--fg)}
+button.main{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+button:hover{border-color:#fff}
+.hint{color:#aebbd0;font-size:14px;margin-left:auto}
+.kept{margin-top:28px}
+.kept h2{font:600 24px/1.1 'Cormorant Garamond',serif;margin:0 0 10px}
+.kept ol{margin:0;padding-left:20px;color:#d4dbe7}
+.kept li{margin-bottom:6px;cursor:pointer}
+.kept li:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.w.new{animation:none}}
+@media(max-width:600px){.hint{margin-left:0;width:100%}}
+</style>
+<div class="band">
+<h1>Carnet de nuit</h1>
+<p class="sub">Un poème s'écrit à chaque page. Touche un mot pour le raturer, il en viendra un autre.</p>
+<article class="page" id="page"><p class="title" id="ti"></p><div class="poem" id="po"></div><p class="date" id="dt"></p></article>
+<div class="bar"><button class="main" id="nx">Tourner la page</button><button id="kp">Garder ce poème</button><span class="hint">Touche « Espace » pour tourner la page</span></div>
+<section class="kept" id="kept" hidden><h2>Pages gardées</h2><ol id="kl"></ol></section>
+</div>
+<script>
+{
+// noms : [mot, genre, commence par voyelle]
+const N={
+ nuit:[['lune','f'],['lampe','f'],['fenêtre','f'],['horloge','f'],['rivière','f'],['ombre','f'],['neige','f'],['chouette','f'],['étoile','f'],['ville','f'],['mémoire','f'],['pluie','f'],['main','f'],['porte','f'],['voix','f'],['route','f']],
+ m:[['silence','m'],['jardin','m'],['toit','m'],['fleuve','m'],['chat','m'],['vent','m'],['phare','m'],['quai','m'],['nuage','m'],['murmure','m'],['escalier','m'],['train','m'],['lit','m'],['sommeil','m'],['verger','m'],['réverbère','m']]};
+const NOUNS=[...N.nuit,...N.m];
+const ADJ=[['bleu','bleue'],['lent','lente'],['tiède','tiède'],['ancien','ancienne'],['perdu','perdue'],['doux','douce'],['immobile','immobile'],['léger','légère'],['endormi','endormie'],['pâle','pâle'],['secret','secrète'],['tranquille','tranquille'],['ouvert','ouverte'],['minuscule','minuscule'],['dernier','dernière'],['lointain','lointaine']];
+const VERB=['respire','attend','s’efface','veille','se souvient','dérive','frissonne','s’allume','penche','chante tout bas','se tait','tourne lentement','recommence','écoute'];
+const PREP=['sous','près de','au bord de','derrière','contre','au fond de','au-dessus de','entre les bras de'];
+const ADV=['encore','sans bruit','à peine','pour toi','doucement','jusqu’au matin','comme avant','un peu'];
+const OBJV=['garde','cherche','dessine','oublie','attend','berce','raconte','ramène'];
+const voy=w=>/^[aeiouyéèêâîôûh]/i.test(w);
+const R=a=>a[Math.random()*a.length|0];
+// tokens: {t:'text'} or {k:'noun'|'adj'|'verb'|...,v:value,ref}
+const art=(n,def)=>def?(voy(n[0])?'l’':n[1]=='f'?'la ':'le '):(n[1]=='f'?'une ':'un ');
+const de=(prep,n)=>{let a=art(n,true);if(prep.endsWith(' de')){if(a=='le ')return prep.slice(0,-3)+' du ';return prep+' '+a}return prep+' '+a};
+// line templates produce arrays of slots
+const T=[
+ ()=>{const n=R(NOUNS),a=R(ADJ);return [{k:'N',n,def:1,cap:1},{k:'A',a,n},{k:'V'}]},
+ ()=>{const n=R(NOUNS),m=R(NOUNS);return [{k:'N',n,def:1,cap:1},{k:'V'},{k:'P',m}]},
+ ()=>[{k:'D',cap:1},{k:'N',n:R(NOUNS),def:0}],
+ ()=>{const n=R(NOUNS);return [{k:'TXT',t:'Il reste'},{k:'N',n,def:0},{k:'A',a:R(ADJ),n}]},
+ ()=>{const n=R(NOUNS),m=R(NOUNS);return [{k:'N',n,def:1,cap:1},{k:'O'},{k:'N',n:m,def:1},{k:'AV'}]},
+ ()=>[{k:'TXT',t:'et tout'},{k:'V'},{k:'AV'}],
+ ()=>{const n=R(NOUNS);return [{k:'TXT',t:'Ô'},{k:'N',n,def:1},{k:'A',a:R(ADJ),n}]},
+];
+const fill=s=>{switch(s.k){
+ case 'N':return (s.def?art(s.n,1):art(s.n,0))+s.n[0];
+ case 'N2':return s.n[0];
+ case 'P':return de(s.p||(s.p=R(PREP)),s.m)+s.m[0];
+ case 'A':return (s.n[1]=='f'?s.a[1]:s.a[0]);
+ case 'V':return s.v||(s.v=R(VERB));
+ case 'O':return s.v||(s.v=R(OBJV));
+ case 'AV':return s.v||(s.v=R(ADV));
+ case 'D':return s.v||(s.v=R(['Quelque part','Cette nuit','Ici','Plus loin','Demain peut-être']));
+ case 'TXT':return s.t}};
+const reroll=s=>{switch(s.k){
+ case 'N':{const old=s.n;s.n=R(NOUNS.filter(x=>x[1]==old[1]&&x!==old));break}
+ case 'N2':{const old=s.n;s.n=R(NOUNS.filter(x=>x[1]==old[1]&&x!==old));break}
+ case 'P':if(Math.random()<.5)s.p=R(PREP);else{const o=s.m;s.m=R(NOUNS.filter(x=>x!==o))}break;
+ case 'A':s.a=R(ADJ.filter(x=>x!==s.a));break;
+ case 'V':s.v=R(VERB);break;case 'O':s.v=R(OBJV);break;case 'AV':s.v=R(ADV);break;case 'D':s.v=null;break;
+ default:return false}return true};
+let poem=[],title='',kept=[];
+try{kept=JSON.parse(localStorage.getItem('carnet-kept')||'[]')}catch(e){}
+const TITLES=['Petite chanson pour','Lettre à','Ce que sait','Nocturne pour','Prière à','Inventaire de'];
+function compose(){
+ const st=Math.random()<.5?[3,3]:[2,3,2];
+ poem=st.map(k=>Array.from({length:k},()=>R(T)()));
+ const tn=R(NOUNS);title=R(TITLES)+' '+art(tn,1)+tn[0];
+ title=title.replace(/ à le /,' au ').replace(/ de le /,' du ').replace(/ de la /,' de la ');
+ render(true)}
+function lineText(l,i){return l.map(fill).join(' ')}
+function render(all,changed){
+ document.getElementById('ti').textContent=title;
+ const po=document.getElementById('po');po.innerHTML='';
+ poem.forEach((st,si)=>{if(si){const g=document.createElement('div');g.className='gap';po.append(g)}
+  st.forEach((l,li)=>{const p=document.createElement('p');
+   l.forEach((s,i)=>{let txt=fill(s);if(s.cap)txt=txt[0].toUpperCase()+txt.slice(1);
+    const span=document.createElement('span');span.textContent=txt;
+    if(s.k!='TXT'){span.className='w'+((all||s===changed)?' new':'');span.onclick=()=>{if(reroll(s))render(false,s)}}
+    p.append(span,i<l.length-1?' ':'');});
+   const last=si==poem.length-1&&li==st.length-1;p.append(last?'.':(li==st.length-1?'.':','));po.append(p)})});
+ const d=new Date();document.getElementById('dt').textContent='écrit le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+', à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function plain(){return title+'\n\n'+[...document.querySelectorAll('#po p')].map(p=>p.textContent).join('\n')}
+function showKept(){const k=document.getElementById('kept');k.hidden=!kept.length;const ol=document.getElementById('kl');ol.innerHTML='';
+ kept.forEach((t,i)=>{const li=document.createElement('li');li.textContent=t.split('\n')[0];li.title='Relire';li.onclick=()=>{title=t.split('\n')[0];const po=document.getElementById('po');po.innerHTML='';document.getElementById('ti').textContent=title;t.split('\n').slice(2).forEach(l=>{const p=document.createElement('p');p.textContent=l;po.append(p)})};ol.append(li)})}
+document.getElementById('nx').onclick=compose;
+document.getElementById('kp').onclick=()=>{kept.unshift(plain());kept=kept.slice(0,12);try{localStorage.setItem('carnet-kept',JSON.stringify(kept))}catch(e){}showKept()};
+addEventListener('keydown',e=>{if(e.code=='Space'&&e.target==document.body){e.preventDefault();compose()}});
+compose();showKept();
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

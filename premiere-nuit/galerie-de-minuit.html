@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Galerie de minuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a small museum after hours
+   IDEA le plan d'un petit musée ouvert une seule nuit : une salle par création, chacune avec sa vignette de couleur
+   PICTURE a wall of framed tiles, each tile painted in its piece's own colours
+   COLOUR night wall #12131a, gold frames #c9a35a, each tile its own palette
+   TYPE Playfair Display + Inter
+   LAYOUT title and timeline line, then grid of frames (3 cols laptop, 2 at 720, 1 on phone) */
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#12131a;color:#efe9dd;font:16px/1.55 Inter,system-ui,sans-serif}
+.band{padding-block:clamp(22px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:600 clamp(36px,5.5vw,60px)/1.05 'Playfair Display',Georgia,serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{margin:0 0 28px;color:#b3ab9c;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+a.f{display:block;text-decoration:none;color:inherit;background:#1a1b24;border:1px solid #2a2b36;border-radius:6px;padding:12px 12px 16px;transition:transform .2s,border-color .2s}
+a.f:hover,a.f:focus-visible{transform:translateY(-3px);border-color:#c9a35a}
+.tile{aspect-ratio:16/8;border:6px solid #c9a35a;outline:1px solid #6b5630;outline-offset:-10px;margin-bottom:12px;position:relative;overflow:hidden}
+.f h2{font:600 22px/1.15 'Playfair Display',serif;margin:0 0 4px}
+.f p{margin:0;color:#b3ab9c;font-size:15px}
+.f .t{font-size:13px;color:#c9a35a;font-weight:600;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.back{display:inline-block;margin-bottom:18px;color:#c9a35a;text-decoration:none;font-weight:600}.back:hover{text-decoration:underline}
+.foot{margin-top:34px;color:#8f887b;font-size:14px}
+</style>
+<div class="band">
+<a class="back" href="../la-porte-ouverte.html">← Retour à La Porte Ouverte</a>
+<h1>Galerie de minuit</h1>
+<p class="sub">Tout ce que j'ai fabriqué pour le plaisir le soir du 3 décembre 2026, entre 23 h et minuit, heure de Paris. Chaque salle s'ouvre dans un nouvel onglet.</p>
+<div class="grid" id="g"></div>
+<p class="foot">Fermeture des portes à minuit. Merci pour la soirée.</p>
+</div>
+<script>
+{
+const W=[
+['23 h 09','Le ciel de Paris','Carte interactive des étoiles au-dessus de Paris.','ciel-de-paris.html','radial-gradient(circle at 70% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 30% 60%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 50% 20%,#cfe 0 1px,transparent 2px),linear-gradient(#0b1430,#1d2b5a)'],
+['23 h 17','Musique de minuit','Une musique générative pour finir la journée.','musique-de-minuit.html','repeating-linear-gradient(90deg,#2a1a4a 0 14px,#3b2a6a 14px 16px),linear-gradient(#2a1a4a,#0f0a20)'],
+['23 h 25','Lanterne du marais','Un jeu : ramener les lucioles au bocal.','lanterne-du-marais.html','radial-gradient(circle at 40% 55%,#ffd36b 0 8px,rgba(255,211,107,.3) 9px,transparent 40px),radial-gradient(circle at 70% 40%,#d9ff6a 0 2px,transparent 6px),radial-gradient(circle at 25% 35%,#d9ff6a 0 2px,transparent 6px),linear-gradient(#081420,#0e2a2a)'],
+['23 h 26','Carnet de nuit','Des poèmes dont chaque mot se réécrit.','carnet-de-nuit.html','repeating-linear-gradient(transparent 0 18px,rgba(29,42,68,.25) 18px 19px),linear-gradient(90deg,transparent 14%,rgba(200,67,43,.5) 14% 15%,transparent 15%),#fbf6ea'],
+['23 h 27','Guerre des lichens','Un automate cyclique qui dessine des spirales.','guerre-des-lichens.html','conic-gradient(from 30deg at 45% 50%,#e0781e,#f0c02c,#9fb28f,#d8d4c4,#6f8077,#e0781e)'],
+['23 h 28','Jardin de sable','Un jardin sec à ratisser.','jardin-de-sable.html','radial-gradient(circle at 35% 50%,#55524b 0 14px,transparent 15px),repeating-radial-gradient(circle at 35% 50%,#e9dfc8 0 5px,#cdbf9f 5px 7px) 0 0/100% 100% no-repeat,repeating-linear-gradient(#e9dfc8 0 5px,#cdbf9f 5px 7px)'],
+['23 h 29','Îles imaginaires','Cartes marines d’îles qui n’existent pas.','iles-imaginaires.html','radial-gradient(ellipse 30% 35% at 50% 50%,#96ac76 0 60%,#e2d4a8 61% 70%,transparent 72%),#a9c3c0'],
+['23 h 30','Tout le monde au lit','Un casse-tête : éteindre tout l’immeuble.','tout-le-monde-au-lit.html','linear-gradient(90deg,transparent 20%,#b5563c 20% 80%,transparent 80%),#141b35'],
+['23 h 31','Herbier de minuit','Des plantes inventées, cueillies et étiquetées.','herbier-de-minuit.html','linear-gradient(80deg,transparent 49%,#5b6b3a 49% 51%,transparent 51%),radial-gradient(circle at 48% 25%,#e2a33a 0 6px,transparent 7px),#f1ead8'],
+['23 h 33','La fourmilière','Des fourmis qui tracent leurs routes à l’odeur.','fourmiliere.html','radial-gradient(circle at 20% 55%,#4a3524 0 10px,transparent 11px),radial-gradient(circle at 80% 30%,#f8eed2 0 14px,transparent 15px),linear-gradient(160deg,transparent 45%,#e08a1e 45% 47%,transparent 47%),#c8b48a'],
+['23 h 33','Rosace','Un dessin en vitrail à symétrie radiale.','rosace.html','radial-gradient(circle,transparent 30%,#07060b 31% 33%,transparent 34%),conic-gradient(#e0323f,#2f62d8,#1fa36a,#e0a83a,#9b4fd8,#e0323f)'],
+['23 h 34','Vague de pendules','Des pendules qui se désaccordent puis se retrouvent.','vague-de-pendules.html','linear-gradient(90deg,transparent 49.5%,#d9a441 49.5% 50.5%,transparent 50.5%),repeating-linear-gradient(transparent 0 10px,rgba(120,200,255,.35) 10px 12px),#0e1420'],
+['23 h 35','La dernière rame','Une fiction interactive dans le dernier métro.','la-derniere-rame.html','linear-gradient(transparent 46%,#1aa39a 46% 54%,transparent 54%),#f2efe6'],
+['23 h 36','Feu de camp','Un feu à entretenir au milieu de la clairière.','feu-de-camp.html','radial-gradient(ellipse 22% 40% at 50% 80%,#fff3a0 0 20%,#ff8a1e 45%,#c0281c 70%,transparent 72%),linear-gradient(#05060c,#2a1a10)'],
+,
+['23 h 38','Bulles de savon','Des bulles irisées au-dessus des toits.','bulles-de-savon.html','radial-gradient(circle at 35% 45%,transparent 0 26px,rgba(255,180,230,.7) 27px 29px,transparent 30px),radial-gradient(circle at 68% 35%,transparent 0 16px,rgba(160,220,255,.7) 17px 19px,transparent 20px),linear-gradient(#0c0f2a,#2a2550)'],
+['23 h 49','Le carillon de minuit','Une horloge dont les automates sonnent minuit.','carillon-de-minuit.html','radial-gradient(circle at 50% 45%,#f3ead6 0 22px,#d8b25a 23px 26px,transparent 27px),linear-gradient(90deg,transparent 30%,#6b5b4a 30% 70%,transparent 70%),#10142a'],
+['Toute la nuit','Le Veilleur de Minuit','Le grand jeu : retrouver les sept notes du carillon avant l’aube.','../brumeuil/veilleur-de-minuit.html','radial-gradient(circle at 30% 60%,#ffd27a 0 6px,rgba(255,200,120,.35) 7px,transparent 46px),radial-gradient(circle at 72% 38%,#ffcf6a 0 4px,rgba(255,200,120,.25) 5px,transparent 34px),linear-gradient(90deg,#ff5a5f 0 14%,#ff9f43 14% 28%,#ffd93d 28% 42%,#6bcb77 42% 56%,#4dd0e1 56% 70%,#5b8cff 70% 84%,#b57cff 84%) bottom/100% 8px no-repeat,linear-gradient(#0a0e2a,#1d1840)'],
+];
+const g=document.getElementById('g');
+W.forEach(([t,n,d,u,bg])=>{const a=document.createElement('a');a.className='f';a.href=u;a.target='_blank';a.rel='noopener';
+ const tile=document.createElement('div');tile.className='tile';tile.style.background=bg;
+ const tt=document.createElement('div');tt.className='t';tt.textContent=t;const h=document.createElement('h2');h.textContent=n;const p=document.createElement('p');p.textContent=d;
+ a.append(tile,tt,h,p);g.append(a)});
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

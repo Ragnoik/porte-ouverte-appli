@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Guerre des lichens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a naturalist's plate
+   IDEA une pierre couverte de lichens : chaque espèce mange celle qui la précède, en cycle, et des spirales naissent
+   PICTURE the stone itself, a large canvas of cyclic cellular automaton
+   COLOUR granite grey ground, lichen orange, sulphur yellow, sage, rust, moss, slate
+   TYPE Young Serif + Work Sans
+   LAYOUT laptop: stone left (big), controls + population strip right; phone: stone then controls */
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4dc,#1b1c1a);--ink:light-dark(#22231f,#ecebe4);--muted:light-dark(#5d5d55,#a9a89e);--panel:light-dark(#f4f2ec,#262724);--line:light-dark(#c9c5b9,#3c3d38);--acc:#d9741f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,4.5vw,48px)/1.05 'Young Serif',Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{margin:0 0 20px;color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:820px){.grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.stone{position:relative;aspect-ratio:1/1;border-radius:46% 54% 48% 52%/52% 44% 56% 48%;overflow:hidden;background:#8a8a84;box-shadow:inset 0 -14px 30px rgba(0,0,0,.35),inset 0 10px 24px rgba(255,255,255,.18),0 18px 30px -18px rgba(0,0,0,.5)}
+.stone canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.stone::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 70% 80%,rgba(0,0,0,.28),transparent 50%)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h2{font:400 22px/1.2 'Young Serif',serif;margin:0 0 12px}
+.row{margin-bottom:14px}
+label{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+label output{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:400}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:600 15px 'Work Sans',sans-serif;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:hover{border-color:var(--ink)}
+.pop{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.pop li{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:14px}
+.pop .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.pop .bar i{display:block;height:100%}
+.pop b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+.gen{font-variant-numeric:tabular-nums}
+</style>
+<div class="band">
+<h1>Guerre des lichens</h1>
+<p class="sub">Sur cette pierre, chaque lichen dévore celui qui le précède dans le cycle, et se fait dévorer par le suivant. Personne ne gagne jamais : de ce désordre naissent des spirales. Dessine du doigt pour semer du chaos.</p>
+<div class="grid">
+<div class="stone"><canvas id="c"></canvas></div>
+<div>
+<div class="panel">
+<div class="btns"><button class="main" id="pl">Pause</button><button id="rs">Nouvelle pierre</button><button id="st">Un pas</button></div>
+<div class="row"><label for="ns">Espèces <output id="nso">5</output></label><input type="range" id="ns" min="3" max="8" value="5"></div>
+<div class="row"><label for="th">Appétit (voisins nécessaires) <output id="tho">2</output></label><input type="range" id="th" min="1" max="4" value="2"></div>
+<div class="row"><label for="sp">Vitesse <output id="spo">30</output></label><input type="range" id="sp" min="1" max="60" value="30"></div>
+<h2>Recensement <span class="gen" id="gen" style="font-size:15px;color:var(--muted)"></span></h2>
+<ul class="pop" id="pop"></ul>
+<p class="note">Avec 3 espèces et un appétit de 1, la pierre s'organise vite en spirales. Avec un appétit de 3 ou 4, les colonies restent figées en taches, comme sur un vrai mur.</p>
+</div></div></div></div>
+<script>
+{
+const SP=[['Caloplaca','#e0781e'],['Xanthoria','#f0c02c'],['Parmelia','#9fb28f'],['Lecanora','#d8d4c4'],['Physcia','#6f8077'],['Rhizocarpon','#b8c43a'],['Verrucaria','#3f3a36'],['Candelaria','#f4dd6b']];
+const N=150,cv=document.getElementById('c'),x=cv.getContext('2d');cv.width=N;cv.height=N;
+const img=x.createImageData(N,N);let a=new Uint8Array(N*N),b=new Uint8Array(N*N),K=5,TH=2,run=true,gen=0,acc=0,spd=30,last=0;
+const rgb=SP.map(s=>[1,3,5].map(i=>parseInt(s[1].slice(i,i+2),16)));
+function seed(){for(let i=0;i<N*N;i++)a[i]=Math.random()*K|0;gen=0}
+function step(){for(let y=0;y<N;y++)for(let xx=0;xx<N;xx++){const i=y*N+xx,s=a[i],nx=(s+1)%K;let c=0;
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const yy=(y+dy+N)%N,x2=(xx+dx+N)%N;if(a[yy*N+x2]===nx)c++}
+ b[i]=c>=TH?nx:s}[a,b]=[b,a];gen++}
+function draw(){const d=img.data;const cnt=new Array(K).fill(0);
+ for(let i=0;i<N*N;i++){const s=a[i];cnt[s]++;const c=rgb[s],j=i*4,n=((i*2654435761)>>>24)%18-9;d[j]=c[0]+n;d[j+1]=c[1]+n;d[j+2]=c[2]+n;d[j+3]=255}
+ x.putImageData(img,0,0);
+ document.getElementById('gen').textContent='· saison '+gen;
+ document.getElementById('pop').innerHTML=cnt.map((v,k)=>{const p=v/(N*N)*100;return `<li><span>${SP[k][0]}</span><span class="bar"><i style="width:${Math.min(100,p*K/1.5)}%;background:${SP[k][1]}"></i></span><b>${p.toFixed(0)} %</b></li>`}).join('')}
+function loop(t){const dt=(t-(last||t))/1000;last=t;if(run){acc+=dt*spd;let n=0;while(acc>=1&&n<4){step();acc--;n++}if(acc>4)acc=0}draw();requestAnimationFrame(loop)}
+const paint=e=>{const r=cv.getBoundingClientRect();const cx=(e.clientX-r.left)/r.width*N|0,cy=(e.clientY-r.top)/r.height*N|0;
+ for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){if(dx*dx+dy*dy>25)continue;const yy=(cy+dy+N)%N,xx=(cx+dx+N)%N;a[yy*N+xx]=Math.random()*K|0}};
+let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);paint(e)});cv.addEventListener('pointermove',e=>{if(down)paint(e)});cv.addEventListener('pointerup',()=>down=false);
+const $=id=>document.getElementById(id);
+$('pl').onclick=()=>{run=!run;$('pl').textContent=run?'Pause':'Reprendre'};
+$('rs').onclick=seed;$('st').onclick=()=>{step()};
+$('ns').oninput=e=>{K=+e.target.value;$('nso').textContent=K;seed()};
+$('th').oninput=e=>{TH=+e.target.value;$('tho').textContent=TH};
+$('sp').oninput=e=>{spd=+e.target.value;$('spo').textContent=spd};
+seed();for(let i=0;i<120;i++)step();draw();requestAnimationFrame(loop);
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

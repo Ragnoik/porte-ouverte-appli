@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Rosace</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a cathedral window at night
+   IDEA une rosace de vitrail : un trait se répète en symétrie autour du centre, la lumière s'additionne
+   PICTURE the round window, drawn on, lit from behind
+   COLOUR near-black stone #0f0d14, glass ruby, cobalt, emerald, amber, violet, lead grey frame
+   TYPE Cinzel + Lato
+   LAYOUT laptop: rosace left large, tools right; phone: rosace then tools */
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0f0d14;color:#ece6f4;font:16px/1.5 Lato,system-ui,sans-serif}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1180px;margin:0 auto}
+h1{font:600 clamp(32px,4.6vw,46px)/1.05 Cinzel,Georgia,serif;margin:0 0 6px;letter-spacing:.02em}
+.sub{margin:0 0 18px;color:#b6aec6;max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+@media(min-width:840px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.win{position:relative;aspect-ratio:1;border-radius:50%;background:#07060b;box-shadow:0 0 0 10px #3a3644,0 0 0 13px #24212c,0 0 60px rgba(120,90,200,.25);overflow:hidden;max-width:640px;margin:13px auto;width:calc(100% - 26px)}
+.win canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.panel{background:#1a1722;border:1px solid #342f40;border-radius:12px;padding:18px}
+.row{margin-bottom:16px}
+.lab{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:6px}
+.lab output{font-weight:400;color:#b6aec6;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#e0a83a;height:28px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:700 15px Lato,sans-serif;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;border:1px solid #4a4458;background:transparent;color:#ece6f4}
+.b:hover{border-color:#fff}
+.b[aria-pressed=true]{background:#e0a83a;color:#1a1306;border-color:#e0a83a}
+</style>
+<div class="band">
+<h1>Rosace</h1>
+<p class="sub">Dessine dans le cercle : chaque trait se répète autour du centre comme dans un vitrail, et là où les couleurs se croisent, la lumière s'additionne.</p>
+<div class="grid">
+<div class="win"><canvas id="c"></canvas></div>
+<div class="panel">
+<div class="row"><div class="lab"><span>Couleur du verre</span></div><div class="sw" id="sw"></div></div>
+<div class="row"><div class="lab"><label for="sy">Branches</label><output id="syo">8</output></div><input type="range" id="sy" min="3" max="16" value="8"></div>
+<div class="row"><div class="lab"><label for="wd">Épaisseur</label><output id="wdo">6</output></div><input type="range" id="wd" min="1" max="20" value="6"></div>
+<div class="row btns"><button class="b" id="mi" aria-pressed="true">Miroir</button><button class="b" id="un">Annuler</button><button class="b" id="cl">Tout effacer</button><button class="b" id="rd">Une rosace au hasard</button></div>
+</div></div></div>
+<script>
+{
+const COLS=['#e0323f','#2f62d8','#1fa36a','#e0a83a','#9b4fd8','#e8e2f0'];
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
+let S=0,strokes=[],cur=null,col=COLS[0],sym=8,wd=6,mirror=true;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;S=r.width;cv.width=S*d;cv.height=S*d;x.setTransform(d,0,0,d,0,0);redraw()}
+function drawStroke(s){if(s.pts.length<2)return;const c=S/2;x.save();x.translate(c,c);x.globalCompositeOperation='lighter';x.lineCap='round';x.lineJoin='round';
+ for(let k=0;k<s.sym;k++)for(const m of s.mirror?[1,-1]:[1]){x.save();x.rotate(k*Math.PI*2/s.sym);x.scale(1,m);
+  for(const [w,a] of [[s.w*3,.12],[s.w,.7]]){x.strokeStyle=s.col;x.globalAlpha=a;x.lineWidth=w*S/600;x.beginPath();s.pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*S,p[1]*S));x.stroke()}
+  x.restore()}x.restore()}
+function redraw(){x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#07060b';x.fillRect(0,0,S,S);
+ x.strokeStyle='#2a2633';x.lineWidth=1;const c=S/2;for(let k=0;k<sym;k++){const a=k*Math.PI*2/sym;x.beginPath();x.moveTo(c,c);x.lineTo(c+Math.cos(a)*c,c+Math.sin(a)*c);x.stroke()}
+ strokes.forEach(drawStroke);if(cur)drawStroke(cur)}
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);cur={pts:[pt(e)],col,sym,w:wd,mirror}});
+cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push(pt(e));redraw()});
+const fin=()=>{if(cur&&cur.pts.length>1)strokes.push(cur);cur=null;redraw()};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+$('sw').innerHTML=COLS.map((c,i)=>`<button style="background:${c}" aria-label="Couleur ${i+1}" aria-pressed="${i==0}" data-c="${c}"></button>`).join('');
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;col=b.dataset.c;[...$('sw').children].forEach(z=>z.setAttribute('aria-pressed',z==b))};
+$('sy').oninput=e=>{sym=+e.target.value;$('syo').textContent=sym;redraw()};
+$('wd').oninput=e=>{wd=+e.target.value;$('wdo').textContent=wd};
+$('mi').onclick=()=>{mirror=!mirror;$('mi').setAttribute('aria-pressed',mirror)};
+$('un').onclick=()=>{strokes.pop();redraw()};$('cl').onclick=()=>{strokes=[];redraw()};
+function random(){strokes=[];const n=5+(Math.random()*4|0);const sy=sym;
+ for(let i=0;i<n;i++){const r0=Math.random()*.42,r1=Math.random()*.45,a0=Math.random()*Math.PI/sy,pts=[];
+  for(let t=0;t<=1;t+=.04){const r=r0+(r1-r0)*t,a=a0+Math.sin(t*Math.PI)*(Math.random()*.02+.25)*(i%2?1:-1);pts.push([Math.cos(a)*r,Math.sin(a)*r])}
+  strokes.push({pts,col:COLS[Math.random()*COLS.length|0],sym:sy,w:2+Math.random()*10,mirror:true})}
+ // a ring
+ const ring=[];for(let t=0;t<=1.001;t+=.02){const a=t*Math.PI*2/sy;ring.push([Math.cos(a)*.47,Math.sin(a)*.47])}strokes.push({pts:ring,col:'#e0a83a',sym:sy,w:4,mirror:false});redraw()}
+$('rd').onclick=random;
+new ResizeObserver(size).observe(cv);size();random();
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

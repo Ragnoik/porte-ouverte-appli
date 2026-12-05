@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Herbier de minuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;1,500&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a botanist's plate
+   IDEA une planche d'herbier : plante séchée scotchée sur papier, étiquette tapée à la machine
+   PICTURE the specimen sheet, one invented plant grown from rules, with its label in the corner
+   COLOUR old paper #f1ead8, stem olive #5b6b3a, ink sepia #3b2f22, one flower colour per species
+   TYPE Cormorant + Courier Prime
+   LAYOUT laptop: sheet centred large with label bottom right inside it; phone: sheet full width, label under plant */
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#d9d2c0,#1d1b17);--ink:light-dark(#3b2f22,#eee6d3);--muted:light-dark(#6f6351,#ada28c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cormorant,Georgia,serif}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:980px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-bottom:16px}
+h1{font:600 clamp(34px,5vw,50px)/1.05 Cormorant,serif;margin:0;letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);font-size:18px;flex:1 1 240px}
+button{font:15px 'Courier Prime',monospace;border-radius:4px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+button:hover{background:var(--ink);color:var(--bg)}
+.sheet{position:relative;background:#f1ead8;color:#3b2f22;aspect-ratio:3/4;max-height:86vh;margin:0 auto;box-shadow:0 2px 0 #d8cfb6,0 18px 34px -18px rgba(0,0,0,.55);background-image:radial-gradient(circle at 20% 15%,rgba(160,130,80,.08),transparent 40%),radial-gradient(circle at 80% 70%,rgba(160,130,80,.1),transparent 45%)}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%}
+.label{position:absolute;right:4%;bottom:4%;width:min(38%,260px);background:#fbf7ec;border:1px solid #b9ab8a;padding:12px 14px;font:13px/1.45 'Courier Prime',monospace;color:#3b2f22;transform:rotate(-.6deg)}
+.label h2{font:italic 500 20px/1.15 Cormorant,serif;margin:0 0 2px}
+.label .fr{font:600 16px Cormorant,serif;margin:0 0 6px}
+.label p{margin:0}
+.g{transform-box:fill-box;animation:grow .7s ease-out both}
+@keyframes grow{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.g{animation:none}}
+@media(max-width:560px){.sheet{aspect-ratio:auto;height:auto;padding-bottom:12px}.sheet svg{position:relative;display:block;height:auto;aspect-ratio:3/3.4}.label{position:relative;right:auto;bottom:auto;width:auto;margin:0 12px}}
+</style>
+<div class="band">
+<div class="top"><h1>Herbier de minuit</h1><p>Des plantes qui n'ont jamais poussé nulle part, cueillies une à une et rangées dans un herbier.</p><button id="nw">Cueillir une autre plante</button></div>
+<div class="sheet"><svg id="sv" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet"></svg><div class="label"><h2 id="la"></h2><p class="fr" id="fr"></p><p id="tx"></p></div></div>
+</div>
+<script>
+{
+let rs=1;const R=()=>(rs=rs*16807%2147483647)/2147483647;const P=a=>a[R()*a.length|0];const RG=(a,b)=>a+R()*(b-a);
+const GEN=['Noctiflora','Lunaria','Somnifolia','Umbrella','Stellaria','Silentia','Vesperia','Murmuris','Pallidia','Oneiris'];
+const SPE=['minuit','serpens','aurea','tremula','vagabunda','obscura','candida','lenta','parisiensis','mirabilis','fugax'];
+const FR=[['Clochette','f'],['Herbe','f'],['Fleur','f'],['Ombelle','f'],['Pensée','f'],['Larme','f'],['Œillet','m'],['Chardon','m'],['Bouton','m'],['Lys','m']];
+const FRD=['des réverbères','de la dernière heure','des insomniaques','du quai désert','des chats errants','de la pleine lune','des escaliers','du rêveur','des toits'];
+const PET=['#c74a5a','#6b5fa6','#e2a33a','#e9e1f2','#4f7fb0','#d76f2f','#b84d8c'];
+const HAB=['murets humides','toits de zinc','fissures des trottoirs','bords de canal','jardins abandonnés','balcons au nord','pieds des réverbères'];
+let parts=[],delay=0;
+const leafPath=(L,W,type)=>type==0?`M0 0 Q${L*.5} ${-W} ${L} 0 Q${L*.5} ${W} 0 0Z`:type==1?`M0 0 C${L*.2} ${-W*1.4} ${L*.9} ${-W*.8} ${L} 0 C${L*.9} ${W*.8} ${L*.2} ${W*1.4} 0 0Z`:`M0 0 L${L*.3} ${-W*.6} L${L*.5} ${-W*.2} L${L*.7} ${-W*.7} L${L} 0 L${L*.7} ${W*.7} L${L*.5} ${W*.2} L${L*.3} ${W*.6}Z`;
+function flower(x,y,a,sp,d){const n=sp.pet,r=sp.fr;let s=`<g class="g" style="animation-delay:${d}s;transform-origin:${x}px ${y}px">`;
+ if(sp.ftype==0){for(let i=0;i<n;i++){const t=i/n*360+a;s+=`<ellipse cx="${x}" cy="${y-r*.55}" rx="${r*.32}" ry="${r*.6}" fill="${sp.col}" fill-opacity=".85" stroke="#3b2f22" stroke-width=".6" transform="rotate(${t} ${x} ${y})"/>`}s+=`<circle cx="${x}" cy="${y}" r="${r*.22}" fill="#e8c35a" stroke="#3b2f22" stroke-width=".6"/>`}
+ else if(sp.ftype==1){const deg=a*57.3;s+=`<path d="M${x} ${y} l${-r*.5} ${r*1.1} q${r*.5} ${r*.4} ${r} 0Z" fill="${sp.col}" stroke="#3b2f22" stroke-width=".7" transform="rotate(${deg+90} ${x} ${y})"/>`}
+ else{for(let i=0;i<5;i++){s+=`<circle cx="${x+RG(-r*.5,r*.5)}" cy="${y+RG(-r*.5,r*.5)}" r="${r*.25}" fill="${sp.col}" stroke="#3b2f22" stroke-width=".6"/>`}}
+ return s+'</g>'}
+function branch(x,y,a,len,w,depth,sp){if(depth<0||len<6)return;
+ const bend=RG(-sp.curl,sp.curl),x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len,mx=x+Math.cos(a+bend)*len*.5,my=y+Math.sin(a+bend)*len*.5;const d=(sp.depth-depth)*.18;
+ parts.push(`<path class="g" style="animation-delay:${d}s;transform-origin:${x}px ${y}px" d="M${x} ${y} Q${mx} ${my} ${x2} ${y2}" stroke="#5b6b3a" stroke-width="${w}" fill="none" stroke-linecap="round"/>`);
+ const nl=sp.leaves;for(let i=0;i<nl;i++){const t=(i+.5)/nl,lx=x+(x2-x)*t,ly=y+(y2-y)*t,side=i%2?1:-1,la=a+side*sp.lang;parts.push(`<g transform="translate(${lx} ${ly}) rotate(${la*57.3})"><path class="g" style="animation-delay:${d+.1}s;transform-origin:0 0" d="${leafPath(sp.ll*(.6+depth/sp.depth*.5),sp.lw,sp.ltype)}" fill="#7d8f4e" fill-opacity=".85" stroke="#3b2f22" stroke-width=".6"/></g>`)}
+ if(depth==0||R()<.08){parts.push(flower(x2,y2,a*57.3,sp,d+.25));return}
+ const k=sp.split;for(let i=0;i<k;i++){const off=(k==1?0:(i/(k-1)-.5))*sp.spread*2+RG(-.15,.15);branch(x2,y2,a+off,len*RG(.66,.8),w*.72,depth-1,sp)}}
+function make(seed){rs=seed;parts=[];
+ const sp={depth:3+(R()*2|0),split:2+(R()<.3),spread:RG(.25,.55),curl:RG(.05,.35),leaves:1+(R()*3|0),ll:RG(24,42),lw:RG(7,13),ltype:R()*3|0,lang:RG(.6,1.1),ftype:R()*3|0,pet:5+(R()*4|0),fr:RG(12,20),col:P(PET)};
+ const stems=1+(R()*2|0);for(let s=0;s<stems;s++)branch(250+(s-(stems-1)/2)*60,700,-Math.PI/2+RG(-.2,.05),RG(190,230),6,sp.depth,sp);
+ // roots & tape
+ let roots='';for(let i=0;i<7;i++){roots+=`<path d="M250 700 q${RG(-40,40)} ${RG(10,30)} ${RG(-60,60)} ${RG(30,60)}" stroke="#8a7656" stroke-width="1.2" fill="none"/>`}
+ const tape=(x,y,r)=>`<rect x="${x-24}" y="${y-8}" width="48" height="16" fill="#efe2b8" fill-opacity=".8" transform="rotate(${r} ${x} ${y})"/>`;
+ document.getElementById('sv').innerHTML=roots+parts.join('')+tape(250,690,-8)+tape(215,560,12)+`<text x="40" y="60" font-family="Courier Prime,monospace" font-size="14" fill="#6f6351">N° ${seed%100000}</text>`;
+ const g=P(GEN),s=P(SPE),f=P(FR),d=P(FRD);document.getElementById('la').textContent=`${g} ${s}`;
+ document.getElementById('fr').textContent=`${f[0]} ${d}`;
+ const dt=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('tx').textContent=`Famille des ${P(['Nocturnacées','Lunariacées','Somnacées','Silentacées'])}. Récoltée le ${dt}, vers minuit, sur ${P(HAB)}. ${P(['Ne fleurit que si personne ne regarde.','Ses feuilles se referment au premier bruit de pas.','Odeur de pain chaud et de pluie.','Pousse plus vite quand on lui lit des poèmes.','Les fleurs tournent vers la lampe la plus proche.'])}`}
+document.getElementById('nw').onclick=()=>make((Math.random()*2e9|0)+1);
+make(424242);
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

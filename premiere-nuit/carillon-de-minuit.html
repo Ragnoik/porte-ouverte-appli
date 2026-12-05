@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Le carillon de minuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=EB+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a little clockmaker's automaton
+   IDEA une horloge de beffroi à l'heure de Paris : à minuit, douze coups, et deux automates sortent frapper la cloche
+   PICTURE the clock tower: dial with Roman numerals, bell above, two doors where the figures appear
+   COLOUR night #10142a, tower stone #6b5b4a, dial ivory #f3ead6, gilt #d8b25a, doors red #8a2a22
+   TYPE Cinzel Decorative + EB Garamond
+   LAYOUT title, countdown, tower centred; buttons below */
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#232a52,#10142a 70%);color:#f3ead6;font:17px/1.5 'EB Garamond',Georgia,serif;min-height:100vh}
+.band{padding-block:clamp(16px,3vw,32px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:760px;margin:0 auto;text-align:center}
+h1{font:700 clamp(28px,4.6vw,44px)/1.1 'Cinzel Decorative',serif;margin:0 0 4px;color:#d8b25a}
+.cd{font-size:20px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+svg{width:min(100%,420px);height:auto;display:block;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+button{font:500 17px 'EB Garamond',serif;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;border:1px solid #d8b25a;background:transparent;color:#f3ead6}
+button.main{background:#d8b25a;color:#1b1406}
+.note{color:#b9b2a2;font-size:15px;margin-top:10px}
+#fig1,#fig2{transition:transform 1s ease}
+</style>
+<div class="band">
+<h1>Le carillon de minuit</h1>
+<p class="cd" id="cd"></p>
+<svg viewBox="0 0 300 420" id="sv" aria-label="Horloge de beffroi">
+ <path d="M70 420 V150 L150 60 L230 150 V420Z" fill="#6b5b4a"/>
+ <path d="M70 150 L150 60 L230 150Z" fill="#4d4034"/>
+ <g id="bell"><path d="M132 112 q0 -22 18 -22 q18 0 18 22 l4 14 h-44Z" fill="#d8b25a"/><circle cx="150" cy="130" r="4" fill="#a8873d"/></g>
+ <rect x="90" y="300" width="40" height="60" fill="#2a1e18"/><rect x="170" y="300" width="40" height="60" fill="#2a1e18"/>
+ <g id="fig1"><circle cx="110" cy="318" r="8" fill="#e9c9a0"/><rect x="102" y="326" width="16" height="30" rx="4" fill="#3c5a8a"/><path d="M110 296 l-8 14 h16Z" fill="#8a2a22"/></g>
+ <g id="fig2"><circle cx="190" cy="318" r="8" fill="#e9c9a0"/><rect x="182" y="326" width="16" height="30" rx="4" fill="#7a3a6a"/><rect x="183" y="306" width="14" height="6" fill="#2a2a2a"/></g>
+ <rect x="88" y="298" width="22" height="64" fill="#8a2a22" id="d1l"/><rect x="110" y="298" width="22" height="64" fill="#7a241d" id="d1r"/>
+ <rect x="168" y="298" width="22" height="64" fill="#8a2a22" id="d2l"/><rect x="190" y="298" width="22" height="64" fill="#7a241d" id="d2r"/>
+ <circle cx="150" cy="215" r="66" fill="#d8b25a"/><circle cx="150" cy="215" r="60" fill="#f3ead6"/>
+ <g id="nums" font-family="EB Garamond,serif" font-size="12" fill="#3a2c1c" text-anchor="middle"></g>
+ <line id="hh" x1="150" y1="215" x2="150" y2="180" stroke="#2a2018" stroke-width="5" stroke-linecap="round"/>
+ <line id="mm" x1="150" y1="215" x2="150" y2="165" stroke="#2a2018" stroke-width="3" stroke-linecap="round"/>
+ <line id="ss" x1="150" y1="222" x2="150" y2="162" stroke="#8a2a22" stroke-width="1.2"/>
+ <circle cx="150" cy="215" r="4" fill="#d8b25a"/>
+ <rect x="60" y="390" width="180" height="30" fill="#4d4034"/>
+</svg>
+<div class="bar"><button class="main" id="snd">Activer le son</button><button id="ring">Sonner les douze coups</button></div>
+<p class="note">L'horloge suit l'heure de Paris. À minuit pile, elle sonne toute seule si le son est activé.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+$('nums').innerHTML=R.map((r,i)=>{const a=i/12*Math.PI*2;return `<text x="${150+Math.sin(a)*48}" y="${215-Math.cos(a)*48+4}">${r}</text>`}).join('');
+let ac=null,ringing=false,lastRung='';
+const paris=()=>{const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return{h:g('hour'),m:g('minute'),s:g('second')}};
+const hand=(id,deg,len)=>{const a=deg*Math.PI/180;$(id).setAttribute('x2',150+Math.sin(a)*len);$(id).setAttribute('y2',215-Math.cos(a)*len)};
+function bell(t){if(!ac)return;const now=ac.currentTime+t;[[1,1],[2.76,.5],[5.4,.25],[.5,.6]].forEach(([r,g])=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=196*r;v.gain.setValueAtTime(0,now);v.gain.linearRampToValueAtTime(.25*g,now+.01);v.gain.exponentialRampToValueAtTime(.0001,now+3.5);o.connect(v).connect(ac.destination);o.start(now);o.stop(now+3.6)})}
+function ring(){if(ringing)return;ringing=true;['d1l','d2l'].forEach(d=>$(d).setAttribute('transform',`translate(-22 0)`));['d1r','d2r'].forEach(d=>$(d).setAttribute('transform',`translate(22 0)`));
+ $('fig1').style.transform='translateX(-6px)';$('fig2').style.transform='translateX(6px)';
+ for(let i=0;i<12;i++){bell(i*1.6);setTimeout(()=>{$('bell').setAttribute('transform','rotate(12 150 90)');$('fig1').style.transform='translateX(-6px) rotate(-8deg)';setTimeout(()=>{$('bell').setAttribute('transform','rotate(-12 150 90)');$('fig1').style.transform='translateX(-6px)'},400);$('cd').textContent=`Coup ${i+1} sur 12`},i*1600)}
+ setTimeout(()=>{['d1l','d2l','d1r','d2r'].forEach(d=>$(d).removeAttribute('transform'));$('fig1').style.transform='';$('fig2').style.transform='';$('bell').removeAttribute('transform');ringing=false},12*1600+800)}
+function tick(){const{h,m,s}=paris();hand('hh',(h%12+m/60)*30,32);hand('mm',(m+s/60)*6,46);hand('ss',s*6,52);
+ if(!ringing){const left=(24*3600)-(h*3600+m*60+s);if(h==0&&m==0&&s<20)$('cd').textContent='Il est minuit à Paris.';else{const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60;$('cd').textContent=hh?`Minuit dans ${hh} h ${String(mm).padStart(2,'0')} min`:`Minuit dans ${mm} min ${String(ss).padStart(2,'0')} s`}}
+ const key=new Date().toDateString();if(h==0&&m==0&&s<2&&lastRung!==key){lastRung=key;ring()}}
+$('snd').onclick=()=>{try{ac=ac||new AudioContext();ac.resume();$('snd').textContent='Son activé';bell(0)}catch(e){$('snd').textContent='Son indisponible'}};
+$('ring').onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}ring()};
+tick();setInterval(tick,250);
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

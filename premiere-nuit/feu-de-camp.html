@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Feu de camp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and still
+   IDEA un feu dans une clairière à minuit : on souffle dessus, on ajoute une bûche, les étincelles montent
+   PICTURE the fire itself, full screen, logs and stones at the base, trees in silhouette
+   COLOUR black-blue night, fire from deep red to white-yellow, stones grey, ember orange accent
+   TYPE Bitter + Source Sans 3
+   LAYOUT title and buttons overlaid at the top, fire canvas fills the screen */
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:#07080d;color:#f4e7d4;font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+header{position:relative;z-index:1;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+h1{font:600 clamp(26px,3.6vw,36px)/1.05 Bitter,Georgia,serif;margin:0}
+.sub{margin:0;color:#bfae98;font-size:15px;flex:1 1 260px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 15px 'Source Sans 3',sans-serif;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid #5a4636;background:rgba(20,14,10,.6);color:#f4e7d4}
+button:hover{border-color:#ffb057}
+.heat{font-weight:700;font-variant-numeric:tabular-nums;color:#ffb057}
+</style>
+<canvas id="c"></canvas>
+<header><h1>Feu de camp</h1><p class="sub">Touche le feu pour souffler dessus, glisse pour le pousser comme le vent. Il s'éteint doucement si on l'oublie.</p>
+<div class="btns"><button id="lg">Ajouter une bûche</button><button id="pc">Une pomme de pin</button><span class="heat" id="ht"></span></div></header>
+<script>
+{
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const FW=160,FH=110;let F=new Uint8Array(FW*FH),fuel=1,wind=0,sparks=[],W,H,off=document.createElement('canvas');off.width=FW;off.height=FH;const ox=off.getContext('2d'),img=ox.createImageData(FW,FH);
+const PAL=[];for(let i=0;i<64;i++){const t=i/63;PAL.push([Math.min(255,t*3*255),Math.max(0,Math.min(255,(t*3-1)*255)),Math.max(0,Math.min(255,(t*3-2)*255)),Math.min(255,t*6*255)])}
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+let seed=5;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+const trees=Array.from({length:22},(_,i)=>({x:i/21,h:.25+R()*.3,w:.05+R()*.05}));
+function burn(){const base=(FH-1)*FW,mid=FW/2,half=FW*.22;
+ for(let i=0;i<FW;i++){const d=Math.abs(i-mid)/half;F[base+i]=d<1?Math.min(63,Math.round((63*fuel)*(1-d*d)*(0.75+Math.random()*.25))):0}
+ for(let y=1;y<FH;y++)for(let i=0;i<FW;i++){const s=y*FW+i,r=Math.random()*3|0,dst=s-FW-r+1+Math.round(wind*Math.random()*2);const v=F[s]-(Math.random()*2.2|0);if(dst>=0&&dst<F.length)F[dst]=v>0?v:0}}
+function render(t){
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05060c');g.addColorStop(1,'#12100f');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const cx=W/2,gy=H*.86,fw=Math.min(W*.6,560),fh=fw*FH/FW*1.25;
+ const glow=x.createRadialGradient(cx,gy-fh*.2,10,cx,gy-fh*.2,Math.max(W,H)*.6*(.5+fuel*.6));glow.addColorStop(0,`rgba(255,140,50,${.18+.22*fuel})`);glow.addColorStop(1,'rgba(255,140,50,0)');x.fillStyle=glow;x.fillRect(0,0,W,H);
+ x.fillStyle='#030406';for(const tr of trees){const tx=tr.x*W,th=tr.h*H,tw=tr.w*W;if(Math.abs(tx-cx)<fw*.6)continue;x.beginPath();x.moveTo(tx,gy-th);x.lineTo(tx-tw,gy-th*.05);x.lineTo(tx+tw,gy-th*.05);x.closePath();x.fill()}
+ x.fillStyle='#0d0b0a';x.fillRect(0,gy-4,W,H-gy+4);
+ const D=img.data;for(let k=0;k<F.length;k++){const c=PAL[F[k]],j=k*4;D[j]=c[0];D[j+1]=c[1];D[j+2]=c[2];D[j+3]=c[3]}ox.putImageData(img,0,0);
+ x.imageSmoothingEnabled=true;x.globalCompositeOperation='lighter';x.drawImage(off,cx-fw/2,gy-fh-8,fw,fh);x.globalCompositeOperation='source-over';
+ // logs
+ x.save();x.translate(cx,gy-6);for(const [a,l] of [[-.35,fw*.42],[.35,fw*.42],[0,fw*.3]]){x.save();x.rotate(a);x.fillStyle='#3a2416';x.fillRect(-l/2,-9,l,18);x.fillStyle=`rgba(255,120,40,${.4+.4*fuel})`;x.fillRect(-l/2,4,l,4);x.fillStyle='#6b4a30';x.beginPath();x.ellipse(l/2,0,6,9,0,0,7);x.fill();x.restore()}x.restore();
+ // stones
+ for(let i=0;i<9;i++){const a=Math.PI*(i/8),sx=cx+Math.cos(a)*fw*.42*-1,sy=gy+4+Math.sin(a)*6;x.fillStyle=`rgb(${70+i%3*12},${68+i%3*10},${66+i%3*8})`;x.beginPath();x.ellipse(sx,sy,18,11,0,0,7);x.fill();x.fillStyle=`rgba(255,140,60,${.25*fuel})`;x.beginPath();x.ellipse(sx,sy-4,12,4,0,0,7);x.fill()}
+ // sparks
+ if(Math.random()<.3*fuel+.02)sparks.push({x:cx+(Math.random()-.5)*fw*.3,y:gy-fh*.4,vx:(Math.random()-.5)*30,vy:-60-Math.random()*80,l:1.5+Math.random()*2});
+ for(const s of sparks){s.vx+=wind*12/60+(Math.random()-.5)*4;s.x+=s.vx/60;s.y+=s.vy/60;s.l-=1/60;x.fillStyle=`rgba(255,${180+Math.random()*60|0},90,${Math.max(0,s.l/3)})`;x.fillRect(s.x,s.y,2,2)}sparks=sparks.filter(s=>s.l>0);
+ document.getElementById('ht').textContent=fuel>.8?'Le feu ronfle':fuel>.5?'Belles flammes':fuel>.25?'Il faiblit':fuel>.05?'Des braises':'Presque éteint';
+}
+function loop(t){fuel=Math.max(.04,fuel-.00025);wind*=.97;burn();render(t);requestAnimationFrame(loop)}
+let lastX=null;cv.addEventListener('pointerdown',e=>{lastX=e.clientX;fuel=Math.min(1.15,fuel+.05);for(let i=0;i<20;i++)sparks.push({x:W/2+(Math.random()-.5)*80,y:H*.7,vx:(Math.random()-.5)*120,vy:-80-Math.random()*140,l:1+Math.random()*2})});
+cv.addEventListener('pointermove',e=>{if(lastX==null)return;wind=Math.max(-3,Math.min(3,wind+(e.clientX-lastX)*.03));lastX=e.clientX});
+addEventListener('pointerup',()=>lastX=null);
+document.getElementById('lg').onclick=()=>{fuel=Math.min(1.15,fuel+.35)};
+document.getElementById('pc').onclick=()=>{fuel=Math.min(1.15,fuel+.12);for(let i=0;i<60;i++)sparks.push({x:W/2+(Math.random()-.5)*60,y:H*.72,vx:(Math.random()-.5)*160,vy:-100-Math.random()*200,l:1+Math.random()*2.5})};
+addEventListener('resize',size);size();for(let i=0;i<120;i++)burn();requestAnimationFrame(loop);
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

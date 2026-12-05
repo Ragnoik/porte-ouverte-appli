@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Musique de minuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: une nuit d'hiver sur les toits de Paris
+   IDEA une boîte à musique céleste : chaque étoile qui s'allume est une note
+   PICTURE le ciel entier en canvas, toits de zinc en bas, lumières-notes qui naissent et s'éteignent
+   COLOUR bleu de minuit #070b1e vers #1b2350, or pâle #ffe7a8, bleu glacier #a9c8ff, zinc #0c0f1c
+   TYPE Instrument Serif (titre) + Instrument Sans
+   LAYOUT ciel plein écran ; titre dans le coin haut gauche ; panneau de réglage posé sur les toits, en bas */
+:root{color-scheme:dark;--ink:#eef1ff;--dim:#aab3d6;--gold:#ffe7a8;--ice:#a9c8ff;--panel:rgba(9,12,30,.78);--line:rgba(169,200,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#070b1e;color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:manipulation}
+.head{position:fixed;top:calc(env(safe-area-inset-top,0px) + clamp(18px,4vw,44px));left:max(5vw,16px,env(safe-area-inset-left,0px));right:max(5vw,16px,env(safe-area-inset-right,0px));pointer-events:none}
+h1{font:400 clamp(44px,7vw,84px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0;color:var(--ink);text-shadow:0 0 28px rgba(7,11,30,.9)}
+.sub{margin:10px 0 0;max-width:34em;color:var(--dim);font-size:16px}
+.panel{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:max(5vw,16px,env(safe-area-inset-left,0px));right:max(5vw,16px,env(safe-area-inset-right,0px));margin-inline:auto;max-width:860px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:14px 22px;align-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#play{font:600 16px/1 "Instrument Sans",system-ui,sans-serif;color:#141a3a;background:var(--gold);border:0;border-radius:999px;padding:0 22px;height:48px;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap;box-shadow:0 0 0 0 rgba(255,231,168,.5);transition:transform .15s,box-shadow .3s}
+#play:hover{box-shadow:0 0 22px 2px rgba(255,231,168,.45)}
+#play:active{transform:scale(.97)}
+#play:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+#play svg{width:16px;height:16px;fill:currentColor}
+.ctl{display:grid;gap:4px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--dim)}
+.ctl output{color:var(--ink);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ice),var(--gold))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ice),var(--gold))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 0 12px var(--gold)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--gold)}
+.now{text-align:right;font-size:14px;color:var(--dim);line-height:1.35}
+.now b{display:block;font:400 22px/1.1 "Instrument Serif",Georgia,serif;color:var(--gold);white-space:nowrap}
+.hint{position:fixed;right:max(5vw,16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,52px));color:var(--dim);font-size:14px;text-align:right;pointer-events:none;max-width:14em}
+.hint b{display:block;font:400 30px/1 "Instrument Serif",Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.panel{grid-template-columns:auto minmax(0,1fr);gap:10px 16px}.now{grid-column:2;grid-row:1;text-align:right}.ctl{grid-column:1/-1}.hint{display:none}}
+@media(max-width:380px){#play{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){#play{transition:none}}
+</style>
+
+<canvas id="sky" aria-label="Ciel nocturne animé : chaque lumière qui apparaît joue une note. Touchez le ciel pour ajouter la vôtre."></canvas>
+
+<div class="head">
+  <h1>Musique de minuit</h1>
+  <p class="sub">Chaque lumière qui s'allume au-dessus des toits est une note. Plus elle naît haut, plus elle chante aigu. Touchez le ciel pour en ajouter une.</p>
+</div>
+<div class="hint" id="hint"><b id="clock">--:--</b><span id="until">heure de Paris</span></div>
+
+<div class="panel" role="group" aria-label="Réglages">
+  <button id="play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" id="ico"><path d="M3 1.5v13l11-6.5z"/></svg><span id="playTxt">Écouter</span></button>
+  <div class="ctl">
+    <label for="density">Densité du ciel <output id="densOut">Calme</output></label>
+    <input id="density" type="range" min="1" max="10" value="4">
+  </div>
+  <div class="ctl">
+    <label for="volume">Volume <output id="volOut">70 %</output></label>
+    <input id="volume" type="range" min="0" max="100" value="70">
+  </div>
+  <div class="now" aria-live="polite">Accord<b id="chord">en sommeil</b></div>
+</div>
+
+<script>
+{
+const cv=document.getElementById('sky'),g=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,DPR=1,roofY=0,bgStars=[],roofs=[],windows=[];
+let seed=20261203;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* ---------- harmonie ---------- */
+// Ré dorien, une progression lente qui ne se résout jamais tout à fait
+const CHORDS=[
+ {name:'Ré mineur 9',root:50,tones:[50,57,60,64,65,69,72,76,77,81,84]},
+ {name:'Si♭ majeur 7',root:46,tones:[46,58,62,65,69,70,74,77,81,82,86]},
+ {name:'Fa majeur 6/9',root:53,tones:[53,60,62,65,67,69,72,74,77,79,81,84]},
+ {name:'Do sus 2',root:48,tones:[48,55,60,62,67,72,74,79,84,86]},
+ {name:'Sol mineur 11',root:43,tones:[55,58,62,65,67,70,72,74,77,79,82,84]},
+ {name:'La mineur 7',root:45,tones:[57,60,64,67,69,72,76,79,81,84]}
+];
+const LO=57,HI=86;
+const mtof=m=>440*2**((m-69)/12);
+
+/* ---------- audio ---------- */
+let ac=null,master,dry,wet,dly,running=false,ci=0,chordT=0,nextNoteT=0,padVoices=[];
+function impulse(sec){const n=ac.sampleRate*sec,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.2}return b}
+function initAudio(){
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(ac.destination);
+ master=ac.createGain();master.gain.value=0;master.connect(comp);
+ dry=ac.createGain();dry.gain.value=.55;dry.connect(master);
+ const rev=ac.createConvolver();rev.buffer=impulse(6);wet=ac.createGain();wet.gain.value=.9;wet.connect(rev);rev.connect(master);
+ dly=ac.createDelay(2);dly.delayTime.value=.75;const fb=ac.createGain();fb.gain.value=.38;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+ dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(wet);lp.connect(master);
+}
+function out(node,pan){const p=ac.createStereoPanner?ac.createStereoPanner():null;if(p){p.pan.value=pan;node.connect(p);node=p}node.connect(dry);node.connect(wet);return node}
+function bell(midi,t,pan,vel){
+ const f=mtof(midi),len=3.5+Math.random()*3,env=ac.createGain();
+ env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(.16*vel,t+.012);env.gain.exponentialRampToValueAtTime(.0005,t+len);
+ [[1,1,'sine'],[2.001,.22,'sine'],[3.01,.07,'triangle'],[.5,.12,'sine']].forEach(([r,a,ty])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=f*r;gg.gain.value=a;o.connect(gg);gg.connect(env);o.start(t);o.stop(t+len+.1)});
+ out(env,pan);
+ if(Math.random()<.45){const s=ac.createGain();s.gain.value=.5;env.connect(s);s.connect(dly)}
+}
+function pad(ch,t){
+ padVoices.forEach(v=>{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+7);v.os.forEach(o=>o.stop(t+7.2))});
+ padVoices=[];
+ const notes=[ch.root-12,ch.root,ch.tones[1],ch.tones[2],ch.tones[3]];
+ notes.forEach((m,i)=>{
+  const gg=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=i<2?380:900;lp.Q.value=.4;
+  gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(i<2?.05:.022,t+6);
+  const os=[-7,7].map(d=>{const o=ac.createOscillator();o.type=i<2?'sine':'sawtooth';o.frequency.value=mtof(m);o.detune.value=d;o.connect(lp);o.start(t);return o});
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.05+i*.013;lg.gain.value=i<2?60:260;lfo.connect(lg);lg.connect(lp.frequency);lfo.start(t);os.push(lfo);
+  lp.connect(gg);out(gg,(i-2)*.25);padVoices.push({g:gg,os});
+ });
+}
+const density=()=>+document.getElementById('density').value;
+
+/* ---------- lumières ---------- */
+const lights=[],ripples=[];let shooting=null;
+const yOf=m=>roofY*.12+(1-(m-LO)/(HI-LO))*roofY*.78;
+function spawn(midi,x,vel=1,t){
+ if(!ac)return;const when=t??ac.currentTime+.02;
+ bell(midi,when,(x/W)*1.6-.8,vel);
+ const y=yOf(midi)+(rnd()-.5)*24,hue=midi>74?'ice':'gold';
+ const delay=Math.max(0,(when-ac.currentTime)*1000);
+ setTimeout(()=>{lights.push({x,y,b:performance.now(),life:4200+rnd()*2600,r:2+vel*2.5,hue});ripples.push({x,y,b:performance.now()});
+  if(windows.length&&rnd()<.35){const w=windows[Math.floor(rnd()*windows.length)];w.glow=1}},delay);
+}
+function pickNote(ch){const pool=ch.tones.filter(m=>m>=LO&&m<=HI);return pool[Math.floor(Math.random()*pool.length)]}
+function scheduler(){
+ if(!running)return;const now=ac.currentTime;
+ if(now>=chordT){const ch=CHORDS[ci%CHORDS.length];pad(ch,chordT);document.getElementById('chord').textContent=ch.name;chordT+=16;ci++}
+ while(nextNoteT<now+.4){
+  const d=density(),ch=CHORDS[(ci-1+CHORDS.length)%CHORDS.length];
+  if(Math.random()<.12+d*.07){
+   const m=pickNote(ch);spawn(m,W*(.08+Math.random()*.84),.55+Math.random()*.45,nextNoteT);
+   if(d>6&&Math.random()<.25)spawn(pickNote(ch),W*(.08+Math.random()*.84),.4,nextNoteT+.25);
+  }
+  if(Math.random()<.004*d)shootingStar(nextNoteT,ch);
+  nextNoteT+=.5;
+ }
+ setTimeout(scheduler,100);
+}
+function shootingStar(t,ch){
+ const pool=ch.tones.filter(m=>m>=LO+5&&m<=HI).slice(-5).reverse(),x0=W*(.3+Math.random()*.6),y0=roofY*(.1+Math.random()*.2);
+ setTimeout(()=>{shooting={x0,y0,b:performance.now()}},Math.max(0,(t-ac.currentTime)*1000));
+ pool.forEach((m,i)=>bell(m,t+i*.12,.3-i*.15,.35));
+}
+
+/* ---------- dessin ---------- */
+function build(){
+ DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);
+ roofY=H*(W<600?.66:.78);seed=1903;
+ bgStars=Array.from({length:Math.round(W*H/2600)},()=>({x:rnd()*W,y:rnd()*roofY,r:rnd()**3*1.4+.3,p:rnd()*6.28,s:.4+rnd()*1.2}));
+ roofs=[];windows=[];let x=-20;
+ while(x<W+20){const w=50+rnd()*130,h=H-roofY+ (rnd()*.5+.2)*(H-roofY)*.9,top=H-h,mans=12+rnd()*18;
+  roofs.push({x,w,top,mans,ch:Array.from({length:1+Math.floor(rnd()*3)},()=>({x:x+10+rnd()*(w-26),w:6+rnd()*8,h:10+rnd()*16}))});
+  const rows=Math.floor((h-mans-10)/22);for(let r=0;r<rows;r++)for(let c=8;c<w-14;c+=18)if(rnd()<.13)windows.push({x:x+c,y:top+mans+10+r*22,glow:0,base:.35+rnd()*.5});
+  if(rnd()<.6)windows.push({x:x+w/2-4,y:top+mans*.35,glow:0,base:.5,dormer:1});
+  x+=w-2;}
+}
+function drawStatic(){
+ const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#04061a');sky.addColorStop(.55,'#0e1640');sky.addColorStop(.82,'#26305f');sky.addColorStop(1,'#1a1f44');
+ g.fillStyle=sky;g.fillRect(0,0,W,H);
+ const mx=W*.8,my=roofY*.28,mr=Math.max(16,Math.min(W,H)*.035);
+ const halo=g.createRadialGradient(mx,my,mr*.5,mx,my,mr*6);halo.addColorStop(0,'rgba(255,240,200,.22)');halo.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=halo;g.fillRect(mx-mr*6,my-mr*6,mr*12,mr*12);
+ g.save();g.beginPath();g.arc(mx,my,mr,0,7);g.clip();g.fillStyle='#fff3d4';g.beginPath();g.rect(mx-mr,my-mr,mr*2,mr*2);g.arc(mx+mr*.42,my-mr*.18,mr*.92,0,7);g.fill('evenodd');g.restore();
+}
+const glow=(x,y,r,c,a)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c.replace('A',a));gr.addColorStop(1,c.replace('A',0));g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)};
+const COL={gold:'rgba(255,231,168,A)',ice:'rgba(169,200,255,A)'};
+function frame(now){
+ drawStatic();
+ for(const s of bgStars){const tw=reduce?.8:.55+.45*Math.sin(now/1000*s.s+s.p);g.fillStyle=`rgba(230,236,255,${tw*.8})`;g.fillRect(s.x,s.y,s.r,s.r)}
+ if(shooting){const k=(now-shooting.b)/1100;if(k>1)shooting=null;else{const x=shooting.x0-k*W*.25,y=shooting.y0+k*roofY*.18,gr=g.createLinearGradient(x,y,x+120,y-86);gr.addColorStop(0,`rgba(255,255,255,${1-k})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=gr;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+120,y-86);g.stroke()}}
+ for(let i=ripples.length-1;i>=0;i--){const r=ripples[i],k=(now-r.b)/2200;if(k>1){ripples.splice(i,1);continue}g.strokeStyle=`rgba(255,240,210,${(1-k)*.35})`;g.lineWidth=1;g.beginPath();g.arc(r.x,r.y,6+k*60,0,7);g.stroke()}
+ for(let i=lights.length-1;i>=0;i--){const l=lights[i],k=(now-l.b)/l.life;if(k>1){lights.splice(i,1);continue}
+  const a=k<.04?k/.04:(1-k)**1.6,c=COL[l.hue];glow(l.x,l.y,l.r*14*(1+k*.4),c,a*.5);glow(l.x,l.y,l.r*3,c,a);
+  g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(l.x,l.y,l.r*.7,0,7);g.fill();
+  if(!reduce){g.strokeStyle=c.replace('A',a*.6);g.lineWidth=.8;const s=l.r*6*a;g.beginPath();g.moveTo(l.x-s,l.y);g.lineTo(l.x+s,l.y);g.moveTo(l.x,l.y-s);g.lineTo(l.x,l.y+s);g.stroke()}}
+ // toits de zinc
+ for(const r of roofs){g.fillStyle='#0c0f22';for(const c of r.ch){g.fillRect(c.x,r.top-c.h,c.w,c.h+2);g.fillStyle='#141936';g.fillRect(c.x-1.5,r.top-c.h-3,c.w+3,3);g.fillStyle='#0c0f22'}
+  g.fillStyle='#10142c';g.beginPath();g.moveTo(r.x,r.top+r.mans);g.lineTo(r.x+r.mans*.5,r.top);g.lineTo(r.x+r.w-r.mans*.5,r.top);g.lineTo(r.x+r.w,r.top+r.mans);g.closePath();g.fill();
+  g.fillStyle='rgba(150,170,230,.12)';g.fillRect(r.x+r.mans*.5,r.top,r.w-r.mans,1.2);
+  g.fillStyle='#0a0d1d';g.fillRect(r.x,r.top+r.mans,r.w,H);}
+ for(const w of windows){w.glow*=.985;const a=Math.min(1,w.base*.55+w.glow);g.fillStyle=`rgba(255,${200+w.glow*40|0},120,${a})`;g.fillRect(w.x,w.y,w.dormer?8:7,w.dormer?9:11);if(w.glow>.05)glow(w.x+4,w.y+5,26,COL.gold,w.glow*.35)}
+ requestAnimationFrame(frame);
+}
+
+/* ---------- interface ---------- */
+const playBtn=document.getElementById('play'),ico=document.getElementById('ico');
+const NAMES=['Presque rien','Presque rien','Calme','Calme','Calme','Tranquille','Tranquille','Vivant','Vivant','Foisonnant'];
+const setDens=()=>document.getElementById('densOut').textContent=NAMES[density()-1];
+const setVol=()=>{const v=+document.getElementById('volume').value;document.getElementById('volOut').textContent=v+' %';if(ac&&running)master.gain.setTargetAtTime(v/100*.9,ac.currentTime,.3)};
+async function toggle(){
+ try{
+  if(!ac)initAudio();await ac.resume();
+  running=!running;
+  if(running){chordT=nextNoteT=ac.currentTime+.1;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(+document.getElementById('volume').value/100*.9,ac.currentTime,.8);scheduler()}
+  else{master.gain.setTargetAtTime(0,ac.currentTime,.6);document.getElementById('chord').textContent='en pause'}
+  playBtn.setAttribute('aria-pressed',running);document.getElementById('playTxt').textContent=running?'Pause':'Écouter';
+  ico.innerHTML=running?'<path d="M3 1.5h3.5v13H3zM9.5 1.5H13v13H9.5z"/>':'<path d="M3 1.5v13l11-6.5z"/>';
+ }catch(e){document.getElementById('chord').textContent='son indisponible'}
+}
+playBtn.addEventListener('click',toggle);
+document.getElementById('density').addEventListener('input',setDens);
+document.getElementById('volume').addEventListener('input',setVol);
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();toggle()}});
+cv.addEventListener('pointerdown',async e=>{
+ if(!running)await toggle();if(!running||e.clientY>roofY)return;
+ const ch=CHORDS[(ci-1+CHORDS.length)%CHORDS.length],t=1-(e.clientY-roofY*.12)/(roofY*.78),target=LO+t*(HI-LO);
+ const pool=ch.tones.filter(m=>m>=LO&&m<=HI),m=pool.reduce((a,b)=>Math.abs(b-target)<Math.abs(a-target)?b:a);
+ bell(m,ac.currentTime+.01,(e.clientX/W)*1.6-.8,.9);
+ lights.push({x:e.clientX,y:e.clientY,b:performance.now(),life:5200,r:4.5,hue:'gold'});ripples.push({x:e.clientX,y:e.clientY,b:performance.now()});
+});
+// horloge de Paris, et douze coups doux à minuit
+const fmt=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+let chimed='';
+function tick(){
+ const [h,m,s]=fmt.format(new Date()).split(':').map(Number);
+ document.getElementById('clock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ const left=((24*60)-(h*60+m))%(24*60);
+ document.getElementById('until').textContent=left===0?'Minuit sonne':left<=90?`Minuit dans ${left} min`:'heure de Paris';
+ const key=new Date().toDateString();
+ if(h===0&&m===0&&running&&chimed!==key){chimed=key;for(let i=0;i<12;i++)setTimeout(()=>spawn(62+(i%2?7:0),W*(.2+i*.055),.9),i*2600)}
+}
+setInterval(tick,1000);tick();
+addEventListener('resize',build);build();setDens();requestAnimationFrame(frame);
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

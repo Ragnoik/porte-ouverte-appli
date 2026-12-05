@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Théâtre des Ombres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a100c;--bois:#3a2214;--or:#e2b866;--txt:#f2e4c8;--mut:#b8a488;--vel:#7a1c22;--card:#24160f;--line:#ffffff1c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#2e1a12,#120a07 70%) fixed;background-color:var(--bg);color:var(--txt);font-family:'EB Garamond',Georgia,serif;font-size:17px}
+h1,h2,h3{font-family:'IM Fell French Canon',Georgia,serif;font-weight:400;margin:0}
+header{text-align:center;padding:22px 16px 10px}
+header h1{font-size:clamp(30px,6vw,50px);color:var(--or)}
+header p{max-width:680px;margin:6px auto 0;color:var(--mut);font-style:italic;line-height:1.45}
+main{max-width:1120px;margin:0 auto;padding:0 16px 40px}
+.scene{position:relative;border-radius:10px;padding:14px;background:linear-gradient(#4a2a18,#2a170e);box-shadow:0 10px 40px #000a,inset 0 0 0 2px #7a4a2a}
+.scene:before{content:'';position:absolute;left:50%;top:2px;transform:translateX(-50%);width:120px;height:10px;border-radius:0 0 60px 60px;background:#7a4a2a}
+#st{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;touch-action:none;cursor:grab;background:#000}
+#st.drag{cursor:grabbing}
+#carton{position:absolute;left:50%;bottom:30px;transform:translateX(-50%) rotate(-.6deg);background:#f4e8cc;color:#2a1a10;font-family:'IM Fell French Canon',Georgia,serif;font-size:clamp(15px,2.3vw,24px);padding:8px 22px;max-width:78%;text-align:center;box-shadow:0 4px 14px #0008;border-radius:2px;opacity:0;transition:opacity .6s;pointer-events:none;line-height:1.3}
+#carton.on{opacity:1}
+#rec{position:absolute;right:28px;top:26px;background:#000a;color:#ffb0b0;padding:3px 12px;border-radius:14px;font-size:15px;pointer-events:none}
+#rec b{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e33;margin-right:6px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.panel h3{font-size:20px;color:var(--or);margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:#3a2618;color:var(--txt);border:1px solid #ffffff26;border-radius:18px;padding:6px 14px;font:inherit;font-size:16px;cursor:pointer;line-height:1.2}
+.btn:hover{border-color:var(--or)}
+.btn.on{background:var(--or);color:#2a1a0c;border-color:var(--or)}
+.btn.rec{background:#7a1c22;border-color:#c04848}
+.btn.big{font-size:18px;padding:8px 18px}
+.btn:disabled{opacity:.4;cursor:default}
+label.sl{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
+label.sl input{width:130px;accent-color:var(--or)}
+#coul{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.pup{flex:0 0 auto;width:86px;background:#f1dcaa;border:none;border-radius:8px;padding:4px 4px 2px;cursor:pointer;color:#2a1a0c;font:inherit;font-size:13px;line-height:1.1}
+.pup img{width:78px;height:62px;display:block;margin:0 auto 2px}
+.pup:hover{outline:2px solid var(--or)}
+#sel .nom{font-family:'IM Fell French Canon';font-size:19px;color:var(--or);margin-right:6px}
+input.t{background:#1a100a;border:1px solid #ffffff2a;color:var(--txt);border-radius:8px;padding:6px 10px;font:inherit;font-size:16px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}label.sl input{width:100px}.scene{padding:8px}#rec{right:16px;top:14px}}
+.piece{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #ffffff18}
+.piece .n{flex:1;line-height:1.25}
+.piece .n i{color:var(--mut);font-size:14px}
+.hint{color:var(--mut);font-size:14px;font-style:italic;margin-top:6px}
+textarea{width:100%;min-height:70px;background:#1a100a;color:var(--txt);border:1px solid #ffffff2a;border-radius:8px;font:13px monospace;padding:6px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:10px;font-style:italic}
+</style>
+</head>
+<body>
+<header>
+<h1>Le Théâtre des Ombres</h1>
+<p id="intro"></p>
+</header>
+<main>
+<div class="scene" id="scene"><canvas id="st" width="1600" height="900"></canvas><div id="carton"></div><div id="rec" hidden><b></b><span id="rect">0:00</span></div></div>
+
+<div class="panel" id="selp">
+ <div class="row" id="sel"><span class="nom" id="selnom">Rien en main</span>
+  <button class="btn" id="bflip">↔ Retourner</button><button class="btn" id="bfront">Devant</button><button class="btn" id="bdel">Retirer</button>
+  <label class="sl">Taille <input type="range" id="rs" min="0.25" max="2" step="0.01"></label>
+  <label class="sl">Pencher <input type="range" id="rr" min="-3.14" max="3.14" step="0.01"></label>
+  <label class="sl">Près de la lampe <input type="range" id="rd" min="0" max="1" step="0.01"></label>
+ </div>
+ <div class="hint" id="selhint">Choisis une silhouette dans les coulisses, puis fais-la glisser sur l’écran. Plus elle s’approche de la lampe, plus son ombre grandit et devient floue.</div>
+</div>
+
+<div class="panel"><h3>Les coulisses</h3><div id="coul"></div></div>
+
+<div class="grid">
+ <div class="panel"><h3>La lumière</h3>
+  <div class="row"><button class="btn" data-l="bougie">🕯 Bougie</button><button class="btn" data-l="lune">☾ Clair de lune</button><button class="btn" data-l="aube">✺ Aube</button><button class="btn" data-l="braise">♨ Braise</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="btoits">Rangée de toits</button><button class="btn" id="bvide">Vider la scène</button></div>
+ </div>
+ <div class="panel"><h3>La régie</h3>
+  <div class="row"><button class="btn big" id="brec">● Enregistrer</button><button class="btn big" id="bplay" disabled>▶ Revoir la prise</button></div>
+  <div class="row" style="margin-top:8px"><input class="t" id="tcar" placeholder="Texte d’un carton…" style="flex:1"><button class="btn" id="bcar">Montrer le carton</button></div>
+  <div class="row" style="margin-top:8px"><input class="t" id="ttit" placeholder="Titre de la pièce" style="flex:1"><button class="btn" id="bsave" disabled>Garder la pièce</button></div>
+  <div class="hint">Pendant l’enregistrement, bouge les silhouettes et montre des cartons : tout est noté, à la seconde près.</div>
+ </div>
+</div>
+
+<div class="grid">
+ <div class="panel"><h3>Le répertoire de la troupe</h3><div id="rep"></div></div>
+ <div class="panel"><h3>Mes pièces</h3><div id="mes"></div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mut)">Échanger une pièce avec quelqu’un</summary>
+   <div class="hint">« Copier » met la pièce choisie dans le presse-papiers sous forme de texte. Colle le texte d’une autre personne ci-dessous pour l’ajouter à tes pièces.</div>
+   <textarea id="imp" placeholder="Colle ici le texte d’une pièce…"></textarea><button class="btn" id="bimp">Ajouter cette pièce</button> <span id="impmsg" class="hint"></span>
+  </details>
+ </div>
+</div>
+<footer id="foot"></footer>
+</main>
+<script>
+// ============================================================
+//  BRUMEUIL — le monde de la Porte Ouverte
+//  Canon partagé par toutes les créations (Atlas, Bureau des
+//  Objets Perdus, Contes, Radio, Le Veilleur de Minuit).
+//  Coordonnées de carte : x 0–1000, y 0–700 (nord en haut).
+// ============================================================
+const CANON={
+ ville:{
+  nom:'Brumeuil',
+  devise:'Laisse la porte ouverte.',
+  resume:'Brumeuil est une ville de port, de ruelles et de brume, bâtie à l’embouchure de la Lente, une rivière qui coule à l’envers la nuit. Tout a commencé par une porte : une arche de pierre, debout toute seule sur une colline, grande ouverte sur rien. On raconte que quiconque la franchit à minuit passe du côté de la ville qui rêve. Depuis, Brumeuil vit deux fois : une fois le jour, comme toutes les villes, et une fois la nuit, à sa façon.',
+  population:'environ 40 000 dormeurs, 3 000 veilleurs, et un nombre de chats que personne n’a jamais réussi à compter.',
+  climat:'Brumeux du crépuscule à l’aube. La brume ne vient pas de la mer : elle est tissée, chaque soir, par les Tisserandes du faubourg.',
+ },
+ lieux:[
+  {id:'porte',nom:'La Porte Ouverte',quartier:'Les Hauts',x:470,y:95,
+   accroche:'Une arche de pierre, seule sur la colline, ouverte sur le vent.',
+   texte:['Personne n’a construit la Porte. Les premiers bergers l’ont trouvée là, debout au sommet des Hauts, sans mur ni maison autour, avec ses deux battants de chêne grands ouverts. Ils ont essayé de la fermer : les battants se rouvraient toujours, doucement, comme quelqu’un qui ne veut pas vexer.',
+    'C’est autour de cette arche qu’est née la ville. La règle la plus ancienne de Brumeuil en vient : on ne ferme jamais tout à fait sa porte la nuit. Une fente, une chatière, une fenêtre entrebâillée suffisent. Ce qui a besoin d’entrer doit pouvoir entrer.',
+    'À minuit, ceux qui franchissent la Porte disent que rien ne change… sauf la ville, qui se met à rêver un peu plus fort.'],
+   habitants:['Le Gardien sans clé'],
+   legende:'Une fois par siècle, la Porte se referme d’elle-même pendant une seule seconde. Ce jour-là, tous les habitants de Brumeuil éternuent en même temps.',
+   voir:'Les marques de mains polies dans la pierre, à hauteur d’enfant.',son:'Le vent qui passe dans l’arche et fait une note de flûte, toujours un la.'},
+  {id:'carillon',nom:'La Place du Carillon',quartier:'Centre',x:500,y:330,
+   accroche:'Le cœur de la ville, sa tour, et ses sept cloches.',
+   texte:['La Tour du Carillon porte sept cloches : Do, Ré, Mi, Fa, Sol, La, Si. Chaque nuit à minuit, elles sonnent l’Air de Brumeuil, et c’est cet air qui permet à la nuit de finir et au matin de venir. Sans lui, l’horloge reste bloquée sur minuit.',
+    'Augustin, le gardien, monte les deux cent douze marches chaque soir pour graisser les battants. Sur la place, la fontaine aux bulles ne s’arrête jamais, et Monsieur Jules, somnambule de profession, y fait sa promenade en pyjama.',
+    'Les vitraux de la tour prennent une couleur par note. Quand les sept brillent, on dit que la ville est « accordée ».'],
+   habitants:['Augustin, gardien du Carillon','Monsieur Jules, somnambule','Nina, qui ne dort pas','Marcel, boulanger'],
+   legende:'La nuit où le carillon s’est tu, ses sept notes se sont envolées comme des oiseaux. C’est un jeune Veilleur qui les a ramenées une à une, et le matin est revenu.',
+   voir:'La fontaine : souffle dessus et les bulles montent jusqu’à la lune.',son:'Le tic-tac géant de l’horloge, qu’on entend jusque dans les caves.'},
+  {id:'vieille',nom:'La Vieille Ville',quartier:'Ouest',x:330,y:280,
+   accroche:'Ruelles pavées, réverbères et allumeurs.',
+   texte:['C’est le quartier des allumeurs de réverbères. Chaque réverbère a un nom, gravé sous sa lanterne, et les allumeurs les saluent en passant. Le Père Mèche en a allumé quarante mille, et il prétend se souvenir de chacun.',
+    'L’Horlogerie Pendule, tenue par Hortense, répare tout ce qui fait tic-tac, y compris les cœurs, dit l’enseigne. Les maisons y ont des fenêtres basses, pour que les chats puissent regarder dedans.'],
+   habitants:['Le Père Mèche, ancien allumeur','Hortense Pendule, horlogère','Gertrude, Coucou et Minute, ses trois horloges apprivoisées'],
+   legende:'Les Ombres soufflent les petites flammes, mais elles ont peur des réverbères qui ont un nom.',
+   voir:'Le réverbère n° 1, dit « Le Doyen », qui n’a jamais été éteint.',son:'Le grésillement des mèches, et parfois un pas qui n’est à personne.'},
+  {id:'observatoire',nom:'L’Observatoire',quartier:'Les Hauts',x:380,y:150,
+   accroche:'Une coupole, une lunette, et un ciel qu’on redessine.',
+   texte:['Léonie, l’astronome, tient le registre des constellations de Brumeuil. Elles ne sont pas les mêmes qu’ailleurs : on y voit la Lanterne, le Chat qui dort, la Clé des songes, le Grand Parapluie et la Théière.',
+    'Chaque nuit, Léonie vérifie que les étoiles sont bien reliées entre elles. Il arrive qu’un trait se décroche. Il faut alors le retracer à la main, avec un fil d’argent et beaucoup de patience.'],
+   habitants:['Léonie, astronome'],
+   legende:'La Clé des songes est la seule constellation qui change de place : elle se met toujours au-dessus de la maison de quelqu’un qui a perdu quelque chose.',
+   voir:'Le carnet de Léonie, où chaque étoile a un prénom.',son:'Le grincement de la coupole qui tourne, comme un vieux bateau.'},
+  {id:'serre',nom:'La Serre de Minuit',quartier:'Nord',x:600,y:170,
+   accroche:'Des fleurs qui ne s’ouvrent qu’à la lune.',
+   texte:['Capucine y cultive les fleurs nocturnes : la Belle-de-nuit, la Lunaire, l’Ombrelle d’argent, l’Étoile de sable, et la très rare Veilleuse, qui ne fleurit que si quelqu’un la regarde toute la nuit.',
+    'La serre est chauffée par un poêle qui brûle des pommes de pin et de vieilles lettres d’amour, données par les habitants. Capucine dit que c’est ce qui fait si bon parfum.'],
+   habitants:['Capucine, botaniste'],
+   legende:'Une graine de Veilleuse plantée sous un oreiller donne des rêves en couleurs.',
+   voir:'Le grand herbier, où chaque fleur est pressée avec un souvenir.',son:'Le goutte-à-goutte, et le bruit très léger des pétales qui s’ouvrent.'},
+  {id:'station',nom:'La Station Fantôme',quartier:'Nord-Est',x:780,y:150,
+   accroche:'Terminus de la Ligne Lente, la dernière rame.',
+   texte:['La Ligne Lente est le métro de Brumeuil. Elle n’a qu’une rame, la dernière, et elle ne passe que lorsque quelqu’un en a vraiment besoin. Ses fenêtres sont couleur menthe et ses sièges sont toujours chauds.',
+    'Firmin, le contrôleur, poinçonne les tickets avec le poinçon de son grand-père. Il n’a jamais vendu un seul ticket : à Brumeuil, le métro est gratuit, mais il faut savoir où l’on va.'],
+   habitants:['Firmin, contrôleur de la dernière rame'],
+   legende:'Entre la Place et le Port, la rame traverse une station qui n’existe sur aucun plan : la station Hier. Ceux qui y descendent retrouvent une chose qu’ils avaient oubliée.',
+   voir:'L’horloge du quai, qui affiche l’heure qu’il serait si l’on avait pris son temps.',son:'Le roulement doux de la rame, et une annonce que personne n’a enregistrée.'},
+  {id:'jardin',nom:'Le Jardin de Sable',quartier:'Est',x:800,y:330,
+   accroche:'Trois pierres, des cercles ratissés, et beaucoup de silence.',
+   texte:['Basile ratisse le jardin depuis trente ans. Il dit que le sable garde la forme des pensées : si l’on ratisse en colère, les lignes sont tordues le lendemain.',
+    'Les pierres du jardin écoutent. On vient leur confier des secrets, à voix très basse, et elles ne les répètent jamais, sauf à la pluie.'],
+   habitants:['Basile, ratisseur'],
+   legende:'Si l’on pose l’oreille sur la plus grande pierre, on entend la mer, même si on est très loin de la mer.',
+   voir:'Le râteau de Basile, dont les dents sont en os de baleine.',son:'Presque rien. Le frottement du râteau.'},
+  {id:'port',nom:'Le Port et le Phare',quartier:'Sud-Est',x:790,y:520,
+   accroche:'Des bateaux de pêche, un phare rayé, et une gardienne.',
+   texte:['Le Port de Brumeuil pêche la sardine le jour et les reflets la nuit. Les reflets de lune, mis en bocal, servent à éclairer les caves et à soigner les chagrins légers.',
+    'Le Phare, rayé rouge et blanc, est tenu par la Capitaine Ambre. Sa lentille est faite de miroirs qu’il faut orienter à la main. Quand il tourne, il ne guide pas seulement les bateaux : il guide aussi les rêves qui rentrent tard.'],
+   habitants:['Capitaine Ambre, gardienne du phare','Les pêcheurs de reflets'],
+   legende:'Au large, l’Île aux Baleines chante les nuits de marée haute. Les marins disent que le phare lui répond.',
+   voir:'Les bocaux de reflets alignés sur le quai, qui brillent plus fort quand on leur parle.',son:'Les drisses contre les mâts, et le grand souffle du phare.'},
+  {id:'marais',nom:'Le Marais aux Lanternes',quartier:'Sud-Ouest',x:220,y:500,
+   accroche:'Passerelles de bois, roseaux, et les lucioles d’Odile.',
+   texte:['Le marais est un labyrinthe d’îlots reliés par des passerelles. Odile, la passeuse, y conduit sa barque à la lumière de ses lucioles. Elles ont chacune un nom de lune : Pleine, Rousse, Bleue, Gibbeuse, Noire et Petite.',
+    'Au fond de l’eau dorment des choses que la ville a laissé tomber : des clés, des alliances, une cloche, et, dit-on, une note de musique qui a mis des siècles à couler.'],
+   habitants:['Odile, passeuse','Les grenouilles chanteuses'],
+   legende:'Les grenouilles du marais chantent en do majeur. Une fois l’an, pour la Fête des Lanternes, elles essaient le mineur, et tout le monde pleure un peu.',
+   voir:'La cabane d’Odile, et le bocal vide où dorment les lucioles le jour.',son:'Les grenouilles, la rame qui entre dans l’eau, et les lucioles qui font un bruit de sucre.'},
+  {id:'parc',nom:'Le Parc du Feu de Camp',quartier:'Sud',x:500,y:520,
+   accroche:'Un feu qui ne s’éteint jamais, et un conteur.',
+   texte:['Au milieu du parc brûle un feu allumé le premier soir de la ville. Il n’a jamais été éteint. Chacun y apporte une bûche, une histoire, ou les deux.',
+    'Gaspard, le conteur, connaît toutes les histoires de Brumeuil, plus quelques-unes qui ne sont pas encore arrivées. Il dit que les poèmes, c’est comme le feu : ça se partage.'],
+   habitants:['Gaspard, conteur'],
+   legende:'Si l’on jette dans le feu un mot qu’on ne dit plus, il en sort une étincelle bleue.',
+   voir:'Le cercle de pierres, dont chacune porte un prénom de veilleur.',son:'Le crépitement, et la voix de Gaspard, grave comme une cave.'},
+  {id:'lente',nom:'La Lente et le Pont des Soupirs-Légers',quartier:'Rivière',x:640,y:420,
+   accroche:'Une rivière qui coule à l’envers la nuit.',
+   texte:['La Lente descend des Hauts jusqu’à la mer le jour. La nuit, elle remonte, sans se presser, et rapporte vers les collines tout ce que la ville a jeté dans la journée : des bouchons, des feuilles, des mots d’excuse.',
+    'Sur le Pont des Soupirs-Légers, on vient laisser un soupir. Les soupirs, plus légers que l’air, s’accrochent sous les arches comme des nids d’hirondelles. Au printemps, ils s’envolent.'],
+   habitants:['Les passeurs de bouchons'],
+   legende:'Celui qui lance une pièce du pont la nuit la retrouve le lendemain dans sa poche, un peu mouillée.',
+   voir:'Les soupirs accrochés sous la troisième arche.',son:'L’eau qui remonte, avec un bruit de page qu’on tourne à l’envers.'},
+  {id:'marche',nom:'Le Marché des Choses Perdues',quartier:'Les Quais',x:690,y:300,
+   accroche:'À chaque nouvelle lune, on y achète ce qu’on a perdu.',
+   texte:['Une nuit par mois, sous les arcades des Quais, s’installe le Marché des Choses Perdues. On y trouve des parapluies, des boutons, des chaussettes seules, des prénoms d’amis d’enfance, et l’envie de chanter.',
+    'On n’y paie pas avec de l’argent : on y paie avec un souvenir. Un petit pour un parapluie, un grand pour une amitié. Les marchands disent qu’ils rendent tous les souvenirs à la fin, mais personne n’a jamais vérifié.'],
+   habitants:['Madame Brocante','Le Marchand de Parapluies','Le Vendeur de Boutons'],
+   legende:'Une fois, quelqu’un y a retrouvé son ombre. Elle était en solde.',
+   voir:'L’étal des chaussettes seules, classées par couleur et par tristesse.',son:'Un murmure de foule, et des petites cloches de marchandage.'},
+  {id:'bureau',nom:'Le Bureau des Objets Perdus',quartier:'Rue des Égarés',x:430,y:400,
+   accroche:'Ouvert de minuit à l’aube, rue des Égarés.',
+   texte:['Tout ce qui se perd à Brumeuil finit un jour sur les étagères du Bureau des Objets Perdus. Les objets y arrivent seuls, par la chatière, par la cheminée, ou par la Lente qui les remonte la nuit.',
+    'Joséphine Trouvaille tient le Bureau. Elle connaît chaque objet par son histoire, et chaque visiteur par ce qu’il a perdu. Sa règle : on ne rend un objet qu’à celui qui sait le décrire.'],
+   habitants:['Joséphine Trouvaille, préposée','Écrou, son chat'],
+   legende:'Au fond du Bureau, une étagère reste vide. Elle attend la chose la plus importante qu’on puisse perdre. Joséphine refuse de dire laquelle.',
+   voir:'Le grand registre, tenu à l’encre violette depuis l’an 403.',son:'Le tintement de la sonnette, et les tiroirs qui se ferment tout seuls.'},
+  {id:'toits',nom:'Les Toits',quartier:'Au-dessus',x:420,y:230,
+   accroche:'La république des chats, au-dessus des cheminées.',
+   texte:['Au-dessus de la ville, il y a une autre ville : celle des toits. Les chats y ont leurs rues, leurs places et leur parlement, qui siège sur la grande cheminée de la boulangerie, parce qu’il y fait chaud.',
+    'Le président est élu au ronron. Le titulaire actuel s’appelle Minuit, un chat noir qui suit les veilleurs et qui voit très bien dans le noir.'],
+   habitants:['Minuit, président des chats','Le Parlement des Toits'],
+   legende:'Les chats comptent les étoiles à voix basse. Le jour où ils trouveront le même nombre, il y aura une grande fête.',
+   voir:'La cheminée de la boulangerie, et ses coussins en tuiles.',son:'Des ronrons en chœur, et des tuiles qui tintent.'},
+  {id:'bibliotheque',nom:'La Bibliothèque Inondée',quartier:'Les Quais',x:640,y:610,
+   accroche:'Des livres sous l’eau, et des poissons qui lisent.',
+   texte:['Il y a cent ans, la mer est montée et n’est jamais tout à fait redescendue dans la Bibliothèque. On y lit en barque, ou en apnée. Les livres du rez-de-chaussée sont devenus des aquariums de mots.',
+    'Sœur Marée, la bibliothécaire, a appris aux poissons à ranger les livres. Ils les classent par couleur, ce qui rend les recherches longues mais très jolies.'],
+   habitants:['Sœur Marée, bibliothécaire','Les poissons-lecteurs'],
+   legende:'Un livre du fond n’a jamais été lu. Les poissons tournent autour sans oser l’ouvrir.',
+   voir:'La salle de lecture du premier, où l’eau arrive aux genoux.',son:'Des bulles, et le bruissement des pages mouillées.'},
+  {id:'ile',nom:'L’Île aux Baleines',quartier:'Au large',x:900,y:620,
+   accroche:'Une île qui respire, au large du phare.',
+   texte:['Vue du phare, c’est une île couverte de mousse et de petits arbres. Mais certaines nuits, l’île souffle un grand jet d’écume vers les étoiles. Les marins savent qu’elle est vivante : c’est la Baleine des Songes, endormie depuis mille ans.',
+    'Les rêves de Brumeuil, quand ils s’échappent par les cheminées, vont parfois se reposer sur son dos. Elle les garde au chaud jusqu’au matin.'],
+   habitants:['La Baleine des Songes'],
+   legende:'Quand la Baleine chante, la marée monte. Quand elle se tait, on dit qu’elle écoute la ville.',
+   voir:'Le jet d’écume, les nuits de pleine lune.',son:'Un chant très grave, qu’on sent dans les pieds avant de l’entendre.'},
+  {id:'tisserands',nom:'Le Faubourg des Tisserandes',quartier:'Nord-Ouest',x:200,y:200,
+   accroche:'C’est ici qu’on tisse la brume.',
+   texte:['La brume de Brumeuil ne vient pas de la mer. Elle est tissée chaque soir, sur de grands métiers en bois, par les Tisserandes du faubourg. Il leur faut de la laine de nuage, du fil de pluie, et un peu de silence.',
+    'La brume protège la ville des tempêtes, des regards trop curieux et des mauvais rêves. Au matin, on la défait et on la range dans de grands paniers.'],
+   habitants:['La Mère Navette, doyenne des Tisserandes'],
+   legende:'Une Tisserande a un jour tissé une brume si fine qu’on pouvait lire à travers. On l’a accrochée dans la Bibliothèque, où elle sert de rideau.',
+   voir:'Les métiers à tisser, qui battent la mesure toute la nuit.',son:'Le clac-clac des navettes, qui donne le rythme à toute la ville.'},
+  {id:'radio',nom:'Radio Brumeuil',quartier:'Sous la coupole',x:410,y:120,
+   accroche:'87.3 Brume FM, de minuit à l’aube.',
+   texte:['Dans un placard de l’Observatoire, une petite radio émet toutes les nuits. Elle donne la météo des rêves, les petites annonces des choses perdues, les nouvelles du Parlement des chats, et beaucoup de musique.',
+    'La voix de la radio s’appelle Sacha Nocturne. Personne ne l’a jamais vue. Certains pensent que c’est Léonie qui change sa voix ; d’autres, que c’est la ville elle-même qui parle.'],
+   habitants:['Sacha Nocturne, voix de la nuit'],
+   legende:'Si l’on règle sa radio entre deux stations, on entend Brumeuil ronfler.',
+   voir:'L’antenne, accrochée à la lunette de Léonie.',son:'Un grésillement tendre.'},
+  {id:'presbas',nom:'Les Prés-Bas (Brumeneuve)',quartier:'Ouest, au bord de la Lente',x:150,y:380,
+   accroche:'Le quartier neuf, bâti nuit après nuit pour les dormeurs qui arrivent par la Porte.',
+   texte:['Brumeuil était pleine : chaque nuit, de nouveaux dormeurs franchissaient la Porte Ouverte sans trouver où rêver. Le Conseil a confié les Prés-Bas, un terrain vague mouillé de brume au bord de la Lente, à un architecte, avec l’aide de Maîtresse Équerre, l’arpenteuse.',
+    'Les maisons de Brumeneuve grandissent seules, de la Cabane de brume à la Tour des rêveurs, pourvu qu’elles aient autour d’elles de la lumière, de l’eau, du calme, de la verdure, des histoires et des chats. Au sommet du quartier veille la Grande Lanterne.'],
+   habitants:['Maîtresse Équerre, arpenteuse du Conseil'],
+   legende:'Chaque réverbère des Prés-Bas reçoit un prénom le jour où on le pose. Les Ombres n’y viennent jamais.',
+   voir:'Le Chemin de la Porte, qui monte des Prés-Bas jusqu’à la colline.',son:'Le petit bruit des ateliers de lanternes, qu’on a mis à l’écart pour ne réveiller personne.'},
+ ],
+ creatures:[
+  {nom:'Les Ombres',sous:'souffleuses de flammes',texte:'Silhouettes d’encre aux yeux pâles. Elles soufflent les petites flammes par jeu, pas par méchanceté. Elles fuient les réverbères qui ont un nom et les éclats de lanterne.',taille:'Celle d’un enfant debout',couleur:'#1a1830'},
+  {nom:'Les Lucioles d’Odile',sous:'lunes de poche',texte:'Six lucioles nommées d’après les lunes. Elles éclairent le fond du marais et se perdent dès qu’on cesse de les écouter.',taille:'Un grain de riz',couleur:'#d8ff7a'},
+  {nom:'Les Chats-veilleurs',sous:'citoyens des toits',texte:'Tous les chats de Brumeuil sont des veilleurs. Ils comptent les étoiles, surveillent les rêves et élisent leur président au ronron.',taille:'Variable, surtout après le dîner',couleur:'#2a2a2a'},
+  {nom:'La Baleine des Songes',sous:'île vivante',texte:'Endormie au large depuis mille ans. Elle garde sur son dos les rêves fatigués et chante les nuits de marée haute.',taille:'Une île',couleur:'#2f5a7a'},
+  {nom:'Les Rêves échappés',sous:'petites créatures de lumière',texte:'Quand un dormeur rêve trop fort, son rêve s’échappe par la cheminée et prend la forme de ce qu’il raconte : un poisson volant, un bateau en papier, un cerf-volant. Ils rentrent seuls au matin, sauf ceux qui se perdent.',taille:'Celle d’une main',couleur:'#bfa8ff'},
+  {nom:'Les Horloges sauvages',sous:'migratrices',texte:'Des pendules qui se sont échappées des maisons. Elles migrent vers le sud en automne, en sonnant les heures en désordre. Hortense Pendule en a apprivoisé trois : Gertrude la comtoise, Coucou, et Minute, un petit réveil qui rêvait du sud. Elles passent toutes par la Porte Ouverte à minuit.',taille:'Une horloge comtoise, parfois un réveil',couleur:'#c8a060'},
+  {nom:'Les Papillons de suie',sous:'mangeurs de cauchemars',texte:'Nés de la fumée des cheminées. Ils se nourrissent des mauvais rêves et laissent sur les vitres de minuscules traces noires en forme de cœur.',taille:'Un timbre-poste',couleur:'#3a3438'},
+  {nom:'Les Poissons-lecteurs',sous:'bibliothécaires d’eau',texte:'Ils vivent dans la Bibliothèque Inondée et rangent les livres par couleur. Ils lisent par-dessus l’épaule des nageurs.',taille:'Un marque-page',couleur:'#ffb84a'},
+  {nom:'Les Notes du Carillon',sous:'oiseaux de son',texte:'Les sept notes du carillon sont des oiseaux. Elles dorment dans les cloches et s’envolent quand on leur fait peur. Chacune a sa couleur : rouge, orange, jaune, vert, cyan, bleu, violet.',taille:'Celle d’un son',couleur:'#ffd93d'},
+  {nom:'Les Soupirs',sous:'nids sous les ponts',texte:'Plus légers que l’air, ils s’accrochent sous les arches du Pont des Soupirs-Légers. Au printemps, ils s’envolent ensemble et la ville se sent soulagée.',taille:'Une bulle de savon',couleur:'#dfe8ff'},
+  {nom:'Les Égarements',sous:'soucis qui ont pris forme',texte:'En amont, sur la Lente, les peurs, les chagrins, les colères et les solitudes finissent par prendre forme : Petits Doutes, Chuchotis, Coucous déréglés, Ombres sauvages, Échos. On ne les combat pas, on les apaise : la lumière pour la peur, une histoire pour le chagrin, un chant pour la colère, un câlin pour la solitude.',taille:'De la virgule à la falaise',couleur:'#c8a8ff'},
+ ],
+ chroniques:[
+  {an:'An 0',titre:'La Porte',texte:'Des bergers trouvent une arche ouverte au sommet des Hauts. Ils dorment à côté pour la surveiller. Le matin, ils ont tous fait le même rêve : une ville, en bas, au bord de l’eau.'},
+  {an:'An 12',titre:'Le premier feu',texte:'On allume le feu du Parc pour fêter la première maison. Il brûle encore.'},
+  {an:'An 112',titre:'La première brume',texte:'Une tempête menace. Les femmes du faubourg tissent toute la nuit une brume qui cache la ville. La tempête passe sans la voir. Brumeuil prend son nom.'},
+  {an:'An 340',titre:'Les sept cloches',texte:'On fond les cloches du Carillon avec les sept clés des sept premières maisons. Chaque cloche garde la voix d’une famille.'},
+  {an:'An 403',titre:'Le Bureau des Objets Perdus',texte:'Ouverture du Bureau, rue des Égarés, après qu’un maire a perdu la ville entière dans la brume pendant trois heures.'},
+  {an:'An 501',titre:'La Ligne Lente',texte:'Inauguration du métro. La première rame part en retard, parce que le contrôleur attendait quelqu’un. C’était le bon choix.'},
+  {an:'An 707',titre:'La Nuit de trois jours',texte:'Le soleil oublie de se lever. Les habitants vivent trois nuits de suite et inventent la soupe à l’oignon, la sieste de minuit et le métier de veilleur.'},
+  {an:'An 888',titre:'Le Phare',texte:'Construction du Phare rayé. On choisit le rouge et le blanc pour que la Baleine le reconnaisse.'},
+  {an:'An 912',titre:'La Bibliothèque se mouille',texte:'La mer monte et ne redescend pas tout à fait. Sœur Marée décide de rester et d’apprendre aux poissons à lire.'},
+  {an:'An 1003',titre:'Le premier Marché',texte:'Premier Marché des Choses Perdues, sous les arcades des Quais. On y échange dix-sept parapluies et un fou rire.'},
+  {an:'Un hiver',titre:'Le Fil d’Argent',texte:'Le fil d’argent du Gardien sans clé, qui passait par toutes les maisons pour que personne ne se perde, se casse en douze nœuds. Un voyageur les retrouve un à un, et Léonie ajoute au ciel la constellation du Fil, en forme de porte.'},
+  {an:'Cette nuit',titre:'Le carillon muet',texte:'À minuit, le Carillon se tait et ses notes s’envolent. Un jeune Veilleur les retrouve une à une, de la Vieille Ville au Phare. Le matin revient, et Marcel offre le premier croissant.'},
+  {an:'Après la Seconde',titre:'La Remontée de la Lente',texte:'La Lente redescend vide trois matins de suite : plus de duvet de rêves pour les Tisserandes. Un veilleur, Iris, Écrou et Minute remontent la rivière dans la barque d’Odile, des Prés-Bas jusqu’à la Source, où le Grand Éveillé gardait les rêves faute d’en avoir un à lui. Il s’endort pour la première fois en mille ans, et son premier rêve devient la brume de la ville.'},
+ ],
+ fetes:[
+  {date:'Chaque nuit, à minuit',nom:'L’Air de Brumeuil',texte:'Le Carillon sonne les sept notes. Les habitants qui ne dorment pas fredonnent avec lui, en faux, par tradition.'},
+  {date:'Chaque nouvelle lune',nom:'Le Marché des Choses Perdues',texte:'Sous les arcades des Quais, de minuit à l’aube. Apporter des souvenirs en petite monnaie.'},
+  {date:'21 mars',nom:'L’Envol des Soupirs',texte:'Les soupirs quittent le pont tous ensemble. On ne travaille pas ce jour-là, par respect.'},
+  {date:'Premier soir de l’été',nom:'La Fête des Lanternes',texte:'Toute la ville descend au Marais avec une lanterne de papier. Les grenouilles chantent en mineur.'},
+  {date:'Une nuit d’août',nom:'Le Grand Recensement',texte:'Les chats comptent les étoiles. Les humains comptent les chats. Personne ne trouve le même nombre.'},
+  {date:'2 novembre',nom:'La Nuit des Choses Rendues',texte:'Le Bureau des Objets Perdus ouvre ses portes en grand. Ce qui n’a pas été réclamé de l’année est offert au premier qui raconte une belle histoire.'},
+  {date:'Le soir le plus long',nom:'La Veillée',texte:'Tout le monde reste éveillé jusqu’à l’aube autour du Feu du Parc. Gaspard raconte la Nuit de trois jours.'},
+  {date:'24 décembre',nom:'La Nuit des Fenêtres',texte:'Chaque maison pose une bougie à sa fenêtre entrebâillée, pour ceux qui marchent tard. Les chats font la tournée des bougies.'},
+  {date:'1er janvier',nom:'Le Fil Neuf',texte:'Au premier matin de l’année, la Mère Navette noue un fil neuf au métier du Faubourg. On dit que toute l’année tiendra à ce nœud-là.'},
+ ],
+ lexique:[
+  {mot:'Laisser la porte ouverte',def:'Être accueillant. Par extension : ne pas finir une dispute.'},
+  {mot:'Avoir une lanterne dans la poche',def:'Garder espoir, même quand il fait très noir.'},
+  {mot:'Ratisser large',def:'Penser à beaucoup de choses en même temps, comme Basile.'},
+  {mot:'Prendre la Ligne Lente',def:'Prendre son temps. Se dit d’une personne qui arrive en retard mais au bon moment.'},
+  {mot:'Il pleut des notes',def:'Il se passe beaucoup de choses joyeuses en même temps.'},
+  {mot:'Un soupir léger',def:'Une petite tristesse dont on se débarrasse vite.'},
+  {mot:'Être accordé',def:'Être en paix avec soi, comme la tour quand ses sept vitraux brillent.'},
+  {mot:'Tisser sa brume',def:'Garder un secret avec délicatesse.'},
+  {mot:'Un veilleur',def:'Toute personne qui reste debout pour que les autres puissent dormir.'},
+  {mot:'Sonner un peu plus chaud',def:'Revenir de voyage changé, mais pas trop. Se dit de Minute, au retour du sud.'},
+  {mot:'Égaré',def:'Perdu, mais pas pour toujours. À Brumeuil, rien n’est perdu pour toujours.'},
+  {mot:'Tenir à un fil d’argent',def:'Tenir bon grâce aux autres. Se dit de quelqu’un qu’on n’a pas laissé seul.'},
+  {mot:'Remonter la Lente',def:'Aller chercher à la source ce qui ne va pas. Se dit aussi de quelqu’un qui rentre tard, mais avec de bonnes nouvelles.'},
+ ],
+};
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$('#intro').textContent='Les Ombres de Brumeuil soufflent les petites flammes, par jeu. Pour qu’elles arrêtent, la ville leur a prêté un théâtre, sous les toits de la Vieille Ville. Depuis, elles y jouent toutes les nuits, et n’importe qui peut monter sur leur écran.';
+$('#foot').textContent='Brumeuil · '+CANON.ville.devise;
+const SW=1600,SH=900;const cv=$('#st'),cx=cv.getContext('2d');
+// ================= silhouettes =================
+const P2=Math.PI*2;
+function E(g,x,y,rx,ry,r=0){g.moveTo(x+rx*Math.cos(r),y+rx*Math.sin(r));g.ellipse(x,y,rx,ry,r,0,P2)}
+function C(g,x,y,r){g.moveTo(x+r,y);g.arc(x,y,r,0,P2)}
+function poly(g,pts){g.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath()}
+function fillB(g,fn){g.beginPath();fn();g.fill()}
+function line(g,w,fn){g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();fn();g.stroke()}
+function hole(g,fn,gel,a=.55){g.save();g.globalCompositeOperation='destination-out';g.beginPath();fn();g.fill();g.restore();if(gel){g.save();g.globalAlpha=a;g.fillStyle=gel;g.beginPath();fn();g.fill();g.restore()}}
+const AMB='#ffb43c',PALE='#cfe6ff',ROSE='#ff8aa0',VERT='#c8ff9a';
+const PUP={
+ chat:{nom:'Un chat-veilleur',d(g,t,m,ph){const sw=Math.sin(ph)*m*.6;
+  fillB(g,()=>{E(g,-5,40,72,36);C(g,68,-6,32);poly(g,[46,-22,52,-62,74,-34]);poly(g,[72,-34,94,-62,98,-18])});
+  line(g,13,()=>{for(const[lx,s]of[[-48,1],[-28,-1],[30,1],[50,-1]]){g.moveTo(lx,58);g.lineTo(lx+Math.sin(sw*s)*36,108)}});
+  line(g,14,()=>{g.moveTo(-70,30);g.bezierCurveTo(-120,20,-110+Math.sin(t*2)*12,-40,-128+Math.sin(t*2.3)*18,-70)});
+  line(g,3,()=>{g.moveTo(98,2);g.lineTo(134,-6);g.moveTo(98,8);g.lineTo(134,12)});
+  hole(g,()=>{E(g,80,-10,7,4,-.2)},VERT,.8)}},
+ veilleur:{nom:'Le Père Mèche',d(g,t,m,ph){const sw=Math.sin(ph)*m*.5;
+  fillB(g,()=>{poly(g,[-40,105,40,105,22,-22,-22,-22]);C(g,0,-46,22);g.rect(-34,-66,68,7);g.rect(-19,-108,38,44);poly(g,[22,-40,38,-34,24,-30])});
+  line(g,13,()=>{g.moveTo(-12,100);g.lineTo(-12+Math.sin(sw)*40,170);g.moveTo(12,100);g.lineTo(12-Math.sin(sw)*40,170)});
+  line(g,11,()=>{g.moveTo(16,-10);g.lineTo(46,30)});line(g,5,()=>{g.moveTo(30,80);g.lineTo(118,-148)});
+  line(g,3,()=>{g.moveTo(118,-148);g.lineTo(130,-150)});fillB(g,()=>{g.rect(122,-150,20,30);poly(g,[118,-150,146,-150,132,-164])});
+  hole(g,()=>{g.rect(126,-146,12,22)},AMB,.9)}},
+ nina:{nom:'Nina, qui ne dort pas',d(g,t,m,ph){const sw=Math.sin(ph)*m*.5;
+  fillB(g,()=>{poly(g,[-50,110,50,110,18,-10,-18,-10]);C(g,0,-34,26);poly(g,[-26,-44,24,-50,-2,-70,-44,-96]);C(g,-50,-96,9)});
+  line(g,10,()=>{g.moveTo(-14,108);g.lineTo(-14+Math.sin(sw)*30,160);g.moveTo(14,108);g.lineTo(14-Math.sin(sw)*30,160)});
+  line(g,9,()=>{g.moveTo(14,4);g.lineTo(52,20)});fillB(g,()=>{g.rect(46,-6,14,26);E(g,53,20,16,4)});
+  const fl=Math.sin(t*13)*1.5;hole(g,()=>{g.moveTo(53,-30+fl);g.quadraticCurveTo(61,-14,53,-8);g.quadraticCurveTo(45,-14,53,-30+fl)},AMB,1);
+  hole(g,()=>{E(g,8,-38,4,3)},PALE,.7)}},
+ ambre:{nom:'La capitaine Ambre',d(g,t,m,ph){const sw=Math.sin(ph)*m*.5;
+  fillB(g,()=>{poly(g,[-44,100,44,100,26,-24,-26,-24]);C(g,0,-48,22);poly(g,[-40,-62,40,-62,26,-84,0,-74,-26,-84])});
+  line(g,13,()=>{g.moveTo(-12,98);g.lineTo(-12+Math.sin(sw)*36,170);g.moveTo(12,98);g.lineTo(12-Math.sin(sw)*36,170)});
+  line(g,11,()=>{g.moveTo(14,-14);g.lineTo(30,-46)});fillB(g,()=>{poly(g,[18,-56,110,-74,112,-62,20,-44])});
+  hole(g,()=>{C(g,111,-68,5)},PALE,.9);line(g,4,()=>{for(let i=0;i<3;i++){g.moveTo(-26+i*4,-24);g.lineTo(-40+i*3+Math.sin(t*3+i)*6,60)}})}},
+ baleine:{nom:'La Baleine des Songes',d(g,t,m){const fl=Math.sin(t*1.6)*16;
+  fillB(g,()=>{g.moveTo(-150,30);g.bezierCurveTo(-120,-60,60,-80,150,-10);g.bezierCurveTo(176,30,140,70,60,74);g.bezierCurveTo(-40,80,-110,70,-150,30);
+   poly(g,[-146,30,-186,-10+fl,-174,30+fl*.3,-190,66+fl,-140,44]);poly(g,[10,60,50,62,24,104]);
+   g.rect(-30,-104,44,40);poly(g,[-38,-104,-8,-130,22,-104]);g.rect(6,-130,8,20)});
+  line(g,4,()=>{for(let i=-1;i<=1;i++){g.moveTo(60,-64);g.quadraticCurveTo(60+i*20,-120,60+i*44,-112+Math.sin(t*3+i)*6)}});
+  hole(g,()=>{E(g,108,-6,9,6)},PALE,.8);hole(g,()=>{g.rect(-20,-96,10,12);g.rect(0,-96,8,12)},AMB,.9);
+  hole(g,()=>{g.moveTo(110,26);g.quadraticCurveTo(140,22,158,6);g.lineTo(158,9);g.quadraticCurveTo(140,28,110,29)})}},
+ maison:{nom:'Une maison à colombages',d(g,t){
+  fillB(g,()=>{g.rect(-74,-96,148,266);poly(g,[-92,-94,0,-176,92,-94]);g.rect(36,-172,22,56)});
+  for(let i=0;i<4;i++){const k=(t*.35+i/4)%1;g.globalAlpha=Math.max(0,.75-k*.8);fillB(g,()=>{C(g,48+Math.sin(k*6+i)*10+k*40,-184-k*44,8+k*12)});g.globalAlpha=1}
+  hole(g,()=>{for(const[x,y]of[[-56,-74],[14,-74],[-56,0],[14,0]]){g.rect(x,y,42,48)}},AMB,.75);
+  fillB(g,()=>{for(const[x,y]of[[-56,-74],[14,-74],[-56,0],[14,0]]){g.rect(x+19,y,4,48);g.rect(x,y+22,42,4)}});
+  hole(g,()=>{g.moveTo(-18,170);g.lineTo(-18,110);g.arc(0,110,18,Math.PI,0);g.lineTo(18,170)},AMB,.5);
+  hole(g,()=>{C(g,0,-128,12)},AMB,.6)}},
+ toit:{nom:'Un toit et sa cheminée',d(g,t){
+  fillB(g,()=>{poly(g,[-185,170,-185,70,0,10,185,70,185,170]);g.rect(40,-70,40,100);g.rect(34,-80,52,12)});
+  for(let i=0;i<4;i++){const k=(t*.3+i/4)%1;g.globalAlpha=Math.max(0,.7-k*.75);fillB(g,()=>{C(g,60+Math.sin(k*5+i)*12-k*40,-96-k*120,9+k*18)});g.globalAlpha=1}
+  hole(g,()=>{g.rect(-110,90,30,34)},AMB,.6);fillB(g,()=>{g.rect(-97,90,4,34)})}},
+ porte:{nom:'La Porte Ouverte',d(g,t,m){const sw=.55+Math.sin(t*.7)*.08;
+  fillB(g,()=>{g.rect(-100,-130,200,300);});
+  hole(g,()=>{g.moveTo(-66,170);g.lineTo(-66,-40);g.arc(0,-40,66,Math.PI,0);g.lineTo(66,170)},'#ffd27a',.75);
+  fillB(g,()=>{const w=132*Math.cos(sw*Math.PI/2);poly(g,[-66,170,-66,-20,-66+w,-6-w*.12,-66+w,170+w*.05]);
+   for(let i=0;i<5;i++)g.rect(-100+i*44,-150,26,22)});
+  hole(g,()=>{for(let i=0;i<3;i++){C(g,(i-1)*30,40+Math.sin(t+i)*6,3)}},'#fff6d0',.9)}},
+ phare:{nom:'Le Phare',d(g,t){const a=t*.9;
+  g.save();g.globalAlpha=.22;g.fillStyle='#fff3c0';g.beginPath();g.moveTo(0,-112);g.lineTo(Math.cos(a)*400,-112+Math.sin(a)*60-40);g.lineTo(Math.cos(a)*400,-112+Math.sin(a)*60+40);g.fill();g.restore();
+  fillB(g,()=>{poly(g,[-40,170,40,170,24,-86,-24,-86]);g.rect(-34,-92,68,10);g.rect(-24,-136,48,44);poly(g,[-30,-136,0,-168,30,-136]);g.rect(-2,-182,4,16)});
+  hole(g,()=>{g.rect(-16,-130,32,32)},'#fff0a0',.95);fillB(g,()=>{g.rect(-2,-130,4,32)});
+  hole(g,()=>{g.rect(-6,-30,12,20);g.rect(-8,60,16,22)},AMB,.5)}},
+ bateau:{nom:'Un bateau de pêche',d(g,t){g.rotate(Math.sin(t*1.3)*.06);
+  fillB(g,()=>{poly(g,[-150,40,150,30,110,90,-110,90]);g.rect(-4,-150,8,190);poly(g,[10,-140,10,20,120,20]);poly(g,[-10,-120,-10,10,-100,10]);poly(g,[4,-150,4,-170,40,-160])});
+  hole(g,()=>{E(g,-40,60,8,8);E(g,0,60,8,8);E(g,40,60,8,8)},AMB,.8);
+  hole(g,()=>{poly(g,[30,-60,60,-20,30,-20])},PALE,.4)}},
+ lune:{nom:'La Lune',fil:1,d(g,t){fillB(g,()=>{C(g,0,0,78)});
+  hole(g,()=>{g.save();g.beginPath();C(g,0,0,66);g.clip();g.beginPath();C(g,0,0,66);C(g,30,-14,60);g.fill('evenodd');g.restore()},'#fff4c8',.85)}},
+ etoile:{nom:'Une étoile perdue',fil:1,d(g,t){g.rotate(Math.sin(t*1.1)*.15);const st=(r1,r2)=>{for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?r2:r1;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath()};
+  fillB(g,()=>st(66,28));hole(g,()=>st(44,18),'#fff0a8',.9)}},
+ reverbere:{nom:'Un réverbère',d(g,t){
+  fillB(g,()=>{g.rect(-6,-110,12,280);g.rect(-24,160,48,10);poly(g,[-30,-110,30,-110,22,-162,-22,-162]);poly(g,[-30,-162,30,-162,0,-186])});
+  line(g,5,()=>{g.moveTo(6,-60);g.quadraticCurveTo(40,-60,44,-90)});
+  hole(g,()=>{poly(g,[-20,-116,20,-116,16,-156,-16,-156])},AMB,.6+.1*Math.sin(t*9))}},
+ arbre:{nom:'Un arbre nu',d(g,t){const br=(x,y,a,l,w,n)=>{if(n<0)return;const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;line(g,w,()=>{g.moveTo(x,y);g.lineTo(x2,y2)});
+   const s=Math.sin(t*.8+n)*.04;br(x2,y2,a-.42+s,l*.72,w*.66,n-1);br(x2,y2,a+.36+s,l*.7,w*.66,n-1)};br(0,170,-Math.PI/2,110,22,6)}},
+ oiseau:{nom:'Un oiseau de nuit',d(g,t,m){const f=Math.sin(t*(6+m*10))*(.4+m*.6);
+  fillB(g,()=>{E(g,0,0,52,22,-.1);C(g,46,-14,18);poly(g,[60,-18,84,-10,62,-8]);poly(g,[-46,-4,-96,-22,-90,8])});
+  fillB(g,()=>{g.moveTo(-14,-6);g.quadraticCurveTo(-30,-60*f-10,-70,-110*f);g.quadraticCurveTo(0,-50*f,24,-6)});
+  hole(g,()=>{C(g,52,-18,3.5)},'#fff6c8',.9)}},
+ poisson:{nom:'Un rêve échappé',d(g,t,m){const w=Math.sin(t*5)*.25;
+  fillB(g,()=>{g.moveTo(84,0);g.quadraticCurveTo(30,-50,-50,-8);g.lineTo(-96,-40+w*60);g.lineTo(-86,4);g.lineTo(-96,40+w*60);g.lineTo(-50,8);g.quadraticCurveTo(30,50,84,0)});
+  fillB(g,()=>{const f=Math.sin(t*7)*24;g.moveTo(10,-20);g.quadraticCurveTo(-10,-70-f,-40,-90-f);g.quadraticCurveTo(-10,-50,-14,-16)});
+  hole(g,()=>{C(g,52,-6,6)},'#c8f4ff',.9);hole(g,()=>{for(let i=0;i<4;i++)E(g,-20+i*16,6,4,6)},'#c8f4ff',.5)}},
+ ombre:{nom:'Une Ombre',d(g,t){const w=Math.sin(t*2)*6;
+  fillB(g,()=>{g.moveTo(-50,140);g.bezierCurveTo(-60,40,-60,-80,0,-90);g.bezierCurveTo(60,-80,60,40,50,140);for(let i=0;i<5;i++){g.lineTo(50-i*25,120+((i%2)?20:0)+w)}g.closePath()});
+  line(g,10,()=>{g.moveTo(-40,10);g.quadraticCurveTo(-90,-10+w,-104,-40);g.moveTo(40,10);g.quadraticCurveTo(84,30,100,10+w)});
+  hole(g,()=>{E(g,-18,-36,9,6);E(g,18,-36,9,6)},'#e8eeff',.95);hole(g,()=>{E(g,0,-6,6,4)})}},
+ papillon:{nom:'Un papillon de suie',d(g,t,m){const f=Math.abs(Math.cos(t*(5+m*8)));g.scale(1,1);
+  fillB(g,()=>{E(g,0,0,8,46);g.save();g.scale(f*.9+.1,1);poly(g,[0,-10,-96,-86,-110,-10,-30,6]);poly(g,[0,-10,96,-86,110,-10,30,6]);poly(g,[0,6,-70,70,-20,40]);poly(g,[0,6,70,70,20,40]);g.restore()});
+  line(g,3,()=>{g.moveTo(-3,-44);g.quadraticCurveTo(-14,-70,-26,-74);g.moveTo(3,-44);g.quadraticCurveTo(14,-70,26,-74)});
+  if(f>.3)hole(g,()=>{g.save();g.scale(f*.9+.1,1);C(g,-62,-36,12);C(g,62,-36,12);g.restore()},ROSE,.5)}},
+ nuage:{nom:'Un nuage de brume',d(g,t){const w=Math.sin(t*.6)*6;fillB(g,()=>{C(g,-90,20,46);C(g,-30,-10+w,64);C(g,50,0,56);C(g,110,26,40);g.rect(-130,20,250,46)});
+  hole(g,()=>{C(g,-40,10,20+w*.5);C(g,40,24,14)},PALE,.25)}},
+ horloge:{nom:'Une horloge sauvage',d(g,t,m,ph){const sw=Math.sin(ph)*m*.7;
+  fillB(g,()=>{C(g,0,-30,74);poly(g,[-40,30,40,30,30,70,-30,70]);C(g,-50,-104,20);C(g,50,-104,20)});
+  line(g,9,()=>{g.moveTo(-20,66);g.lineTo(-24+Math.sin(sw)*34,130);g.moveTo(20,66);g.lineTo(24-Math.sin(sw)*34,130)});
+  hole(g,()=>{C(g,0,-30,58)},'#f4e2b0',.55);
+  fillB(g,()=>{for(let i=0;i<12;i++){const a=i*Math.PI/6;g.rect(Math.cos(a)*48-3,-30+Math.sin(a)*48-3,6,6)}});
+  line(g,6,()=>{const h=t*.3,mi=t*2.4;g.moveTo(0,-30);g.lineTo(Math.cos(h)*28,-30+Math.sin(h)*28);g.moveTo(0,-30);g.lineTo(Math.cos(mi)*44,-30+Math.sin(mi)*44)})}}
+};
+const KINDS=Object.keys(PUP);
+// ================= rendu des silhouettes =================
+function mkCan(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function renderPup(a,t){const S=a.s*(1+a.d*.6);let q=Math.min(2,Math.max(.4,Math.round(S*5)/5));
+ if(!a.c||a.q!==q){a.c=mkCan(500*q|0,500*q|0);a.q=q;a.g=a.c.getContext('2d',{willReadFrequently:true})}
+ const g=a.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,a.c.width,a.c.height);g.setTransform(q,0,0,q,250*q,250*q);g.fillStyle='#000';g.strokeStyle='#000';
+ PUP[a.k].d(g,t+(a.seed||0),a.m||0,a.ph||0);return S}
+function drawPup(a,t,ctx){const S=renderPup(a,t);ctx.save();
+ if(PUP[a.k].fil){ctx.strokeStyle=`rgba(0,0,0,${.75-a.d*.3})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(a.x,a.y-70*S);ctx.lineTo(a.x+Math.sin(a.r)*8,-10);ctx.stroke()}
+ ctx.translate(a.x,a.y);ctx.rotate(a.r);ctx.scale(a.f*S/a.q,S/a.q);const bl=a.d*14;ctx.filter=bl>.5?`blur(${bl/(S/a.q)*(S/a.q)}px)`:'none';ctx.globalAlpha=1-a.d*.35;
+ ctx.drawImage(a.c,-250*a.q,-250*a.q);ctx.restore()}
+// ================= écran =================
+const LUM={bougie:['#fbe2a6','#c77a34','#4a2210'],lune:['#dbe8f6','#7c95b8','#1c2638'],aube:['#fcd8c4','#d98a8e','#4a2440'],braise:['#ffc08a','#c0402a','#3a0e0a']};
+let lum='bougie',toits=false;
+const paper=(()=>{const c=mkCan(400,225),g=c.getContext('2d');const im=g.createImageData(400,225);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*40;im.data[i]=im.data[i+1]=im.data[i+2]=200+v;im.data[i+3]=26}g.putImageData(im,0,0);
+ g.strokeStyle='rgba(120,90,60,.10)';for(let i=0;i<220;i++){g.beginPath();const x=Math.random()*400,y=Math.random()*225;g.moveTo(x,y);g.quadraticCurveTo(x+Math.random()*30-15,y+Math.random()*10,x+Math.random()*40-20,y+Math.random()*16-8);g.stroke()}return c})();
+function toitsPath(g){g.beginPath();g.moveTo(0,SH);const pts=[[0,820],[60,780],[120,820],[120,790],[150,790],[150,760],[166,760],[166,800],[240,740],[330,800],[330,830],[400,830],[460,770],[520,830],[520,780],[620,780],[620,760],[640,760],[640,780],[700,780],[760,720],[820,780],[880,810],[960,810],[960,760],[1000,720],[1040,760],[1040,800],[1140,800],[1140,770],[1158,770],[1158,750],[1172,750],[1172,770],[1200,790],[1260,730],[1320,790],[1380,820],[1460,760],[1540,820],[1600,800],[1600,SH]];pts.forEach(p=>g.lineTo(p[0],p[1]));g.closePath()}
+let flick=1;
+function drawScreen(t){const L=LUM[lum];flick+=((.94+Math.random()*.08)-flick)*.15;const k=lum==='lune'?1:flick;
+ const gr=cx.createRadialGradient(SW/2,SH*.44,40,SW/2,SH/2,SW*.62);gr.addColorStop(0,L[0]);gr.addColorStop(.55,L[1]);gr.addColorStop(1,L[2]);cx.fillStyle=gr;cx.fillRect(0,0,SW,SH);
+ cx.globalAlpha=1-k;cx.fillStyle='#000';cx.fillRect(0,0,SW,SH);cx.globalAlpha=1;
+ cx.drawImage(paper,0,0,SW,SH)}
+function drawToits(){cx.save();cx.fillStyle='#000';toitsPath(cx);cx.fill();cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(255,190,90,.55)';[[176,800],[560,800],[1080,780],[1500,800],[300,840]].forEach(([x,y])=>{cx.fillRect(x,y,14,16)});cx.restore()}
+let curtain=0,curT=0;// 0 ouvert, 1 fermé
+function drawCurtains(){if(curtain<=0.001)return;const w=SW/2*curtain;for(const side of[0,1]){cx.save();if(side){cx.translate(SW,0);cx.scale(-1,1)}
+ const gr=cx.createLinearGradient(0,0,w,0);for(let i=0;i<=8;i++){gr.addColorStop(i/8,i%2?'#5a1018':'#8a2028')}cx.fillStyle=gr;cx.beginPath();cx.moveTo(0,0);cx.lineTo(w+20,0);
+ for(let y=0;y<=SH;y+=60)cx.lineTo(w+Math.sin(y/50)*8,y);cx.lineTo(0,SH);cx.fill();cx.fillStyle='#d8a848';cx.fillRect(w-6,0,8,SH);cx.restore()}
+ cx.fillStyle='#5a1018';cx.fillRect(0,0,SW,40*curtain+16)}
+// ================= état =================
+let actors=[],sel=null,uidN=1,mode='edit',T0=0,take=null,playing=null,saveEdit=null,lastT=performance.now()/1000;
+function newActor(k,x,y,s=.8,o={}){return{uid:o.uid||('a'+(uidN++)),k,x,y,s,r:o.r||0,f:o.f||1,d:o.d||0,m:0,ph:0,seed:Math.random()*10}}
+function addActor(k){const a=newActor(k,SW/2+(Math.random()-.5)*200,SH/2+(Math.random()-.5)*80,.8);actors.push(a);select(a);if(mode==='rec')recKf(a,true);persist()}
+function select(a){sel=a;const on=!!a;$('#selnom').textContent=a?PUP[a.k].nom:'Rien en main';['#bflip','#bfront','#bdel','#rs','#rr','#rd'].forEach(s=>$(s).disabled=!on);
+ if(a){$('#rs').value=a.s;$('#rr').value=a.r;$('#rd').value=a.d}}
+// ================= boucle =================
+function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;const dt=Math.min(.1,now-lastT);lastT=now;
+ if(curT){curtain+=(curT>0?1:-1)*dt*.9;if(curtain>=1){curtain=1;curT=0}if(curtain<=0){curtain=0;curT=0}}
+ let list=actors;if(mode==='play')list=playStep(now);
+ for(const a of list){if(a.lx!=null){const dist=Math.hypot(a.x-a.lx,a.y-a.ly);a.ph+=dist*.045;const sp=Math.min(1,dist/dt/260);a.m+=(sp-a.m)*Math.min(1,dt*5)}a.lx=a.x;a.ly=a.y}
+ if(mode==='rec'){const t=now-T0;for(const a of actors)recKf(a);$('#rect').textContent=fmt(t);if(t>180)stopRec()}
+ drawScreen(now);const sorted=[...list];for(const a of sorted)drawPup(a,now,cx);if((mode==='play'?playing.toits:toits))drawToits();
+ if(sel&&mode!=='play'&&actors.includes(sel)){const S=sel.s*(1+sel.d*.6);cx.save();cx.setLineDash([10,10]);cx.lineDashOffset=-now*20;cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=2;cx.beginPath();cx.arc(sel.x,sel.y,150*S,0,P2);cx.stroke();cx.restore()}
+ drawCurtains()}
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+// ================= interaction =================
+const ptrs=new Map();let drag=null,pinch=null;
+function sp(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*SW,(e.clientY-r.top)/r.height*SH]}
+function hit(a,x,y){const S=a.s*(1+a.d*.6);let dx=x-a.x,dy=y-a.y;const c=Math.cos(-a.r),s=Math.sin(-a.r);const lx=(dx*c-dy*s)/(a.f*S),ly=(dx*s+dy*c)/S;
+ if(Math.abs(lx)>250||Math.abs(ly)>250||!a.c)return false;const px=((250+lx)*a.q)|0,py=((250+ly)*a.q)|0;const R=Math.max(2,10*a.q/S)|0;
+ const x0=Math.max(0,px-R),y0=Math.max(0,py-R),w=Math.min(a.c.width-x0,2*R),h=Math.min(a.c.height-y0,2*R);if(w<=0||h<=0)return false;
+ const d=a.g.getImageData(x0,y0,w,h).data;for(let i=3;i<d.length;i+=16)if(d[i]>30)return true;return false}
+cv.addEventListener('pointerdown',e=>{if(mode==='play')return;ac();cv.setPointerCapture(e.pointerId);const[x,y]=sp(e);ptrs.set(e.pointerId,[x,y]);
+ if(ptrs.size===2&&sel){const v=[...ptrs.values()];pinch={d:Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]),a:Math.atan2(v[1][1]-v[0][1],v[1][0]-v[0][0]),s:sel.s,r:sel.r};drag=null;return}
+ let found=null;for(let i=actors.length-1;i>=0;i--){if(hit(actors[i],x,y)){found=actors[i];break}}
+ if(!found&&sel&&Math.hypot(x-sel.x,y-sel.y)<150*sel.s*(1+sel.d*.6))found=sel;
+ select(found);if(found){drag={a:found,ox:found.x-x,oy:found.y-y};cv.classList.add('drag')}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const[x,y]=sp(e);ptrs.set(e.pointerId,[x,y]);
+ if(pinch&&ptrs.size===2&&sel){const v=[...ptrs.values()];const d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]),a=Math.atan2(v[1][1]-v[0][1],v[1][0]-v[0][0]);sel.s=Math.min(2,Math.max(.25,pinch.s*d/pinch.d));sel.r=pinch.r+(a-pinch.a);select(sel);return}
+ if(drag){drag.a.x=Math.min(SW+100,Math.max(-100,x+drag.ox));drag.a.y=Math.min(SH+150,Math.max(-150,y+drag.oy))}});
+function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){if(drag)persist();drag=null;cv.classList.remove('drag')}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{if(!sel||mode==='play')return;e.preventDefault();sel.s=Math.min(2,Math.max(.25,sel.s*(e.deltaY<0?1.06:.94)));select(sel);persist()},{passive:false});
+cv.addEventListener('dblclick',()=>{if(sel&&mode!=='play'){sel.f*=-1;persist()}});
+$('#rs').oninput=e=>{if(sel){sel.s=+e.target.value;persist()}};$('#rr').oninput=e=>{if(sel){sel.r=+e.target.value;persist()}};$('#rd').oninput=e=>{if(sel){sel.d=+e.target.value;persist()}};
+$('#bflip').onclick=()=>{if(sel){sel.f*=-1;persist()}};
+$('#bfront').onclick=()=>{if(sel){actors=actors.filter(a=>a!==sel);actors.push(sel);if(mode==='rec')take.order=actors.map(a=>a.uid);persist()}};
+$('#bdel').onclick=()=>{if(!sel)return;if(mode==='rec')take.pistes[sel.uid].push([+(performance.now()/1000-T0).toFixed(2),null]);actors=actors.filter(a=>a!==sel);select(null);persist()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||!sel||mode==='play')return;if(e.key==='Delete'||e.key==='Backspace'){$('#bdel').onclick();e.preventDefault()}
+ const st={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(st){sel.x+=st[0];sel.y+=st[1];e.preventDefault()}if(e.key==='f'){sel.f*=-1}});
+// coulisses
+for(const k of KINDS){const b=document.createElement('button');b.className='pup';const a=newActor(k,0,0,1);renderPup(a,1.2);const th=mkCan(156,124),tg=th.getContext('2d');tg.fillStyle='#f1dcaa';tg.fillRect(0,0,156,124);tg.drawImage(a.c,a.c.width*.1,a.c.width*.1,a.c.width*.8,a.c.height*.8,(156-124)/2,0,124,124);
+ b.innerHTML=`<img alt="" src="${th.toDataURL()}">${PUP[k].nom}`;b.onclick=()=>{if(mode==='play')return;addActor(k)};$('#coul').appendChild(b)}
+// lumière
+function setLum(l){lum=l;$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));persist()}
+$$('[data-l]').forEach(b=>b.onclick=()=>setLum(b.dataset.l));
+$('#btoits').onclick=()=>{toits=!toits;$('#btoits').classList.toggle('on',toits);persist()};
+$('#bvide').onclick=()=>{if(mode==='play')return;if(mode==='rec')for(const a of actors)take.pistes[a.uid].push([+(performance.now()/1000-T0).toFixed(2),null]);actors=[];select(null);persist()};
+// carton
+let carTimer=null;function showCarton(txt,dur=5){const c=$('#carton');c.textContent=txt;c.classList.add('on');clearTimeout(carTimer);carTimer=setTimeout(()=>c.classList.remove('on'),dur*1000)}
+function hideCarton(){clearTimeout(carTimer);$('#carton').classList.remove('on')}
+$('#bcar').onclick=()=>{const t=$('#tcar').value.trim();if(!t)return;showCarton(t);if(mode==='rec')take.cartons.push([+(performance.now()/1000-T0).toFixed(2),t]);$('#tcar').value=''};
+$('#tcar').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bcar').onclick()});
+// ================= enregistrement =================
+const R2=v=>Math.round(v*100)/100;
+function stateOf(a){return[R2(a.x),R2(a.y),R2(a.s),R2(a.r),a.f,R2(a.d)]}
+function recKf(a,force){const t=R2(performance.now()/1000-T0);const tr=take.pistes[a.uid]||(take.pistes[a.uid]=[]);if(!take.acteurs.find(x=>x.uid===a.uid))take.acteurs.push({uid:a.uid,k:a.k});
+ const st=stateOf(a);const last=tr[tr.length-1];if(!last||last[1]===null){tr.push([t,...st]);return}
+ const same=last.slice(1).every((v,i)=>v===st[i]);if(same&&!force)return;if(t-last[0]<.08&&!force)return;
+ if(t-last[0]>.2)tr.push([R2(t-.08),...last.slice(1)]);tr.push([t,...st])}
+function startRec(){take={titre:'',lum,toits,acteurs:[],pistes:{},cartons:[],dur:0};T0=performance.now()/1000;mode='rec';for(const a of actors)recKf(a,true);
+ $('#brec').textContent='■ Couper';$('#brec').classList.add('rec');$('#rec').hidden=false;$('#bplay').disabled=true;$('#bsave').disabled=true}
+function stopRec(){take.dur=R2(performance.now()/1000-T0);for(const a of actors)recKf(a,true);take.order=actors.map(a=>a.uid);mode='edit';$('#brec').textContent='● Enregistrer';$('#brec').classList.remove('rec');$('#rec').hidden=true;
+ const ok=take.dur>1;$('#bplay').disabled=!ok;$('#bsave').disabled=!ok}
+$('#brec').onclick=()=>{ac();if(mode==='rec')stopRec();else if(mode==='edit')startRec()};
+$('#bplay').onclick=()=>{if(take)play(take)};
+$('#bsave').onclick=()=>{if(!take)return;const p=JSON.parse(JSON.stringify(take));if(window.SAGA&&p.acteurs.some(a=>a.k==='porte')&&p.acteurs.some(a=>a.k==='ombre'))setTimeout(()=>SAGA.fait(),3200);p.titre=$('#ttit').value.trim()||'Pièce sans titre';p.date=new Date().toLocaleDateString('fr-FR');const L=store.get('ombres.pieces')||[];L.unshift(p);store.set('ombres.pieces',L);$('#ttit').value='';renderMes();$('#bsave').disabled=true;showCarton('« '+p.titre+' » rejoint tes pièces.',3)};
+// ================= lecture =================
+const ease=x=>x*x*(3-2*x);
+function sample(tr,t,ez){if(!tr.length||t<tr[0][0])return null;let i=0;while(i+1<tr.length&&tr[i+1][0]<=t)i++;const a=tr[i];if(a[1]===null)return null;const b=tr[i+1];
+ if(!b||b[1]===null)return a.slice(1);let u=(t-a[0])/(b[0]-a[0]||1);if(ez)u=ease(u);return a.slice(1).map((v,j)=>j===4?(u<.5?v:b[j+1]):v+(b[j+1]-v)*u)}
+let pAct={};
+function play(p){if(mode==='rec')stopRec();ac();if(mode==='edit')saveEdit={actors,lum,toits};playing=p;pAct={};mode='play';select(null);hideCarton();
+ setLumUI(p.lum);curtain=1;curT=0;playing.t0=performance.now()/1000+3.4;playing.cIdx=0;playing.ended=false;knocks();setTimeout(()=>{if(playing===p)curT=-1},2300);
+ $('#brec').disabled=true;$('#bplay').textContent='■ Arrêter';$('#bplay').disabled=false;$('#bplay').onclick=stopPlay;$('#coul').style.opacity=.4}
+function setLumUI(l){lum=l;$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+function playStep(now){const p=playing,t=now-p.t0;const out=[];const ord=p.order||p.acteurs.map(a=>a.uid);
+ for(const uid of ord){const ac_=p.acteurs.find(a=>a.uid===uid);if(!ac_)continue;const s=sample(p.pistes[uid]||[],Math.max(0,t),p.ease);if(!s||t<0&&p.pistes[uid][0][0]>0)continue;
+  const a=pAct[uid]||(pAct[uid]=newActor(ac_.k,0,0,1,{uid}));[a.x,a.y,a.s,a.r,a.f,a.d]=s;out.push(a)}
+ while(p.cIdx<p.cartons.length&&p.cartons[p.cIdx][0]<=t){const c=p.cartons[p.cIdx],n=p.cartons[p.cIdx+1];showCarton(c[1],Math.min(7,(n?n[0]:p.dur)-c[0])-.3);p.cIdx++}
+ if(t>p.dur+.6&&!p.ended){p.ended=true;curT=1;applause();setTimeout(()=>{if(playing===p){showCarton('Fin',2.4)}},1200);setTimeout(()=>{if(playing===p)stopPlay()},4200)}
+ return out}
+function stopPlay(){if(mode!=='play')return;mode='edit';playing=null;curT=-1;hideCarton();if(saveEdit){actors=saveEdit.actors;setLumUI(saveEdit.lum);toits=saveEdit.toits}
+ $('#brec').disabled=false;$('#bplay').textContent='▶ Revoir la prise';$('#bplay').disabled=!take;$('#bplay').onclick=()=>{if(take)play(take)};$('#coul').style.opacity=1}
+// ================= son =================
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}return AC}
+function thump(at,v=1){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(140,at);o.frequency.exponentialRampToValueAtTime(50,at+.18);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.5*v,at+.005);g.gain.exponentialRampToValueAtTime(.0001,at+.3);o.connect(g);g.connect(a.destination);o.start(at);o.stop(at+.35);
+ const b=a.createBuffer(1,a.sampleRate*.08,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=a.createBufferSource(),f=a.createBiquadFilter(),g2=a.createGain();f.type='lowpass';f.frequency.value=900;g2.gain.value=.5*v;s.buffer=b;s.connect(f);f.connect(g2);g2.connect(a.destination);s.start(at)}
+function knocks(){const a=ac();if(!a)return;const t=a.currentTime+.2;for(let i=0;i<9;i++)thump(t+i*.09,.25);thump(t+1.1);thump(t+1.6);thump(t+2.1)}
+function applause(){const a=ac();if(!a)return;const t=a.currentTime;for(let i=0;i<70;i++){const at=t+Math.random()*2.6;const b=a.createBuffer(1,a.sampleRate*.03,a.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,4);
+ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=1200+Math.random()*1500;g.gain.value=.18*(1-(at-t)/3);s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start(at)}}
+// ================= répertoire =================
+function piece(meta,fn){const P={...meta,ease:true,acteurs:[],pistes:{},cartons:[]};const st={};let n=0;
+ const api={add(k,t,x,y,s,o={}){const uid='p'+(n++);st[uid]={x,y,s,r:o.r||0,f:o.f||1,d:o.d||0};P.acteurs.push({uid,k});P.pistes[uid]=[[t,x,y,s,st[uid].r,st[uid].f,st[uid].d]];return uid},
+  go(uid,t0,t1,ch){const a=st[uid],tr=P.pistes[uid];const v=()=>[a.x,a.y,a.s,a.r,a.f,a.d];if(tr[tr.length-1][0]<t0)tr.push([t0,...v()]);Object.assign(a,ch);tr.push([t1,...v()])},
+  gone(uid,t){P.pistes[uid].push([t,null])},say(t,x){P.cartons.push([t,x])}};fn(api);P.cartons.sort((a,b)=>a[0]-b[0]);return P}
+const REP=[
+ piece({titre:'Le chat qui voulait la lune',resume:'Une comédie pour un chat, une cheminée et un astre attendri.',lum:'lune',toits:false,dur:33},S=>{
+  const m=S.add('maison',0,250,690,1.15),c=S.add('toit',0,1150,770,1.2),l=S.add('lune',0,1330,170,.9),ch=S.add('chat',0,-140,690,.62);
+  S.say(.4,'Il était une fois, sur les toits de la Vieille Ville, un chat qui voulait décrocher la lune.');
+  S.go(ch,.5,7,{x:820});S.say(7.4,'Il grimpa sur la plus haute cheminée.');S.go(ch,7,9.5,{x:1180,y:610});
+  S.go(ch,10.3,11.5,{x:1270,y:330,r:-.3});S.go(ch,11.5,12.8,{x:1190,y:612,r:0});S.say(11.8,'Il sauta, de toutes ses forces. Ce n’était pas assez.');
+  S.go(ch,13.2,14,{f:-1});S.go(ch,14.8,15.5,{f:1});
+  S.say(15.6,'Alors la lune, qui avait tout vu, descendit d’un étage.');S.go(l,16,21,{x:1230,y:440});
+  S.go(ch,21.3,22.6,{x:1235,y:315,r:.1});S.say(22.8,'Depuis, les nuits de pleine lune, il dort dessus. Lève la tête : sa queue dépasse.');
+  S.go(l,23.5,31,{x:1250,y:190});S.go(ch,23.5,31,{x:1255,y:65,r:0})}),
+ piece({titre:'La Baleine qui chantait trop fort',resume:'Un conte de port, pour une baleine, un phare et trois rêves échappés.',lum:'lune',toits:false,dur:41},S=>{
+  const ph=S.add('phare',0,1420,640,1.25),am=S.add('ambre',0,1250,700,.75,{f:-1}),mai=S.add('maison',0,170,700,1),ba=S.add('bateau',0,480,780,.7);
+  const bl=S.add('baleine',0,1950,700,1.3,{f:-1,d:.3});
+  S.say(.4,'Au large de Brumeuil dort la Baleine des Songes. Une nuit, elle se réveilla.');S.go(bl,1,8,{x:960,y:690});
+  S.say(8.5,'Elle chanta si fort que les rêves s’envolèrent des cheminées.');
+  const r=[0,1,2].map(i=>S.add('poisson',9+i*.8,230+i*10,530,.01,{f:1}));
+  r.forEach((u,i)=>{S.go(u,9+i*.8,10+i*.8,{s:.42});S.go(u,10+i*.8,17+i,{x:520+i*240,y:170+i*90,r:-.2+i*.15})});
+  S.say(17,'La capitaine Ambre monta au phare, et chanta avec elle. Tout doucement.');S.go(am,17.5,21,{x:1360,y:290,s:.55});
+  S.go(bl,21,26,{d:0,x:1000});S.say(25,'La Baleine baissa la voix pour mieux l’écouter. Les rêves rentrèrent chez eux, un par un.');
+  r.forEach((u,i)=>{S.go(u,26+i*1.6,29+i*1.6,{x:210,y:430,s:.12,r:.8,f:-1});S.gone(u,29.2+i*1.6)});
+  S.go(bl,33,40,{x:1950,y:720});S.say(34,'Et Brumeuil se rendormit. Sauf Nina, bien sûr. Mais ça, c’est une autre histoire.');
+  const n=S.add('nina',34,-80,720,.6);S.go(n,34,39,{x:520})}),
+ piece({titre:'Laisse la porte ouverte',resume:'La plus vieille pièce du répertoire. Les Ombres la jouent chaque premier soir.',lum:'bougie',toits:true,dur:46},S=>{
+  const po=S.add('porte',0,800,600,1.15),re=S.add('reverbere',0,1360,640,.95);
+  const n=S.add('nina',0,-90,640,.75);S.say(.4,'Un soir, Nina trouva la Porte grande ouverte.');S.go(n,.5,6,{x:560});
+  S.say(6.5,'Elle voulut la fermer, pour la nuit. Mais un oiseau entra.');const o=S.add('oiseau',7,1700,200,.55,{f:-1});S.go(o,7,11,{x:810,y:560,s:.15});S.gone(o,11.1);
+  S.say(12,'Puis une Ombre, qui avait froid.');const om=S.add('ombre',12,1750,660,.75);S.go(om,12,17,{x:820,y:620,s:.3,d:.2});S.gone(om,17.1);
+  S.say(18,'Puis une étoile, qui s’était perdue.');const e=S.add('etoile',18,800,-120,.6);S.go(e,18,22.5,{y:560,s:.2});S.gone(e,22.6);
+  S.say(23.5,'Puis un rêve, un chat, et même une horloge, qui était en retard.');const p=S.add('poisson',23.5,-150,260,.5);S.go(p,23.5,27.5,{x:790,y:560,s:.15});S.gone(p,27.6);
+  const c=S.add('chat',24.5,1750,700,.5,{f:-1});S.go(c,24.5,29.5,{x:820,y:690,s:.2});S.gone(c,29.6);const h=S.add('horloge',25.5,1800,690,.45,{f:-1});S.go(h,25.5,31.5,{x:820,y:670,s:.15});S.gone(h,31.6);
+  S.say(32.5,'Alors Nina comprit. Elle laissa la porte ouverte, et s’assit à côté, pour accueillir les suivants.');S.go(n,33,36,{x:640,y:690,s:.7,r:.04});
+  S.say(39,'« '+CANON.ville.devise+' »');S.go(n,39,45,{d:.15})}),
+ piece({titre:'La porte des Ombres',resume:'Jouée par les Ombres elles-mêmes, la nuit où la Porte ne se rouvrait plus.',lum:'lune',toits:false,dur:38,saga:true},S=>{
+  const po=S.add('porte',0,820,610,1.2),re=S.add('reverbere',0,260,640,.95),l=S.add('lune',0,1380,170,.75);
+  const o1=S.add('ombre',0,-150,680,.7);S.say(.4,'Les Ombres ont toujours voulu une porte à elles. Mais derrière chaque porte de Brumeuil, il y a une lumière.');
+  S.go(o1,1,6.5,{x:380});S.say(6.8,'Et la lumière les efface.');S.go(o1,7,8.2,{x:300,s:.5,d:.4});S.go(o1,8.6,12,{x:620,s:.7,d:0});
+  S.say(12.4,'Sauf une. Derrière la Porte Ouverte, du côté de la ville qui rêve, il fait toujours un peu sombre.');
+  const o2=S.add('ombre',13,1760,690,.62,{f:-1});S.go(o2,13,19,{x:1010});const o3=S.add('ombre',15,-150,700,.45);S.go(o3,15,21,{x:500});
+  S.say(20.5,'Le soir où elle se rouvrira, ce sont les Ombres qui tiendront ses battants. De l’intérieur.');
+  S.go(o1,22,24.5,{x:745,r:-.08});S.go(o2,22,24.5,{x:895,r:.08});S.go(o3,22.5,25,{x:820,s:.4});
+  S.say(25.8,'Comme ça, elle ne se refermera plus jamais par erreur.');S.go(l,26,34,{x:1000,y:230});
+  S.say(30.5,'Et les Ombres auront enfin une porte. Pas une porte à elles seules : une porte qu’elles tiennent ouverte pour tout le monde.')})
+];
+function pieceRow(p,ix,mine){const d=document.createElement('div');d.className='piece';d.innerHTML=`<div class="n"><b>${esc(p.titre)}</b><br><i>${mine?(p.date||'')+' · '+fmt(p.dur):esc(p.resume)}</i></div>`;
+ const b=document.createElement('button');b.className='btn';b.textContent='▶ Jouer';b.onclick=()=>play(p);d.appendChild(b);
+ if(mine){const cp=document.createElement('button');cp.className='btn';cp.textContent='Copier';cp.onclick=()=>{const txt=JSON.stringify(p);try{navigator.clipboard.writeText(txt).then(()=>cp.textContent='Copié !',()=>{$('#imp').value=txt})}catch(e){$('#imp').value=txt}};d.appendChild(cp);
+  const x=document.createElement('button');x.className='btn';x.textContent='✕';x.title='Effacer';x.onclick=()=>{if(x.dataset.ok){const L=store.get('ombres.pieces')||[];L.splice(ix,1);store.set('ombres.pieces',L);renderMes()}else{x.dataset.ok=1;x.textContent='Sûr ?'}};d.appendChild(x)}
+ return d}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderRep(){const r=$('#rep');r.innerHTML='';REP.forEach((p,i)=>r.appendChild(pieceRow(p,i,false)))}
+function renderMes(){const r=$('#mes');r.innerHTML='';const L=store.get('ombres.pieces')||[];if(!L.length)r.innerHTML='<div class="hint">Pas encore de pièce. Monte une scène, appuie sur ● Enregistrer, joue, coupe, puis garde-la.</div>';L.forEach((p,i)=>r.appendChild(pieceRow(p,i,true)))}
+$('#bimp').onclick=()=>{try{const p=JSON.parse($('#imp').value);if(!p.pistes||!p.acteurs||!(p.dur>0))throw 0;p.acteurs=p.acteurs.filter(a=>PUP[a.k]);p.titre=String(p.titre||'Pièce reçue').slice(0,80);const L=store.get('ombres.pieces')||[];L.unshift(p);store.set('ombres.pieces',L);renderMes();$('#imp').value='';$('#impmsg').textContent='Ajoutée.'}catch(e){$('#impmsg').textContent='Ce texte ne ressemble pas à une pièce.'}};
+// ================= persistance de la scène =================
+let pt=null;function persist(){clearTimeout(pt);pt=setTimeout(()=>{if(mode==='play')return;store.set('ombres.scene',{lum,toits,a:actors.map(a=>({k:a.k,x:a.x,y:a.y,s:a.s,r:a.r,f:a.f,d:a.d}))})},300)}
+(function boot(){const sc=store.get('ombres.scene');if(sc&&sc.a){lum=sc.lum||'bougie';toits=!!sc.toits;actors=sc.a.filter(a=>PUP[a.k]).map(a=>newActor(a.k,a.x,a.y,a.s,a))}
+ else{actors=[newActor('maison',330,660,1),newActor('chat',820,700,.6),newActor('lune',1260,200,.8),newActor('reverbere',1100,640,.9)];toits=true}
+ setLumUI(lum);$('#btoits').classList.toggle('on',toits);select(null);renderRep();renderMes();frame()})();
+window.__o={get actors(){return actors},play,REP,get mode(){return mode},startRec,stopRec,get take(){return take},addActor,select,stopPlay};
+window.SAGA_ACTION={label:'Regarder « La porte des Ombres »',go:()=>{const p=REP.find(x=>x.saga);if(p){play(p);$('#st').scrollIntoView({behavior:'smooth',block:'center'})}}};
+
+</script>
+<script>window.FIL_ID='ombres';</script>
+<script>
+// ============================================================
+//  LE FIL D'ARGENT — données partagées
+//  Les douze nœuds cachés dans les créations de Brumeuil,
+//  et l'Almanach (heure, lune, saison, fêtes réelles).
+//  Utilisé par La Porte Ouverte (carnet, chambre secrète)
+//  et par chaque création (fil-page.js).
+// ============================================================
+var FIL_PORTE_URL='https://claude.ai/artifact/DFtNi91TVBifMrVo5JFaNq';
+var FIL_CLE='brumeuil.fil';
+// breloques : petits dessins d'argent, viewBox 0 0 40 40
+var FIL_NOEUDS=[
+ {id:'atlas',nom:'L’Atlas de Brumeuil',mot:'BOUSSOLE',
+  indice:'Dans l’Atlas, ouvre le lexique : le nœud attend après le dernier mot.',
+  vers:'une boussole qui n’indique pas le nord, mais le chemin du retour',
+  svg:'<circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 9l4 11-4 11-4-11z" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="#0b1024"/>'},
+ {id:'bureau',nom:'Le Bureau des Objets Perdus',mot:'BOUTON',
+  indice:'Au Bureau, quand au moins trois objets attendent sur l’étagère, regarde dans son coin.',
+  vers:'un bouton tombé d’un manteau, que quelqu’un attend encore',
+  svg:'<circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="16.5" cy="16.5" r="1.8" fill="currentColor"/><circle cx="23.5" cy="16.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="23.5" r="1.8" fill="currentColor"/><circle cx="23.5" cy="23.5" r="1.8" fill="currentColor"/>'},
+ {id:'contes',nom:'Contes de la Porte Ouverte',mot:'PLUME',
+  indice:'Dans le livre des Contes, va jusqu’à la toute dernière page.',
+  vers:'une plume qui finit les histoires sans jamais les fermer',
+  svg:'<path d="M30 6Q12 10 10 32l3-3Q28 24 30 6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 34L26 12" stroke="currentColor" stroke-width="1.6"/><path d="M16 22l5 1M18 18l5 0M14 27l4 1" stroke="currentColor" stroke-width="1"/>'},
+ {id:'radio',nom:'Radio Brumeuil',mot:'SOUFFLE',
+  indice:'Sur la radio, cherche entre deux stations, là où l’on entend la ville ronfler.',
+  vers:'le souffle de la ville endormie, entre deux stations',
+  svg:'<path d="M6 16q6-6 12 0t12 0M8 24q6-6 12 0t12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="12" r="2" fill="currentColor"/>'},
+ {id:'metier',nom:'Le Métier des Tisserandes',mot:'NAVETTE',
+  indice:'Au Métier, ouvre le carnet des tissus : le nœud y est rangé avec les échantillons.',
+  vers:'une navette qui passe et repasse, pour que la brume tienne',
+  svg:'<path d="M4 20Q20 10 36 20Q20 30 4 20z" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="15" y="17.5" width="10" height="5" rx="2" fill="currentColor"/><path d="M2 20h6M32 20h6" stroke="currentColor" stroke-width="1"/>'},
+ {id:'boulangerie',nom:'Le Grimoire de la Boulangerie',mot:'MIETTE',
+  indice:'Dans la boulangerie, ouvre le Grimoire de Marcel et regarde entre ses pages.',
+  vers:'une miette du premier pain, gardée pour les moineaux',
+  svg:'<path d="M8 26q0-12 12-12t12 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 20l3-3M19 19l3-3M24 20l3-3" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="32" r="1.6" fill="currentColor"/><circle cx="19" cy="33" r="1.1" fill="currentColor"/><circle cx="27" cy="31.5" r="1.4" fill="currentColor"/>'},
+ {id:'toits',nom:'Les Élections des Toits',mot:'MOUSTACHE',
+  indice:'Sur les Toits, regarde près de la lune, une fois la troisième nuit commencée.',
+  vers:'une moustache de chat, qui mesure la largeur des rêves',
+  svg:'<path d="M20 20Q12 14 3 16M20 21Q11 21 3 23M20 22Q12 26 4 30M20 20Q28 14 37 16M20 21Q29 21 37 23M20 22Q28 26 36 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 18l3 3 3-3z" fill="currentColor"/>'},
+ {id:'cauchemars',nom:'Les Attrapeurs de Cauchemars',mot:'MÈCHE',
+  indice:'Chez les Attrapeurs, quand tu marches dans le noir, regarde sous la petite carte.',
+  vers:'une mèche qui tient tête au noir, sans jamais le chasser',
+  svg:'<path d="M20 6q7 9 0 18q-7-9 0-18z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 24v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34h14" stroke="currentColor" stroke-width="2"/>'},
+ {id:'ombres',nom:'Le Théâtre des Ombres',mot:'PAPIER',
+  indice:'Au Théâtre, regarde en haut, dans le coin de l’écran de papier.',
+  vers:'un papier tendu où les ombres apprennent à danser',
+  svg:'<rect x="7" y="7" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 30q-1-8 4-10l-1-4 2 2h2l2-2-1 4q5 2 4 10z" fill="currentColor"/>'},
+ {id:'reussite',nom:'La Réussite du Veilleur',mot:'ATOUT',
+  indice:'À la Réussite, joue jusqu’à trois heures du matin, puis regarde près de l’horloge.',
+  vers:'un atout gardé dans la manche jusqu’à l’aube',
+  svg:'<rect x="10" y="5" width="20" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 12l5 8-5 8-5-8z" fill="currentColor"/>'},
+ {id:'brumeneuve',nom:'Brumeneuve',mot:'PAVÉ',
+  indice:'À Brumeneuve, le nœud s’est glissé sous la légende du plan.',
+  vers:'un pavé posé, et une rue qui commence',
+  svg:'<path d="M6 24l14-7 14 7-14 7z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 24v4l14 7 14-7v-4M20 31v4" fill="none" stroke="currentColor" stroke-width="2.2"/>'},
+ {id:'veilleur',nom:'Le Veilleur de Minuit',mot:'LANTERNE',
+  indice:'Dans le Veilleur de Minuit, une fois la nuit commencée, regarde à côté de l’horloge.',
+  vers:'une lanterne, pour que quelqu’un veille',
+  svg:'<path d="M15 6h10l-2 4h-6z" fill="currentColor"/><rect x="12" y="10" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 14q4 5 0 10q-4-5 0-10z" fill="currentColor"/><path d="M11 30h18l-2 4H13z" fill="currentColor"/>'}
+];
+function filNorm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'')}
+function filLire(){try{return JSON.parse(localStorage.getItem(FIL_CLE)||'{}')||{}}catch(e){return {}}}
+function filEcrire(o){try{localStorage.setItem(FIL_CLE,JSON.stringify(o))}catch(e){}}
+
+// ---------------- L'Almanach de Brumeuil ----------------
+var ALMANACH=(function(){
+ var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+ var SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+ function lune(d){var a=((d-REF)/864e5)%SYN;if(a<0)a+=SYN;var p=a/SYN,n;
+  if(a<1.2||a>SYN-1.2)n='nouvelle lune';else if(a<6.4)n='premier croissant';else if(a<8.4)n='premier quartier';else if(a<13.8)n='lune gibbeuse croissante';else if(a<15.8)n='pleine lune';else if(a<21.1)n='lune gibbeuse décroissante';else if(a<23.1)n='dernier quartier';else n='dernier croissant';
+  var luciole=a<1.2||a>SYN-1.2?'Noire':a<8.4?'Petite':a<13.8?'Gibbeuse':a<15.8?'Pleine':a<23.1?'Rousse':'Bleue';
+  return {age:a,p:p,nom:n,luciole:luciole,illum:(1-Math.cos(2*Math.PI*p))/2}}
+ function saison(d){var m=d.getMonth();return m===11||m<2?'hiver':m<5?'printemps':m<8?'ete':'automne'}
+ // lever et coucher approximatifs (heure de Paris), par mois
+ var SR=[8.6,8.0,7.2,7.2,6.4,5.9,6.1,6.7,7.4,8.0,7.7,8.4],SS=[17.3,18.0,18.8,20.6,21.3,21.9,21.9,21.2,20.2,19.1,17.3,16.9];
+ function moment(d){var h=d.getHours()+d.getMinutes()/60,m=d.getMonth(),sr=SR[m],ss=SS[m];
+  if(h>=sr+1&&h<ss-.8)return 'jour';if(h>=sr-.9&&h<sr+1)return 'aube';if(h>=ss-.8&&h<ss+1)return 'crepuscule';return 'nuit'}
+ var FETES=[
+  {m:2,j:21,nom:'L’Envol des Soupirs',txt:'Les soupirs quittent le Pont des Soupirs-Légers tous ensemble. On ne travaille pas, par respect.'},
+  {m:5,j:21,nom:'La Fête des Lanternes',txt:'Toute la ville descend au Marais avec une lanterne de papier. Les grenouilles chantent en mineur.'},
+  {m:7,j:12,nom:'Le Grand Recensement',txt:'Les chats comptent les étoiles, les humains comptent les chats. Personne ne trouve le même nombre.'},
+  {m:10,j:2,nom:'La Nuit des Choses Rendues',txt:'Le Bureau des Objets Perdus ouvre grand ses portes. Ce qui n’a pas été réclamé est offert à qui raconte une belle histoire.'},
+  {m:11,j:21,nom:'La Veillée',txt:'Le soir le plus long : tout le monde reste éveillé autour du Feu du Parc, et Gaspard raconte la Nuit de trois jours.'},
+  {m:11,j:24,nom:'La Nuit des Fenêtres',txt:'Chaque maison pose une bougie à sa fenêtre entrebâillée, pour ceux qui marchent tard. Les chats font la tournée des bougies.'},
+  {m:0,j:1,nom:'Le Fil Neuf',txt:'Au premier matin de l’année, la Mère Navette noue un fil neuf au métier du Faubourg. On dit que toute l’année tiendra à ce nœud-là.'}
+ ];
+ function fetesDu(d){var r=[],l=lune(d);
+  FETES.forEach(function(f){if(f.m===d.getMonth()&&f.j===d.getDate())r.push(f)});
+  if(l.nom==='nouvelle lune')r.push({nom:'Le Marché des Choses Perdues',txt:'Nouvelle lune : sous les arcades des Quais, de minuit à l’aube, on paie en souvenirs.'});
+  if(l.nom==='pleine lune')r.push({nom:'L’Élection des Toits',txt:'Pleine lune : les chats élisent leur président au ronron, sur la cheminée de la boulangerie.'});
+  return r}
+ function prochaine(d){for(var i=1;i<370;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,21);var f=fetesDu(x);if(f.length)return {f:f[0],dans:i,date:x}}return null}
+ var BRUMES=['une brume fine comme une dentelle','une brume en grosse laine, à mailles serrées','une brume à carreaux, très rare','une brume de soie, presque rien','une brume rayée, tissée en vitesse','une brume tressée de pluie fine','une brume à double épaisseur, pour les mauvais rêves','une brume brodée d’étoiles','une brume ajourée, pour laisser passer la lune','une brume couleur de thé au lait'];
+ var VENTS=['Le vent vient des Hauts et sent la pomme de pin.','Pas un souffle : les soupirs dorment sous le pont.','Un petit vent du port, qui sent le sel et le pain chaud.','Le vent tourne autour de la Tour du Carillon sans oser entrer.','Une brise qui fait chanter l’arche de la Porte, toujours en la.','Le vent du Marais apporte des chansons de grenouilles.'];
+ function graine(d){var s=d.getFullYear()*372+d.getMonth()*31+d.getDate();return function(){s=(s*9301+49297)%233280;return s/233280}}
+ function bulletin(d){var r=graine(d);r();var s=saison(d),b=BRUMES[Math.floor(r()*BRUMES.length)],v=VENTS[Math.floor(r()*VENTS.length)];
+  var ciel={hiver:'Il neige sur les toits, et les chats marchent sur la pointe des pattes.',printemps:'Les soupirs se préparent à partir, on les entend s’étirer sous les arches.',ete:'Les lucioles d’Odile sortent tôt, et le Marais sent la menthe.',automne:'Les feuilles tombent dans la Lente, qui les remonte la nuit vers les Hauts.'}[s];
+  return {brume:b,vent:v,ciel:ciel}}
+ function date(d){return d.getDate()+(d.getDate()===1?'er':'')+' '+MOIS[d.getMonth()]}
+ function maintenant(d){d=d||new Date();var h=d.getHours(),mi=d.getMinutes();
+  return {d:d,lune:lune(d),saison:saison(d),moment:moment(d),fetes:fetesDu(d),prochaine:prochaine(d),bulletin:bulletin(d),date:date(d),minuit:h===0&&mi<10}}
+ return {maintenant:maintenant,lune:lune,date:date,MOIS:MOIS}
+})();
+
+// ============================================================
+//  LE FIL D'ARGENT — dans chaque création
+//  Cache un nœud d'argent (window.FIL_ID), et fait suivre
+//  à la page la saison et les fêtes réelles de Brumeuil.
+// ============================================================
+(function(){
+var ID=window.FIL_ID,N=FIL_NOEUDS.filter(function(n){return n.id===ID})[0];
+var LOCAL=(location.protocol==='file:'||location.hostname.indexOf('claude')<0);
+var PORTE=LOCAL?'../la-porte-ouverte.html':FIL_PORTE_URL;
+function q(s){return document.querySelector(s)}
+function vu(el){if(!el)return false;if(el.checkVisibility&&!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight}
+function txt(s){var e=q(s);return e?e.textContent:''}
+// où se cache chaque nœud : ancre, condition, position dans l'ancre (fx,fy), décalage
+var CACHE={
+ atlas:{a:'#lex',c:function(){return vu(q('#v-lexique'))},fx:1,fy:1,dx:-20,dy:10},
+ bureau:{a:'#shelfPanel',c:function(){var s=q('#shelf'),t=q('#title');if(t&&vu(t))return false;return s&&s.querySelectorAll('.slot:not(.taken):not(.vide)').length>=3},fx:1,fy:1,dx:-22,dy:-22},
+ contes:{a:'#pos',c:function(){var n=q('#next'),p=q('#prev');return /Fin/.test(txt('#pos'))||(n&&p&&n.disabled&&!p.disabled)},fx:1,fy:.5,dx:18,dy:0},
+ radio:{a:'#onair',c:function(){return /Entre deux stations/.test(txt('#onairT'))},fx:1,fy:0,dx:-18,dy:16},
+ metier:{a:'#pCarnet',c:function(){return vu(q('#pCarnet'))},fx:1,fy:0,dx:-24,dy:24},
+ boulangerie:{a:'#grimoire',c:function(){return vu(q('#grimoire'))},fx:1,fy:0,dx:-26,dy:30},
+ toits:{a:'#moon',c:function(){var m=/Nuit (\d+)/.exec(txt('#moon'));return m&&+m[1]>=3},fx:0,fy:.5,dx:-16,dy:0},
+ cauchemars:{a:'#mini',c:function(){var m=q('#modal');return !(m&&vu(m))},fx:.5,fy:1,dx:0,dy:18},
+ ombres:{a:'#scene',c:function(){return true},fx:1,fy:0,dx:-20,dy:20},
+ reussite:{a:'#heure',c:function(){var t=txt('#heure');return /^(Trois|Quatre|Cinq|Six|Sept|Huit|Neuf|Dix|Onze)/.test(t)},fx:1,fy:.5,dx:16,dy:0},
+ brumeneuve:{a:'#legend',c:function(){return vu(q('#legend'))},fx:1,fy:1,dx:-14,dy:-4},
+ veilleur:{a:'#clock',c:function(){return document.body.classList.contains('playing')},fx:.5,fy:1,dx:0,dy:18}
+}[ID];
+
+var css=document.createElement('style');css.textContent=
+'.fil-n{position:fixed;z-index:2147483000;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;padding:0;background:none;cursor:pointer;color:#dfe6f2;filter:drop-shadow(0 0 3px #9fb4ff88);opacity:.62;transition:opacity .4s;display:none}'+
+'.fil-n:hover,.fil-n:focus-visible{opacity:1;outline:none}.fil-n svg{width:26px;height:26px;display:block;animation:filb 4.5s ease-in-out infinite}'+
+'.fil-n.vu{opacity:.35}@keyframes filb{0%,80%,100%{transform:scale(1) rotate(0)}88%{transform:scale(1.25) rotate(12deg)}}'+
+'.fil-n .sp{animation:fils 4.5s ease-in-out infinite;transform-origin:30px 8px}@keyframes fils{0%,82%,100%{opacity:0;transform:scale(.2)}88%{opacity:1;transform:scale(1)}}'+
+'.fil-m{position:fixed;inset:0;z-index:2147483001;background:#05081acc;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);font-family:"EB Garamond",Georgia,serif}'+
+'.fil-c{max-width:430px;width:100%;background:radial-gradient(circle at 50% 0,#1c2650,#0d1330);color:#efe3c6;border:1px solid #8a97c0;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 20px 60px #000c;animation:filu .6s cubic-bezier(.2,.9,.3,1.2)}'+
+'@keyframes filu{from{transform:translateY(20px) scale(.92);opacity:0}}'+
+'.fil-c .bre{width:92px;height:92px;color:#e3e9f5;filter:drop-shadow(0 0 10px #a8b8ff)}'+
+'.fil-c small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#9aa6c8}'+
+'.fil-c .mot{font-family:"IM Fell French Canon",Georgia,serif;font-size:38px;letter-spacing:.12em;color:#f2f5ff;margin:4px 0 8px;text-shadow:0 0 14px #9fb4ff}'+
+'.fil-c p{margin:8px 0;font-size:16.5px;line-height:1.45;color:#d4cbb2}.fil-c .cpt{font-family:Caveat,cursive;font-size:20px;color:#c8d2ff}'+
+'.fil-c .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.fil-c a,.fil-c button{font:inherit;font-size:16px;border-radius:20px;padding:7px 16px;cursor:pointer;text-decoration:none}'+
+'.fil-c a{background:#d9b46a;color:#1a1408;border:1px solid #d9b46a}.fil-c button{background:none;color:#c8c0a8;border:1px solid #4a5480}'+
+'.fil-s{position:fixed;inset:0;pointer-events:none;z-index:2147482990}'+
+'.fil-t{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147482999;max-width:min(560px,calc(100vw - 24px));background:#0d1330ee;color:#efe3c6;border:1px solid #4a5480;border-radius:14px;padding:8px 36px 8px 14px;font:15px/1.35 "EB Garamond",Georgia,serif;box-shadow:0 8px 30px #0009;transition:opacity .6s,transform .6s}'+
+'.fil-t b{color:#d9b46a;font-weight:600}.fil-t .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#9aa6c8;font-size:18px;cursor:pointer}.fil-t .k{background:none;border:0;color:#9fb4ff;text-decoration:underline;cursor:pointer;font:inherit;padding:0}'+
+'.fil-t.off{opacity:0;transform:translateX(-50%) translateY(-20px);pointer-events:none}';
+document.head.appendChild(css);
+
+// ---------- le nœud ----------
+if(N&&CACHE){
+ var b=document.createElement('button');b.className='fil-n';b.type='button';b.setAttribute('aria-label','Un nœud d’argent brille ici');b.title='… un éclat d’argent ?';
+ b.innerHTML='<svg viewBox="0 0 36 36"><path d="M4 22C10 22 12 12 18 12s7 10 2 12-8-6-2-10 12 4 14 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g class="sp"><path d="M30 3v10M25 8h10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g></svg>';
+ if(filLire()[ID])b.classList.add('vu');
+ document.body.appendChild(b);
+ var place=function(){var a=q(CACHE.a),ok=false;try{ok=a&&vu(a)&&CACHE.c()}catch(e){}
+  if(!ok){b.style.display='none';return}
+  var r=a.getBoundingClientRect(),x=r.left+r.width*CACHE.fx+CACHE.dx,y=r.top+r.height*CACHE.fy+CACHE.dy;
+  x=Math.max(14,Math.min(innerWidth-14,x));y=Math.max(14,Math.min(innerHeight-14,y));
+  b.style.left=x+'px';b.style.top=y+'px';b.style.display='block'};
+ setInterval(place,600);addEventListener('scroll',place,true);addEventListener('resize',place);
+ b.onclick=function(e){e.stopPropagation();e.preventDefault();ouvrir()};
+}
+function tinte(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;
+ [880,1318.5,1760].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.12,t+i*.12+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+1.6);o.connect(g).connect(c.destination);o.start(t+i*.12);o.stop(t+i*.12+1.7)});setTimeout(function(){c.close()},2500)}catch(e){}}
+function ouvrir(){
+ var f=filLire(),nouveau=!f[ID];if(nouveau){f[ID]=Date.now();filEcrire(f)}b.classList.add('vu');tinte();
+ var nb=FIL_NOEUDS.filter(function(n){return f[n.id]}).length;
+ var m=document.createElement('div');m.className='fil-m';
+ m.innerHTML='<div class="fil-c" role="dialog" aria-modal="true"><small>'+(nouveau?'Tu as trouvé':'Tu reviens voir')+' un nœud du Fil d’Argent</small><svg class="bre" viewBox="0 0 40 40">'+N.svg+'</svg><small>le mot noué ici</small><div class="mot">'+N.mot+'</div>'+
+ '<p>Le Gardien sans clé avait un fil d’argent qui reliait toutes les maisons de Brumeuil. Il s’est cassé en douze nœuds, qui ont roulé dans tous les coins de la ville.</p>'+
+ '<p>Écris ce mot dans le <b>Carnet de voyage</b> de La Porte Ouverte. Quand les douze y seront, une salle s’ouvrira.</p>'+
+ (LOCAL&&nb>1?'<div class="cpt">'+nb+' nœuds sur 12 retrouvés sur cet ordinateur</div>':'')+
+ '<div class="bt"><a href="'+PORTE+'" target="_blank" rel="noopener">Ouvrir le Carnet</a><button type="button">Garder le secret</button></div></div>';
+ document.body.appendChild(m);
+ var fermer=function(){m.remove()};m.querySelector('button').onclick=fermer;m.onclick=function(e){if(e.target===m)fermer()};
+ addEventListener('keydown',function k(e){if(e.key==='Escape'){fermer();removeEventListener('keydown',k)}});
+ m.querySelector('button').focus();
+}
+
+// ---------- la saison réelle ----------
+var AL=ALMANACH.maintenant(),PREF='brumeuil.saison';
+var coupe=false;try{coupe=localStorage.getItem(PREF)==='non'}catch(e){}
+var cv,cx,parts=[],W,H,run=false;
+function rs(){if(!cv)return;var d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function nouv(init){var s=AL.saison;var p={x:Math.random()*W,y:init?Math.random()*H:(s==='printemps'?H+10:-10),r:0,v:0,ph:Math.random()*6.28};
+ if(s==='hiver'){p.r=1+Math.random()*2.2;p.v=.25+Math.random()*.5}
+ else if(s==='automne'){p.r=4+Math.random()*3;p.v=.4+Math.random()*.4;p.c=['#b8642a','#d08a3a','#8a4a2a','#c9a040'][Math.floor(Math.random()*4)]}
+ else if(s==='printemps'){p.r=3+Math.random()*5;p.v=-(.2+Math.random()*.35)}
+ else{p.r=2;p.v=0;p.vx=(Math.random()-.5)*.4;p.vy=(Math.random()-.5)*.3}
+ return p}
+function anim(){if(!run)return;requestAnimationFrame(anim);var t=performance.now()/1000,s=AL.saison;cx.clearRect(0,0,W,H);
+ for(var i=0;i<parts.length;i++){var p=parts[i];
+  if(s==='ete'){p.x+=p.vx+Math.sin(t+p.ph)*.2;p.y+=p.vy+Math.cos(t*.8+p.ph)*.15;if(p.x<0||p.x>W||p.y<0||p.y>H){parts[i]=nouv(true);continue}
+   var a=.5+.5*Math.sin(t*2.4+p.ph),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,7);g.addColorStop(0,'rgba(230,255,140,'+(.55*a)+')');g.addColorStop(1,'rgba(230,255,140,0)');cx.fillStyle=g;cx.fillRect(p.x-7,p.y-7,14,14);continue}
+  p.y+=p.v;p.x+=Math.sin(t*.7+p.ph)*(s==='automne'?.9:.35);
+  if(p.y>H+12||p.y<-14){parts[i]=nouv(false);continue}
+  if(s==='hiver'){cx.fillStyle='rgba(240,244,255,.55)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}
+  else if(s==='automne'){cx.save();cx.translate(p.x,p.y);cx.rotate(Math.sin(t+p.ph)*1.2);cx.globalAlpha=.5;cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.r,p.r*.5,0,0,6.28);cx.fill();cx.restore()}
+  else{cx.strokeStyle='rgba(223,232,255,.35)';cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.stroke()}}}
+function demarrer(){if(cv||coupe)return;cv=document.createElement('canvas');cv.className='fil-s';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d');rs();addEventListener('resize',rs);
+ var n=AL.saison==='hiver'?Math.round(Math.min(70,innerWidth/22)):AL.saison==='ete'?14:AL.saison==='automne'?12:10;for(var i=0;i<n;i++)parts.push(nouv(true));run=true;anim()}
+function arreter(){run=false;if(cv){cv.remove();cv=null;parts=[]}}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)demarrer();
+
+// ---------- le bandeau de l'almanach (une fois par jour) ----------
+var jour=AL.d.toDateString(),dejaVu=false;try{dejaVu=sessionStorage.getItem('brumeuil.alm')===jour}catch(e){}
+if(!dejaVu){setTimeout(function(){
+ var f=AL.fetes[0],sa={hiver:'Il neige sur Brumeuil.',printemps:'C’est le printemps à Brumeuil : les soupirs s’envolent.',ete:'C’est l’été à Brumeuil : les lucioles sortent.',automne:'C’est l’automne à Brumeuil : les feuilles tombent dans la Lente.'}[AL.saison];
+ var t=document.createElement('div');t.className='fil-t';t.setAttribute('role','status');
+ t.innerHTML=(AL.minuit?'<b>Minuit.</b> Le Carillon sonne l’Air de Brumeuil. ':'')+(f?'<b>Ce soir à Brumeuil : '+f.nom+'.</b> '+f.txt+' ':'<b>'+AL.date+', '+AL.lune.nom+'.</b> '+sa+' ')+
+  ' <button class="k" type="button">'+(coupe?'Rallumer la saison':'Arrêter '+(AL.saison==='hiver'?'la neige':'la saison'))+'</button><button class="x" type="button" aria-label="Fermer">×</button>';
+ document.body.appendChild(t);
+ var off=function(){t.classList.add('off');setTimeout(function(){t.remove()},700)};
+ t.querySelector('.x').onclick=off;
+ t.querySelector('.k').onclick=function(){coupe=!coupe;try{localStorage.setItem(PREF,coupe?'non':'oui')}catch(e){}if(coupe)arreter();else demarrer();off()};
+ setTimeout(off,9000);try{sessionStorage.setItem('brumeuil.alm',jour)}catch(e){}
+},1800)}
+})();
+
+// ============================================================
+//  LA SECONDE DE LA PORTE — l'histoire qui relie Brumeuil
+//  Données partagées : la gazette (La Porte Ouverte) et chaque
+//  création (bandeau, objectif, scène). Voir saga-page.js.
+// ============================================================
+var SAGA_CLE='brumeuil.saga';
+var SAGA_PORTE_URL='https://claude.ai/artifact/DFtNi91TVBifMrVo5JFaNq';
+var SAGA_TITRE='La Seconde de la Porte';
+// f : fichier (dans brumeuil/), u : lien en ligne
+var SAGA_CH=[
+ {id:'radio',page:'Radio Brumeuil',f:'radio-brumeuil.html',u:'https://claude.ai/artifact/7Jqo6SZy29A1w71hetVZBz',
+  titre:'Le bulletin d’hier',
+  une:'LA RADIO A TOUT ENTENDU',
+  article:['Sacha Nocturne était à l’antenne quand c’est arrivé. Mais ce matin, Sacha ne se souvient de rien : la Porte fermée, la mémoire de la ville s’embrume, et les souvenirs d’hier filent comme du sable.',
+   'Il reste pourtant un moyen de les entendre. Tout au bout du cadran, après minuit, une station joue toujours la veille : la Station Hier. Si quelqu’un a capté le moment exact où la Porte s’est fermée, c’est elle.'],
+  objectif:'Allume le poste et cherche la Station Hier, tout au bout du cadran (vers 107.7). Reste dessus quelques secondes : elle va rediffuser le bulletin de la nuit de la Seconde.',
+  scene:{titre:'Bulletin de la nuit de la Seconde',p:[
+   '« … Il est minuit moins une, ici Sacha Nocturne, en direct de la colline. Comme tous les cent ans, dans une seconde, la Porte va cligner. Toute la ville retient son souffle. Les chats aussi, je crois.',
+   'Dix secondes… Cinq… Et voilà : un grand battement sourd, comme un livre qu’on referme. Et toute la ville éternue. Tous en même temps. C’est assez beau, en fait.',
+   'Attendez. Juste avant le battement, j’ai entendu autre chose. Un tout petit cri, très loin, du côté des Prés-Bas. Comme quelqu’un qui rêve mal.',
+   'Une seconde a passé. Deux. Dix. Les battants ne se rouvrent pas. Je répète : la Porte Ouverte ne s’est pas rouverte… »',
+   'Puis la valse d’avant reprend, comme si de rien n’était.'],
+   detail:'Juste avant que la Porte ne se ferme, on a entendu un petit cri, comme quelqu’un qui rêve mal.'},
+  q:'Qu’a-t-on entendu sur la Station Hier, juste avant que la Porte ne se ferme ?',
+  choix:['Un petit cri, comme quelqu’un qui rêve mal','Le carillon sonner treize coups','Un chat qui éternuait avant tout le monde'],ok:0},
+ {id:'atlas',page:'L’Atlas de Brumeuil',f:'atlas-de-brumeuil.html',u:'https://claude.ai/artifact/BgXvkKv1RJ32byeWYLiFpK',
+  titre:'La carte qui s’efface',
+  une:'DES QUARTIERS DISPARAISSENT DES CARTES',
+  article:['Les cartographes sont formels : depuis la nuit de la Seconde, Brumeuil s’efface. Pas les maisons, qui sont toujours là, mais leur part de rêve. Sur la carte, les lieux pâlissent un à un.',
+   'Seuls tiennent encore ceux où l’on travaille la nuit. Notre rédaction recommande de consulter l’Atlas dans son édition « Cette nuit », et d’aller voir de près la notice de la Porte : un détail nouveau y aurait été relevé sur la pierre.'],
+  objectif:'Ouvre la carte de cette nuit (bouton ci-dessous), regarde les lieux qui tiennent encore, puis ouvre la notice de la Porte Ouverte.',
+  scene:{titre:'Ce que dit la pierre',p:[
+   'Sur la carte de cette nuit, presque tout est pâle. Seuls brillent encore la Place du Carillon, où Augustin graisse ses battants, le Bureau des Objets Perdus, où Joséphine ne ferme jamais, et le Faubourg des Tisserandes, où les métiers claquent jusqu’à l’aube.',
+   'Là-haut, la Porte est dessinée fermée. Pour la première fois de toute l’histoire de l’Atlas.',
+   'Dans la notice, sous les vieilles marques de mains polies, quelqu’un a ajouté une ligne à l’encre fraîche : « Une marque nouvelle, très petite, à hauteur d’enfant. Elle est encore tiède. »'],
+   detail:'Sur la pierre de la Porte, il y a une petite main toute neuve, à hauteur d’enfant.'},
+  q:'Quel détail nouveau a-t-on relevé sur la pierre de la Porte ?',
+  choix:['Une serrure dorée','Une petite main toute neuve, à hauteur d’enfant','Le prénom d’Augustin gravé'],ok:1},
+ {id:'bureau',page:'Le Bureau des Objets Perdus',f:'bureau-des-objets-perdus.html',u:'https://claude.ai/artifact/47wj2rpjr6q1Adeu9C2x3J',
+  titre:'La sixième nuit',
+  une:'UNE SIXIÈME NUIT AU BUREAU',
+  article:['L’apprentissage au Bureau des Objets Perdus dure cinq nuits. Cette fois, il y en aura six : depuis la Seconde, les choses perdues n’arrivent plus par la Lente, et les gens viennent réclamer des objets de plus en plus étranges.',
+   'On dit que le Gardien sans clé lui-même fera la queue au guichet. Et que Joséphine expliquera enfin quelle était sa fameuse « course » de la cinquième nuit.'],
+  objectif:'Ouvre la sixième nuit (bouton ci-dessous). Rends à chacun ce qu’il a perdu, et écoute bien le Gardien, jusqu’à l’aube.',
+  scene:{titre:'La clé qui n’a jamais existé',p:[
+   'Le Gardien déplie le papier sous la lampe. C’est un dessin au crayon : une clé, avec beaucoup trop de dents, des dents partout, même sur l’anneau.',
+   '« Une clé qui n’a jamais existé, dit-il, mais que quelqu’un a imaginée très fort. Assez fort pour que la Porte y croie. »',
+   'Joséphine hoche la tête. « Ma course, l’autre soir, c’était ça. J’étais montée là-haut. Les battants grinçaient, pour la première fois depuis cent ans. Comme quelqu’un qui fait un mauvais rêve. »',
+   'En bas du dessin, en lettres maladroites, il y a un prénom : IRIS.'],
+   detail:'Sous le dessin de la clé, il y avait un prénom : Iris.'},
+  q:'Quel prénom était écrit sous le dessin de la clé ?',
+  choix:['Nina','Lucas','Iris'],ok:2},
+ {id:'bd',page:'Minute et les Horloges sauvages',f:'minute-et-les-horloges-sauvages.html',u:'https://claude.ai/artifact/F97yegFtiuq87F2qpz7F8U',
+  titre:'La seconde gardée',
+  une:'LES HORLOGES SAUVAGES FIGÉES EN PLEIN VOL',
+  article:['Les volées d’horloges sauvages qui migraient au-dessus des Toits se sont arrêtées net, cette nuit, à minuit pile, aiguilles collées. Les témoins parlent d’un ciel « plein de pendules immobiles, comme des étoiles qui auraient oublié leur réplique ».',
+   'Seul un petit réveil de l’Horlogerie Pendule aurait continué à faire tic. Hortense Pendule a accepté de raconter la scène en une planche, que nous publions en hors-série.'],
+  objectif:'Lis la planche hors-série « La Seconde » (bouton ci-dessous).',
+  scene:{titre:'Ce que tient Minute',p:[
+   'Quand la Porte s’est fermée, le temps n’a plus su par où passer. Il s’est arrêté, en tas, au-dessus des Toits.',
+   'Mais Minute, qui est petite et qui ne fait jamais rien comme les autres, a attrapé la seconde au vol. Celle-là même, la seconde où la Porte a cligné. Elle la garde au chaud dans son ressort.',
+   '« Tant que je la tiens, dit Minute, rien n’est perdu. Il suffira de la rendre au bon moment. »'],
+   detail:'Minute garde au chaud la seconde où la Porte s’est fermée.'},
+  q:'Qu’est-ce que Minute garde au chaud dans son ressort ?',
+  choix:['La seconde où la Porte s’est fermée','La clé de l’Horlogerie','Une plume de coucou'],ok:0},
+ {id:'cauchemars',page:'Les Attrapeurs de Cauchemars',f:'les-attrapeurs-de-cauchemars.html',u:'https://claude.ai/artifact/TnSSqHSQqeUpWj9AYxTohc',
+  titre:'Le rêve des serrures',
+  une:'LA GUILDE SUR LA PISTE D’UN CAUCHEMAR',
+  article:['Un cri d’enfant dans les Prés-Bas, une petite main sur la pierre, une clé dessinée et signée « Iris » : la Guilde des Attrapeurs de Cauchemars a fait le lien. Un cauchemar serait passé par la Porte au moment précis où elle clignait, et l’aurait convaincue de rester fermée.',
+   'La Guilde rouvre pour l’occasion un quatrième terrain de chasse, aux Prés-Bas, le nouveau quartier au pied de la colline. Les apprentis sont priés de se munir d’huile, et de beaucoup de douceur.'],
+  objectif:'Lance le niveau IV, « Les Prés-Bas » (bouton ci-dessous), et dissipe le Cauchemar des Portes closes.',
+  scene:{titre:'Iris',p:[
+   'Le grand cauchemar se défait en mille lucioles. Derrière, il y a une chambre, et dans la chambre, une petite fille assise dans son lit, les yeux grands ouverts. Elle s’appelle Iris. Elle est arrivée aux Prés-Bas la semaine dernière.',
+   '« Là d’où je viens, dit-elle, on ferme tout à clé. Les portes, les fenêtres, les tiroirs. Ici rien ne ferme, et j’avais peur que quelqu’un entre. Alors j’ai rêvé que toutes les portes se fermaient. Toutes. Même la grande, là-haut. »',
+   'Elle baisse la tête. « Je ne voulais pas qu’elle reste fermée. Je voulais juste dormir. »'],
+   detail:'Iris vient d’une ville où l’on ferme tout à clé ; elle avait peur dans sa nouvelle maison.'},
+  q:'Pourquoi Iris a-t-elle rêvé que toutes les portes se fermaient ?',
+  choix:['Elle avait perdu sa clé au Bureau','Elle vient d’une ville où l’on ferme tout à clé, et elle avait peur dans sa nouvelle maison','Les chats des Toits l’avaient réveillée'],ok:1},
+ {id:'metier',page:'Le Métier des Tisserandes',f:'metier-des-tisserandes.html',u:'https://claude.ai/artifact/N9Y2LDcfuwG885b1NVKhqX',
+  titre:'La brume du seuil',
+  une:'LA BRUME S’EFFILOCHE : LE FAUBOURG EN ALERTE',
+  article:['Le cauchemar est dissipé, mais la Porte reste close, et la brume de Brumeuil, privée de son passage, s’effiloche par le bas comme une vieille écharpe. Les Quais sont nus, ce soir. On y voit jusqu’au bout de la jetée, ce qui n’est pas normal.',
+   'La Mère Navette a sorti un patron qu’on ne tisse qu’une fois par siècle : la brume du seuil. Elle cherche des mains habiles.'],
+  objectif:'Dans l’onglet Commandes, choisis « Les Hauts : La brume du seuil », et tisse-la fil pour fil (100 % de ressemblance).',
+  scene:{titre:'Le paillasson de brume',p:[
+   'La pièce tombe du métier, gris perle et or de lanterne, encore tiède. La Mère Navette la porte elle-même jusqu’à la fenêtre et la laisse filer.',
+   'La brume du seuil ne monte pas au ciel comme les autres. Elle descend la rue, traverse la place, grimpe la colline, et va se poser au pied de la Porte, bien à plat, comme un chat sur un paillasson.',
+   '« Une porte qui sent qu’on l’attend sur son seuil, dit la Mère Navette, finit toujours par y repenser. »'],
+   detail:'La brume du seuil est allée se poser au pied de la Porte, comme un paillasson.'},
+  q:'Où la brume du seuil est-elle allée se poser ?',
+  choix:['Sur le toit de la boulangerie','Au sommet du phare','Au pied de la Porte, comme un paillasson'],ok:2},
+ {id:'boulangerie',page:'Le Grimoire de la Boulangerie',f:'grimoire-de-la-boulangerie.html',u:'https://claude.ai/artifact/B6RfTBpvYQr2DEgip8p8aR',
+  titre:'Le pain de seuil',
+  une:'MARCEL SE RÉVEILLE ET RÉCLAME UN PAIN OUBLIÉ',
+  article:['Le boulanger Marcel, qui dort pendant qu’on cuit à sa place, s’est réveillé une seconde cette nuit pour crier une seule phrase : « Le pain de seuil ! » Puis il s’est rendormi.',
+   'D’après les anciens du quartier, il s’agit d’une recette d’avant la brume, qu’on ne cuit que lorsqu’une porte refuse de s’ouvrir. Marcel l’aurait notée dans la marge de son grimoire.'],
+  objectif:'Marcel a griffonné dans la marge : « Pâte de brume + Rosée de minuit, puis au four. » Cuis le Pain de seuil (la Pâte de brume, c’est une Pâte levée qui a avalé de la Brume).',
+  scene:{titre:'Ce qu’on fait d’un pain de seuil',p:[
+   'Le pain sort du four rond et doré, avec une croûte qui fume comme de la brume. Il sent la maison où quelqu’un vous attend.',
+   'Marcel se réveille juste assez pour l’envelopper dans un torchon. « On ne le mange pas, dit-il. On le pose devant une porte fermée. Une porte qui sent le pain chaud se souvient qu’il y a du monde derrière elle. Et elle a envie de s’ouvrir. »',
+   'Puis il te confie le pain, et se rendort sur le pétrin.'],
+   detail:'On ne mange pas le pain de seuil : on le pose devant une porte fermée, pour qu’elle ait envie de s’ouvrir.'},
+  q:'Que fait-on d’un pain de seuil ?',
+  choix:['On le pose devant une porte fermée, pour qu’elle ait envie de s’ouvrir','On le jette dans la Lente pour la faire remonter','On le partage avec les Ombres'],ok:0},
+ {id:'toits',page:'Les Élections des Toits',f:'elections-des-toits.html',u:'https://claude.ai/artifact/HrwnpxTvih4TZYRpL6qXGy',
+  titre:'Le chat messager',
+  une:'LE PARLEMENT DES CHATS ÉLIRA UN MESSAGER',
+  article:['Pour rouvrir la Porte, il faudra toute la ville. Et pour prévenir toute la ville en une seule nuit, il n’y a qu’un réseau assez rapide : les Toits.',
+   'Le Parlement des chats organise donc une élection express, en huit nuits seulement. Le clan élu enverra son chat le plus vif porter un message de cheminée en cheminée. Les règles, cette fois, seront expliquées à chaque pas, a promis le président Minuit, qui n’a jamais rien promis.'],
+  objectif:'Lance l’Élection du Messager (bouton ci-dessous) : huit nuits, règles guidées. Va jusqu’au vote, que ton clan gagne ou non.',
+  scene:{titre:'De cheminée en cheminée',p:[
+   'Le vote est proclamé sur le toit de la boulangerie. Le clan élu désigne son messager : un petit chat maigre, très vif, qui ne tient pas en place.',
+   'On lui confie un message, un seul, qu’il devra miauler à chaque cheminée de Brumeuil avant l’aube : « Ce soir, laissez une fenêtre entrebâillée. »',
+   'Il part comme une flèche. Derrière lui, sur tous les toits, des fenêtres s’ouvrent d’un doigt.'],
+   detail:'Le chat messager répète partout : « Ce soir, laissez une fenêtre entrebâillée. »'},
+  q:'Quel message le chat messager porte-t-il de toit en toit ?',
+  choix:['« Fermez bien vos volets »','« Ce soir, laissez une fenêtre entrebâillée »','« La boulangerie ouvre plus tôt »'],ok:1},
+ {id:'brumeneuve',page:'Brumeneuve',f:'brumeneuve.html',u:'https://claude.ai/artifact/NotzCRA43KbN7ZdA9B6uUu',
+  titre:'La maison sans serrure',
+  une:'AUX PRÉS-BAS, UNE MAISON POUR IRIS',
+  article:['Iris ne dort plus. Elle a trop peur de refaire le même rêve. Le Conseil des Prés-Bas a voté à l’unanimité, moins un chat qui dormait : on lui bâtira une maison à elle, bien éclairée, avec de l’eau et du calme autour.',
+   'Une maison sans serrure. Pour qu’elle apprenne, doucement, qu’on peut dormir porte ouverte à Brumeuil.'],
+  objectif:'Réserve la prochaine maison pour Iris (bouton ci-dessous), pose-la, puis fais-la grandir jusqu’à la Maison à volets : il lui faut une ruelle, de la lumière, de l’eau et du calme.',
+  scene:{titre:'La première nuit d’Iris',p:[
+   'La maison d’Iris a des volets bleus, une lumière qui ne s’éteint pas tout à fait, et une porte sans serrure. À la place du trou de la clé, quelqu’un a peint une petite étoile.',
+   'Iris accroche son dessin au mur, celui de la clé pleine de dents. Puis elle en fait un autre : une clé ronde, sans aucune dent, comme celle du Gardien.',
+   'Cette nuit-là, elle s’endort la porte entrouverte. Et pour la première fois depuis la Seconde, quelque part au sommet de la colline, la Porte craque. À peine.'],
+   detail:'La maison d’Iris n’a pas de serrure : une petite étoile est peinte à la place du trou de la clé.'},
+  q:'Qu’a de particulier la maison d’Iris ?',
+  choix:['Elle flotte sur la Lente','Elle n’a aucune fenêtre','Sa porte n’a pas de serrure'],ok:2},
+ {id:'cloches',page:'Les Cloches d’Augustin',f:'les-cloches-d-augustin.html',u:'https://claude.ai/artifact/BUsXBQE5XUKivgBK1A1H96',
+  titre:'L’Air de la Porte',
+  une:'AUGUSTIN RETROUVE UN AIR PERDU DEPUIS CENT ANS',
+  article:['En graissant la septième cloche, Augustin a trouvé, coincé dans le battant, un papier jauni : la partition d’un air qu’on ne joue qu’une fois par siècle, la nuit où la Porte oublie de se rouvrir. Il ne l’avait jamais vu.',
+   'L’air est court, et paraît-il pas très difficile. Mais il doit être joué juste, par quelqu’un de patient. Augustin cherche cette personne.'],
+  objectif:'Un septième air est apparu dans la liste : « L’Air de la Porte ». Joue-le et gagne au moins une cloche d’or.',
+  scene:{titre:'La note du vent',p:[
+   'Le dernier coup s’éteint sur la place. Augustin pose la main sur la cloche du La, et ne dit rien pendant un long moment.',
+   '« Tu as remarqué ? L’Air de la Porte commence par un La. C’est la note que fait le vent quand il passe dans l’arche. La Porte chante ce La depuis toujours. Ce soir, pour la première fois, c’est nous qui le lui chantons. »',
+   'Sur la colline, très loin, le vent répond. Un La, un peu enroué.'],
+   detail:'L’Air de la Porte commence par un La, la note que fait le vent dans l’arche.'},
+  q:'Par quelle note commence l’Air de la Porte ?',
+  choix:['Do, comme tous les airs','La, la note du vent dans l’arche','Si, la plus aiguë'],ok:1},
+ {id:'ombres',page:'Le Théâtre des Ombres',f:'theatre-des-ombres.html',u:'https://claude.ai/artifact/Nq1UtcpBtmc8PHmYVkwNDa',
+  titre:'La porte des Ombres',
+  une:'LES OMBRES DEMANDENT LA PAROLE',
+  article:['C’est une première : les Ombres de Brumeuil, qui ne parlent presque jamais, ont fait savoir qu’elles avaient une pièce à jouer. Elles la donneront au Théâtre des Ombres, ce qui, de leur avis, va de soi.',
+   'On murmure qu’il y sera question d’une vieille dispute entre elles et la Porte, et d’une façon de la régler. Le public est invité à monter sa propre scène à la suite.'],
+  objectif:'Regarde « La porte des Ombres » (bouton ci-dessous), puis monte ta propre scène avec la Porte et au moins une Ombre : enregistre-la et garde-la.',
+  scene:{titre:'Ce que proposent les Ombres',p:[
+   'Les Ombres ont toujours voulu une porte à elles. Une vraie. Mais toutes les portes de Brumeuil ont une lumière derrière, et la lumière les efface.',
+   'Sauf une. Derrière les battants de la Porte Ouverte, du côté de la ville qui rêve, il fait toujours un peu sombre.',
+   '« Le soir où elle se rouvrira, disent-elles, c’est nous qui tiendrons les battants. De l’intérieur, là où la lumière ne va pas. Comme ça, elle ne se refermera plus jamais par erreur. Et nous aurons enfin une porte. »'],
+   detail:'Les Ombres tiendront les battants de la Porte, de l’intérieur.'},
+  q:'Qui tiendra les battants de la Porte, de l’intérieur ?',
+  choix:['Les Ombres','Les chats-veilleurs','Le Père Mèche'],ok:0},
+ {id:'reussite',page:'La Réussite du Veilleur',f:'reussite-du-veilleur.html',u:'https://claude.ai/artifact/6HCvbg36WszxSLDk3ponov',
+  titre:'La main du Gardien',
+  une:'LE GARDIEN SANS CLÉ DISTRIBUE LES CARTES',
+  article:['Tout est prêt : la brume sur le seuil, le pain, les fenêtres entrebâillées, l’air, les Ombres. Il ne manque qu’une chose, que personne n’ose demander : que dira-t-on à la Porte ?',
+   'Le Gardien sans clé a la réponse, mais il ne la donne qu’à qui gagne contre lui une seule main de la Réussite du Veilleur, au bord de la fontaine. Il paraît qu’il triche, mais seulement en faveur de l’autre.'],
+  objectif:'Joue la Main du Gardien (bouton ci-dessous) : une seule donne. Il faut laisser cinq cartes ou moins dans l’ombre.',
+  scene:{titre:'Ce qui rouvre une porte',p:[
+   'Le Gardien ramasse les cartes et les range, une à une, dans sa capuche.',
+   '« Ce ne sont pas les clés qui ouvrent la Porte, dit-il. Elle n’en a jamais eu. Ce sont des mots. Il y a cent ans, une petite fille lui a dit qu’on l’attendait, et elle s’est rouverte. Cette fois, il faudra plus que ça : il faudra lui dire toute la ville. »',
+   '« Mon fil d’argent reliait toutes les maisons. Si tu l’as renoué, tu as déjà les mots. Sinon, il est encore temps : les douze nœuds t’attendent. Demain soir, monte sur la colline. »'],
+   detail:'Ce sont des mots, ceux du fil d’argent renoué, qui rouvriront la Porte.'},
+  q:'Selon le Gardien, qu’est-ce qui rouvrira la Porte ?',
+  choix:['Une clé dorée, forgée exprès','Un grand coup d’épaule de toute la ville','Des mots : ceux du fil d’argent renoué'],ok:2}
+];
+var SAGA_PROLOGUE={une:'LA PORTE S’EST FERMÉE',
+ article:['Une fois par siècle, dit la légende, la Porte Ouverte se referme d’elle-même pendant une seule seconde, et toute la ville éternue. Cette nuit, à minuit pile, Brumeuil a éternué. La Porte s’est fermée.',
+  'Elle ne s’est pas rouverte.',
+  'Depuis, la ville rêve de moins en moins. La brume s’effiloche, la Lente hésite à remonter, les horloges sauvages se sont figées, et le matin est arrivé à reculons, comme quelqu’un qui n’est pas sûr d’être invité.',
+  'Le Gardien sans clé, qu’on voit rarement descendre de sa colline, cherche quelqu’un pour faire le tour de la ville et comprendre ce qui s’est passé. Il a demandé « quelqu’un qui sait laisser une porte ouverte ». La rédaction pense que c’est toi.'],
+ encart:'Pour comprendre ce qui arrive tous les cent ans, lis le neuvième conte, tout nouveau, des Contes de la Porte Ouverte : « La seconde d’il y a cent ans ». Et si tu n’as jamais porté de lanterne, Le Veilleur de Minuit t’apprendra le métier.'};
+// la montée sur la colline : un allié par chapitre
+var SAGA_ALLIES=[
+ 'Sacha Nocturne a monté son poste sur la colline. Il le règle sur 107.7, tout bas, pour que la Porte entende la veille.',
+ 'Léonie déroule l’Atlas sur l’herbe. Ce soir, elle dessinera la Porte comme elle sera demain.',
+ 'Joséphine a fermé le Bureau, pour la première fois depuis l’An 403. Elle tient le dessin d’Iris, plié en quatre.',
+ 'Minute est perchée sur l’épaule d’Hortense. Elle n’a pas lâché la seconde.',
+ 'Iris tient la main de la capitaine de la Guilde. Elle a pris sa lampe-tempête, mais elle n’a plus peur.',
+ 'La brume du seuil est toujours là, à plat sur la pierre, comme un chat qui attend qu’on rentre.',
+ 'Tu poses le pain de seuil devant les battants. Il fume encore.',
+ 'Le chat messager arrive en dernier, essoufflé. Derrière lui, en bas, toutes les fenêtres de la ville sont entrebâillées.',
+ 'Aux Prés-Bas, une maison sans serrure laisse sa porte entrouverte.',
+ 'Augustin a monté la petite cloche du La. Il attend ton signe.',
+ 'Les Ombres se sont glissées dans les creux de l’arche. On ne voit que leurs yeux pâles, de l’autre côté des battants.',
+ 'Le Gardien sans clé s’écarte. « C’est à toi. Dis-lui. »'];
+// la suite, après l'épilogue : le jeu de rôle
+var SAGA_SUITE={titre:'La Remontée de la Lente',f:'la-remontee-de-la-lente.html',u:'https://claude.ai/artifact/LaRgp9vhRxcVJi9sbKiDWK',
+ une:'LA LENTE REDESCEND VIDE',
+ article:['Trois matins après la réouverture de la Porte, la Mère Navette a guetté la Lente comme chaque jour. La rivière, qui remonte la nuit les rêves de la ville jusqu’à la Source et redescend au matin avec leur duvet, est arrivée vide. Il reste au Faubourg de quoi tisser trois nuits de brume.',
+  'Le Gardien sans clé a confié l’enquête à la même personne que pour la Seconde. Odile, la passeuse, attend au ponton des Prés-Bas avec sa barque, la Patiente. Iris a déjà fait son sac.'],
+ encart:'Un jeu de rôle en six régions, de Brumeuil à la Source : une équipe de quatre, des Égarements à apaiser au lieu de combattre, des quêtes et des personnages de toute la ville.'};
+var SAGA_FIN={une:'LE MATIN EST REVENU',
+ article:['Elle ne s’est pas ouverte d’un coup. Les battants ont hésité, comme quelqu’un qu’on réveille et qui ne veut pas vexer. Puis la brume du seuil a glissé dessous, Augustin a frappé le La, le vent a répondu dans l’arche, et la Porte s’est rouverte. Doucement. Sans un grincement.',
+  'De l’autre côté, des mains sombres tenaient les battants. Les Ombres ont désormais une porte à elles, et elles la tiennent ouverte pour tout le monde.',
+  'Toute la ville a éternué une seconde fois, ce qui n’était jamais arrivé. Minute a rendu la seconde, et le temps est reparti, un peu en avance, comme la montre d’Augustin. Les horloges sauvages ont repris leur migration.',
+  'Iris s’est endormie sur la colline, la tête sur le pain de seuil. Le Gardien l’a couverte de sa capuche. Il paraît qu’il lui a promis de lui apprendre le métier, dans très longtemps.'],
+ dernier:'Cette nuit, toute la ville a rêvé de nouveau. Voici quelques-uns de ces rêves, recueillis par notre rédaction au petit matin.',
+ // [titre, rêveur, fichier dans premiere-nuit/, lien en ligne]
+ reves:[
+  ['Le ciel de Paris','Léonie a rêvé d’un ciel qui n’était pas le sien.','ciel-de-paris.html','https://claude.ai/artifact/KwGh4KTfgECiwQ4KB8HqKx'],
+  ['Musique de minuit','Augustin a rêvé d’un air qui se jouait tout seul.','musique-de-minuit.html','https://claude.ai/artifact/VLNtbJqTiyUxC9PEYB1VF6'],
+  ['Lanterne du marais','Odile a rêvé qu’elle ramenait ses lucioles au bocal.','lanterne-du-marais.html','https://claude.ai/artifact/QWdphqttWyuyRYvzpyguw7'],
+  ['Carnet de nuit','Sacha a rêvé de poèmes qu’il n’avait pas encore écrits.','carnet-de-nuit.html','https://claude.ai/artifact/LKGRcPqzgNXaVieB9dmhJQ'],
+  ['Guerre des lichens','Capucine a rêvé que la mousse de la Serre se disputait des cailloux.','guerre-des-lichens.html','https://claude.ai/artifact/UecvEZ8LV5ZKAVz6mGiLar'],
+  ['Jardin de sable','Le Gardien a rêvé qu’il ratissait la colline.','jardin-de-sable.html','https://claude.ai/artifact/BTfLrXgKPdBBaRLUYTovd1'],
+  ['Îles imaginaires','La capitaine Ambre a rêvé d’îles qui n’existent sur aucune carte.','iles-imaginaires.html','https://claude.ai/artifact/KYJ1Y9te4ipygk3uKGqy64'],
+  ['Tout le monde au lit','Monsieur Jules a rêvé qu’il couchait toute la ville.','tout-le-monde-au-lit.html','https://claude.ai/artifact/AzdjPgjkRKXgQiXJm5JnEP'],
+  ['Herbier de minuit','Iris a rêvé de fleurs qui poussent au clair de lune.','herbier-de-minuit.html','https://claude.ai/artifact/8kPfv31yy4SVkyt5juJy5k'],
+  ['La fourmilière','Les chats des Toits ont rêvé d’une ville toute petite, sous leurs pattes.','fourmiliere.html','https://claude.ai/artifact/S5jmhe99RoZtJ7escmNsyW'],
+  ['Rosace','Les vitraux de la Tour ont rêvé de nouvelles couleurs.','rosace.html','https://claude.ai/artifact/1LsdPob2BipfqfjaVCApSr'],
+  ['Vague de pendules','Hortense a rêvé que ses pendules dansaient ensemble.','vague-de-pendules.html','https://claude.ai/artifact/PusCzM9Q3NJMmNgwEt3qnu'],
+  ['La dernière rame','Firmin a rêvé de la dernière rame de la Ligne Lente.','la-derniere-rame.html','https://claude.ai/artifact/Sw65XHv8jiPR9EgbgosgBe'],
+  ['Feu de camp','Gaspard a rêvé d’une veillée autour du feu.','feu-de-camp.html','https://claude.ai/artifact/LW7FUCjGzVjZCsYMXYBYRW'],
+  ['Bulles de savon','Nina, qui ne dort pas, a rêvé quand même : des bulles jusqu’à la lune.','bulles-de-savon.html','https://claude.ai/artifact/T5RMDRVC2uTiGAoJo8osfR'],
+  ['Le carillon de minuit','Les sept cloches ont rêvé qu’elles sonnaient pour personne.','carillon-de-minuit.html','https://claude.ai/artifact/3CtGErS1JXrBbW3N9PSSyi']]};
+function sagaLire(){try{var s=JSON.parse(localStorage.getItem(SAGA_CLE))||{};s.fait=s.fait||{};s.ed=s.ed||0;return s}catch(e){return {fait:{},ed:0}}}
+function sagaEcrire(s){try{localStorage.setItem(SAGA_CLE,JSON.stringify(s))}catch(e){}}
+
+// ============================================================
+//  LA SECONDE DE LA PORTE — dans chaque création
+//  Un onglet au bord gauche : le chapitre qui se joue ici,
+//  son objectif, et la scène qu'on gagne en l'accomplissant.
+//  La page appelle SAGA.fait() quand l'objectif est atteint,
+//  et peut définir window.SAGA_ACTION={label,go} pour un bouton.
+// ============================================================
+(function(){
+var ID=window.SAGA_ID||window.FIL_ID,N=-1;
+for(var i=0;i<SAGA_CH.length;i++)if(SAGA_CH[i].id===ID)N=i;
+window.SAGA={fait:function(){},ch:null};
+if(N<0)return;
+var CH=SAGA_CH[N],LOCAL=(location.protocol==='file:'||location.hostname.indexOf('claude')<0);
+var PORTE=(LOCAL?'../la-porte-ouverte.html':SAGA_PORTE_URL)+'#gazette';
+var ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var css=document.createElement('style');css.textContent=
+'.sg-tab{position:fixed;left:0;top:34%;z-index:2147482995;border:1px solid #c9b48a;border-left:0;border-radius:0 12px 12px 0;background:linear-gradient(90deg,#efe4c8,#f8f0dc);color:#3a2a1a;padding:12px 7px 12px 6px;cursor:pointer;box-shadow:3px 4px 14px #0007;font:600 13px/1 "EB Garamond",Georgia,serif;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg);transition:padding .3s}'+
+'.sg-tab:hover,.sg-tab:focus-visible{padding-left:10px;outline:none}.sg-tab b{color:#a8442c;font-weight:700}.sg-tab.fait b{color:#3a6a3a}'+
+'.sg-tab.pulse{animation:sgp 1.6s ease-in-out 4}@keyframes sgp{50%{box-shadow:3px 4px 14px #0007,0 0 0 6px #e8c06066}}'+
+'.sg-m{position:fixed;inset:0;z-index:2147483002;background:#060812cc;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(2px)}'+
+'.sg-c{position:relative;max-width:520px;width:100%;max-height:calc(100vh - 28px);overflow:auto;background:#f6eedb;background-image:radial-gradient(circle at 20% 10%,#fffaf0,#f1e4c4);color:#2a2018;border-radius:4px;padding:20px 22px 18px;box-shadow:0 24px 60px #000c;font:17px/1.5 "EB Garamond",Georgia,serif;animation:sgu .5s cubic-bezier(.2,.9,.3,1.15);text-align:left}'+
+'@keyframes sgu{from{transform:translateY(16px) rotate(-.6deg);opacity:0}}'+
+'.sg-c .mast{text-align:center;border-bottom:3px double #2a2018;padding-bottom:6px;margin-bottom:10px}'+
+'.sg-c .mast small{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#6a5a48}'+
+'.sg-c .mast div{font:400 28px/1.05 "IM Fell French Canon",Georgia,serif;letter-spacing:.02em}'+
+'.sg-c h3{font:400 22px/1.2 "IM Fell French Canon",Georgia,serif;margin:6px 0 8px;color:#7a2a1a}'+
+'.sg-c p{margin:0 0 9px}.sg-c .obj{background:#2a2a48;color:#f3ead2;border-radius:6px;padding:10px 12px;margin:10px 0}.sg-c .obj b{color:#f0c870;display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}'+
+'.sg-c .det{border:1.5px dashed #a8442c;border-radius:6px;padding:8px 12px;margin:12px 0 6px;font-style:italic;background:#fff8e8}.sg-c .det b{font-style:normal;color:#a8442c;display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}'+
+'.sg-c .ok{color:#3a6a3a;font-style:italic}'+
+'.sg-c .bt{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}'+
+'.sg-c .bt a,.sg-c .bt button{font:inherit;font-size:16px;border-radius:20px;padding:6px 15px;cursor:pointer;text-decoration:none;border:1px solid #2a2018;background:none;color:#2a2018}'+
+'.sg-c .bt .or{background:#2a2018;color:#f6eedb}'+
+'.sg-c .sc p{opacity:0;transform:translateY(6px);animation:sgf .9s forwards}@keyframes sgf{to{opacity:1;transform:none}}'+
+'.sg-x{position:absolute;right:10px;top:6px;border:0;background:none;font-size:22px;cursor:pointer;color:#6a5a48}'+
+'.sg-h{position:fixed;left:44px;top:34%;z-index:2147482996;max-width:260px;background:#f6eedb;color:#2a2018;border-radius:8px;padding:9px 12px;font:15px/1.35 "EB Garamond",Georgia,serif;box-shadow:0 8px 24px #0009;cursor:pointer;transition:opacity .6s}'+
+'.sg-h:before{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;border-left:0;border-right-color:#f6eedb}';
+document.head.appendChild(css);
+var tab=document.createElement('button');tab.type='button';tab.className='sg-tab';
+function majTab(){var s=sagaLire();tab.innerHTML='<b>'+(s.fait[ID]?'✓ ':'')+'Chapitre '+ROM[N]+'</b> · '+SAGA_TITRE;tab.classList.toggle('fait',!!s.fait[ID]);tab.setAttribute('aria-label','Chapitre '+ROM[N]+' de '+SAGA_TITRE+' : '+CH.titre)}
+majTab();document.body.appendChild(tab);tab.onclick=function(){fermerAide();panneau()};
+var m=null;
+function fermer(){if(m){m.remove();m=null}}
+function modale(h){fermer();m=document.createElement('div');m.className='sg-m';m.innerHTML='<div class="sg-c" role="dialog" aria-modal="true"><button class="sg-x" type="button" aria-label="Fermer">×</button>'+h+'</div>';
+ document.body.appendChild(m);m.querySelector('.sg-x').onclick=fermer;m.onclick=function(e){if(e.target===m)fermer()};
+ m.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')fermer()});
+ var f=m.querySelector('.or')||m.querySelector('button');f&&f.focus({preventScroll:true})}
+function mast(sous){return '<div class="mast"><small>'+sous+'</small><div>L’Écho de la Brume</div></div>'}
+function panneau(){var s=sagaLire(),A=window.SAGA_ACTION;
+ modale(mast(SAGA_TITRE+' · chapitre '+ROM[N]+' sur 12')+'<h3>'+esc(CH.titre)+'</h3><p>'+esc(CH.article[0])+'</p>'+
+  '<div class="obj"><b>Ce que tu dois faire ici</b>'+esc(CH.objectif)+'</div>'+
+  (s.fait[ID]?'<p class="ok">Tu as déjà vécu ce chapitre. La gazette t’attend sous la Porte.</p>':'<p style="font-size:15px;color:#6a5a48">L’histoire se lit dans la gazette de La Porte Ouverte. Chaque chapitre t’envoie dans une création ; ce que tu y vois te sera demandé là-bas.</p>')+
+  '<div class="bt"><a href="'+PORTE+'" target="_blank" rel="noopener">La gazette</a>'+(s.fait[ID]?'<button type="button" id="sgRe">Relire la scène</button>':'')+(A&&A.label?'<button type="button" class="or" id="sgGo">'+esc(A.label)+'</button>':'<button type="button" class="or" id="sgOk">C’est parti</button>')+'</div>');
+ var g=m.querySelector('#sgGo');if(g)g.onclick=function(){fermer();try{A.go()}catch(e){console.error(e)}};
+ var o=m.querySelector('#sgOk');if(o)o.onclick=fermer;
+ var r=m.querySelector('#sgRe');if(r)r.onclick=function(){scene(false)}}
+function scene(nouveau){var S=CH.scene;
+ modale(mast(nouveau?'Chapitre '+ROM[N]+' · accompli':'Chapitre '+ROM[N]+' · relecture')+'<h3>'+esc(S.titre)+'</h3><div class="sc">'+S.p.map(function(p,i){return '<p style="animation-delay:'+(i*.9)+'s">'+esc(p)+'</p>'}).join('')+'</div>'+
+  '<div class="det"><b>À retenir pour la gazette</b>'+esc(S.detail)+'</div>'+
+  '<div class="bt"><button type="button" id="sgRest">Rester ici</button><a class="or" href="'+PORTE+'" target="_blank" rel="noopener">Retourner à la gazette</a></div>');
+ m.querySelector('#sgRest').onclick=fermer}
+function tinte(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;
+ [659.25,880,1318.5].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.16);g.gain.linearRampToValueAtTime(.08,t+i*.16+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.16+1.4);o.connect(g).connect(c.destination);o.start(t+i*.16);o.stop(t+i*.16+1.5)})}catch(e){}}
+var dernier=0;
+window.SAGA={ch:CH,n:N,fait:function(){var now=Date.now();if(now-dernier<4000)return;dernier=now;var s=sagaLire();var nv=!s.fait[ID];if(nv){s.fait[ID]=now;sagaEcrire(s)}majTab();tinte();setTimeout(function(){scene(true)},nv?900:300)},ouvrir:panneau};
+// première visite : une bulle discrète
+var aide=null;function fermerAide(){if(aide){aide.remove();aide=null}}
+(function(){var s=sagaLire();s.vu=s.vu||{};if(s.vu[ID])return;
+ setTimeout(function(){tab.classList.add('pulse');aide=document.createElement('div');aide.className='sg-h';aide.innerHTML='Le chapitre '+ROM[N]+' de <i>'+SAGA_TITRE+'</i> se joue ici. Touche l’onglet pour savoir quoi faire.';document.body.appendChild(aide);aide.onclick=function(){fermerAide();panneau()};
+  setTimeout(function(){if(aide){aide.style.opacity=0;setTimeout(fermerAide,700)}},9000);
+  var t=sagaLire();t.vu=t.vu||{};t.vu[ID]=1;sagaEcrire(t)},2500)})();
+})();
+
+</script>
+<script src="../appli.js" data-racine="../" defer></script></body>
+</html>

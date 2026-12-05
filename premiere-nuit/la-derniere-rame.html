@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>La dernière rame</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a quiet strange night story
+   IDEA le plan de ligne au-dessus des portes d'une rame : chaque choix t'emmène à une station qui n'existe pas
+   PICTURE the line strip: stations as dots on a coloured line, lit as you pass, the current one pulsing
+   COLOUR tunnel dark #121418, line colour teal #1aa39a, enamel white station plates, warm text
+   TYPE Barlow Condensed for station names + Lora for the story
+   LAYOUT line strip on top, story card below, choices as buttons */
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#121418;color:#ece8df;font:17px/1.65 Lora,Georgia,serif;min-height:100vh}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:820px;margin:0 auto}
+h1{font:600 clamp(34px,5vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:0 0 4px;letter-spacing:.01em;text-transform:none}
+.sub{color:#a7a397;margin:0 0 20px;font-size:16px}
+.line{background:#f2efe6;color:#1b1d22;border-radius:10px;padding:16px 14px 12px;overflow-x:auto}
+.stations{display:flex;align-items:flex-start;min-width:max-content;position:relative}
+.stations::before{content:'';position:absolute;left:14px;right:14px;top:9px;height:6px;background:#1aa39a;border-radius:3px}
+.st{position:relative;width:86px;text-align:center;font:600 13px/1.15 'Barlow Condensed',sans-serif;color:#8b877c}
+.st i{display:block;width:18px;height:18px;margin:3px auto 6px;border-radius:50%;background:#f2efe6;border:4px solid #1aa39a;position:relative}
+.st.seen{color:#1b1d22}.st.seen i{background:#1aa39a}
+.st.now{color:#c0392b}.st.now i{border-color:#c0392b;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}
+.card{margin-top:22px}
+.plate{display:inline-block;background:#1d3f8a;color:#fff;font:600 20px 'Barlow Condensed',sans-serif;padding:4px 14px;border-radius:4px;border:2px solid #fff;outline:2px solid #1d3f8a;margin-bottom:14px}
+.txt p{margin:0 0 14px}
+.ch{display:grid;gap:10px;margin-top:10px}
+.ch button{text-align:left;font:500 17px/1.4 Lora,serif;padding:12px 16px;min-height:48px;border-radius:8px;border:1px solid #3b3f48;background:#1b1e24;color:#ece8df;cursor:pointer}
+.ch button:hover{border-color:#1aa39a;background:#1d2629}
+.end{font-style:italic;color:#1aa39a}
+.time{font:600 15px 'Barlow Condensed',sans-serif;color:#a7a397;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.st.now i{animation:none}}
+</style>
+<div class="band">
+<h1>La dernière rame</h1>
+<p class="sub">Une petite fiction interactive. Il est 23 h 58, tu viens d'attraper le dernier métro de la nuit.</p>
+<div class="line"><div class="stations" id="ln"></div></div>
+<section class="card"><div class="time" id="tm"></div><div class="plate" id="pl"></div><div class="txt" id="tx"></div><div class="ch" id="ch"></div></section>
+</div>
+<script>
+{
+const S={
+ depart:{st:'Quai des Brumes',tm:'23 h 58',p:['Les portes se ferment derrière toi avec un soupir. La rame est presque vide : une femme qui tricote une écharpe interminable, et un chien assis tout seul sur un strapontin, très droit, comme s’il attendait sa station.','Au-dessus des portes, le plan de la ligne affiche des noms que tu ne connais pas.'],c:[['Parler à la tricoteuse','tricot'],['T’asseoir à côté du chien','chien'],['Regarder par la fenêtre','fenetre']]},
+ tricot:{st:'Maille-Perdue',tm:'23 h 59',p:['« Je tricote une écharpe pour chaque passager de la dernière rame », dit-elle sans lever les yeux. « La tienne est presque finie. Quelle couleur ? »','La laine change de teinte à mesure que tu y penses.'],c:[['« Bleu nuit »','bleu'],['« Je n’en veux pas, merci »','refus']]},
+ chien:{st:'Croc-Blanc-Manteaux',tm:'23 h 59',p:['Le chien te regarde, puis regarde le plan, puis toi encore. Sur son collier, une médaille : « Si je suis perdu, ramenez-moi à la station Minuit. »','Le métro freine. Le chien se lève.'],c:[['Descendre avec lui','minuitChien'],['Rester assis','fenetre']]},
+ fenetre:{st:'Reflets',tm:'23 h 59',p:['Dans la vitre noire, ton reflet a un temps de retard. Il lève la main un peu après toi, puis te fait un signe que tu n’as pas fait.','Il pointe du doigt la sonnette d’arrêt.'],c:[['Tirer la sonnette','sonnette'],['Fermer les yeux','dormir']]},
+ bleu:{st:'Laine-Bleue',tm:'minuit moins une',p:['Elle coupe le fil avec les dents et te tend l’écharpe. Elle est chaude comme si quelqu’un venait de la porter.','« Avec ça, tu ne te perdras pas », dit-elle. Le métro ralentit à une station éclairée de lanternes.'],c:[['Descendre','minuit'],['Rester encore un peu','fenetre']]},
+ refus:{st:'Maille-Perdue',tm:'minuit moins une',p:['Elle hausse les épaules et continue. « Tant pis. Elle ira au chien, il a toujours froid aux oreilles. »','Le chien, sur son strapontin, remue la queue une seule fois.'],c:[['T’asseoir à côté du chien','chien']]},
+ sonnette:{st:'Arrêt sur demande',tm:'minuit pile',p:['Le métro s’arrête au milieu du tunnel. Les portes s’ouvrent sur un quai minuscule, carrelé de blanc, avec un seul banc et un distributeur de friandises qui ne vend que des souvenirs.','Une pièce traîne dans ta poche.'],c:[['Acheter un souvenir','souvenir'],['Remonter vite','fenetre']]},
+ dormir:{st:'Terminus',tm:'6 h 12',p:['Tu te réveilles au terminus, la tête contre la vitre. Un agent te tapote l’épaule : « Fin de service. » Dehors, il fait jour.','Dans ta poche, une petite carte de métro que tu n’as jamais achetée. Elle indique : valable une nuit, aller seulement.'],end:'Fin : le voyageur endormi. Peut-être une autre fois.'},
+ minuitChien:{st:'Minuit',tm:'minuit pile',p:['Le quai de la station Minuit est couvert de chiens assis, chacun devant une porte différente. Ils se tournent tous vers vous en même temps.','Le tien trotte jusqu’à une vieille dame qui l’attendait avec une laisse rouge. Elle te dit merci, et te donne un ticket doré pour « quand tu seras perdu, toi aussi ».'],end:'Fin : le passeur de chiens. Tu as ramené quelqu’un chez lui.'},
+ minuit:{st:'Minuit',tm:'minuit pile',p:['La station Minuit est pleine de gens qui ne se pressent pas. Tout le monde porte une écharpe d’une couleur différente. Quelqu’un joue de l’accordéon sans faire de bruit.','En remontant l’escalier, tu te retrouves dans ta rue, devant ta porte, l’écharpe bleu nuit autour du cou. Elle sent la pluie et le pain chaud.'],end:'Fin : l’écharpe bleu nuit. La plus douce des fins.'},
+ souvenir:{st:'Arrêt sur demande',tm:'minuit et une',p:['La machine fait tomber un petit bocal. À l’intérieur, une scène minuscule : toi, enfant, qui regardes passer un métro aérien un soir d’été.','Quand tu relèves la tête, le quai a disparu. Tu es dans ta cuisine, le bocal sur la table, et la bouilloire siffle doucement.'],end:'Fin : le souvenir en bocal. Garde-le près de la fenêtre.'},
+};
+const ORDER=['Quai des Brumes','Maille-Perdue','Croc-Blanc-Manteaux','Reflets','Laine-Bleue','Arrêt sur demande','Minuit','Terminus'];
+let seen=new Set();
+const $=id=>document.getElementById(id);
+function go(k){const n=S[k];seen.add(n.st);
+ $('ln').innerHTML=ORDER.map(s=>`<div class="st ${s==n.st?'now':seen.has(s)?'seen':''}"><i></i>${s}</div>`).join('');
+ $('tm').textContent=n.tm;$('pl').textContent=n.st;
+ $('tx').innerHTML='';n.p.forEach(t=>{const p=document.createElement('p');p.textContent=t;$('tx').append(p)});
+ if(n.end){const p=document.createElement('p');p.className='end';p.textContent=n.end;$('tx').append(p)}
+ $('ch').innerHTML='';(n.c||[['Reprendre la dernière rame','__']]).forEach(([t,to])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(to=='__'){seen=new Set();go('depart')}else go(to)};$('ch').append(b)});
+ const now=$('ln').querySelector('.now');if(now)now.scrollIntoView({block:'nearest',inline:'center'})}
+go('depart');
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

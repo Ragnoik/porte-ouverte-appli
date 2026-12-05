@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Tout le monde au lit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a small night puzzle
+   IDEA un immeuble à minuit : éteindre une lampe réveille les voisins du dessus, du dessous et de chaque côté
+   PICTURE the building facade itself, windows lit warm or dark blue, roof and chimney against the night
+   COLOUR night #141b35, facade terracotta #b5563c, lit window #ffd27a, dark window #1d2747, accent cream
+   TYPE Abril Fatface + Rubik
+   LAYOUT title + status row, building centred and large, buttons below */
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#0d1228,#1b2447 70%,#242a3f);min-height:100vh;color:#f4ecdc;font:16px/1.5 Rubik,system-ui,sans-serif}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:760px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.05 'Abril Fatface',Georgia,serif;margin:0 0 6px}
+.sub{margin:0 0 16px;color:#c7cbe0}
+.stat{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.stat b{color:#ffd27a}
+.bldg{position:relative;margin:34px auto 0;width:min(100%,400px)}
+.roof{height:26px;background:#5b2a22;clip-path:polygon(4% 100%,8% 0,92% 0,96% 100%)}
+.chim{position:absolute;top:-30px;right:18%;width:28px;height:36px;background:#6e3328}
+.facade{background:#b5563c;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 14px);padding:18px 16px 0;display:grid;gap:14px 12px}
+.win{position:relative;aspect-ratio:3/4;border:5px solid #f1e3c8;border-radius:40% 40% 3px 3px/22% 22% 3px 3px;background:#1d2747;cursor:pointer;overflow:hidden;transition:background .25s;padding:0}
+.win:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.win::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #f1e3c8}
+.win.on{background:radial-gradient(circle at 50% 70%,#fff0b8,#ffc65a 70%)}
+.win svg{position:absolute;inset:auto 0 0 0;width:100%;height:70%;opacity:0;transition:opacity .25s}
+.win.on svg{opacity:1}
+.win.hint{box-shadow:0 0 0 4px #7fe0c4}
+.sill{height:4px}
+.ground{display:flex;justify-content:center;background:#b5563c;padding:16px 0 0}
+.door{width:22%;aspect-ratio:2/3;background:#3a1f1a;border-radius:50% 50% 0 0/30% 30% 0 0;border:5px solid #f1e3c8;border-bottom:0}
+.street{height:14px;background:#2a2f44}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+button.b{font:600 15px Rubik,sans-serif;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;border:1.5px solid #c7cbe0;background:transparent;color:#f4ecdc}
+button.b.main{background:#ffd27a;color:#1b1608;border-color:#ffd27a}
+button.b:hover{border-color:#fff}
+.msg{text-align:center;min-height:1.5em;margin-top:14px;font-weight:600;color:#ffd27a}
+</style>
+<div class="band">
+<h1>Tout le monde au lit</h1>
+<p class="sub">Il est presque minuit. Touche une fenêtre pour éteindre (ou rallumer) sa lampe, mais attention : ça réveille aussi les voisins du dessus, du dessous et de chaque côté. Éteins tout l'immeuble.</p>
+<div class="stat"><span>Immeuble <b id="lv">1</b> / 6</span><span>Gestes <b id="mv">0</b></span><span>Lampes allumées <b id="lt">0</b></span></div>
+<div class="bldg"><div class="chim"></div><div class="roof"></div><div class="facade" id="fa"></div><div class="ground"><div class="door"></div></div><div class="street"></div></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="bar"><button class="b" id="hn">Un indice</button><button class="b" id="rt">Recommencer</button><button class="b main" id="nx" hidden>Immeuble suivant</button></div>
+</div>
+<script>
+{
+const LV=[[3,3,3],[3,4,4],[4,4,5],[4,5,6],[5,5,7],[5,6,9]];// cols, rows, scramble presses
+const SIL=['<path d="M30 100 V60 a20 20 0 0 1 40 0 V100Z M50 38 a12 12 0 1 1 0.1 0Z" fill="#5a3a1a" opacity=".55"/>','<path d="M20 100 h60 v-8 h-60Z M40 92 V70 h20 v22 M35 70 l15 -22 l15 22Z" fill="#5a3a1a" opacity=".5"/>','<path d="M30 100 q0 -30 20 -34 q-6 -10 0 -16 l6 8 l6 -8 q6 6 0 16 q20 4 20 34Z" fill="#5a3a1a" opacity=".5"/>','<path d="M44 100 V74 M44 80 q-16 -6 -14 -22 q12 4 14 18 M44 76 q14 -10 22 -4 q-8 10 -22 8 M34 100 h20 l-3 -12 h-14Z" stroke="#4a5a2a" stroke-width="3" fill="#6a5a2a" opacity=".6"/>'];
+let L=0,C,Rw,st,sol,moves,par;
+const fa=document.getElementById('fa'),$=id=>document.getElementById(id);
+function setup(){const [c,r,k]=LV[L];C=c;Rw=r;st=new Array(c*r).fill(0);sol=new Array(c*r).fill(0);moves=0;
+ const picks=[...Array(c*r).keys()].sort(()=>Math.random()-.5).slice(0,k);picks.forEach(i=>{press(i,true)});par=k;
+ if(st.every(v=>!v))return setup();
+ fa.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;fa.innerHTML='';
+ st.forEach((_,i)=>{const b=document.createElement('button');b.className='win';b.setAttribute('aria-label',`Fenêtre ${i+1}`);b.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">${SIL[(i*7+L)%SIL.length]}</svg>`;b.onclick=()=>play(i);fa.append(b)});
+ $('nx').hidden=true;$('msg').textContent='';show()}
+function press(i,silent){const x=i%C,y=i/C|0;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const a=x+dx,b=y+dy;if(a>=0&&a<C&&b>=0&&b<Rw)st[b*C+a]^=1});sol[i]^=1}
+function play(i){if(st.every(v=>!v))return;press(i);moves++;show();
+ if(st.every(v=>!v)){$('msg').textContent=moves<=par?`Tout l'immeuble dort, en ${moves} gestes. Parfait.`:`Tout l'immeuble dort, en ${moves} gestes (on pouvait en ${par}).`;if(L<LV.length-1)$('nx').hidden=false;else $('msg').textContent+=' Bonne nuit, c’était le dernier immeuble.'}}
+function show(){[...fa.children].forEach((w,i)=>{w.classList.toggle('on',!!st[i]);w.classList.remove('hint')});$('lv').textContent=L+1;$('mv').textContent=moves;$('lt').textContent=st.reduce((a,b)=>a+b,0)}
+$('hn').onclick=()=>{const i=sol.findIndex(v=>v);if(i>=0&&!st.every(v=>!v)){fa.children[i].classList.add('hint');$('msg').textContent='Essaie la fenêtre entourée.'}};
+let start;$('rt').onclick=()=>setup();
+$('nx').onclick=()=>{L++;setup()};
+setup();
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

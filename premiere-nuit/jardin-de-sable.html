@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Jardin de sable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and quiet
+   IDEA un jardin sec : sable ratissé, quelques pierres, un cadre de bois
+   PICTURE the sand box, large, lit from the top left so grooves cast light and shade
+   COLOUR pale sand #e9dfc8, dark cedar frame #3a2a1e, moss accent #5d7a3a, ink #2b2620
+   TYPE Shippori Mincho + Mulish
+   LAYOUT title + tools in one row, sandbox fills the rest of the screen */
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#1c1916);--ink:light-dark(#2b2620,#ece4d4);--muted:light-dark(#6d6457,#a89e8c);--line:light-dark(#cdbfa5,#4a4036);--acc:#5d7a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 12px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{font:600 clamp(26px,3.6vw,38px)/1.05 'Shippori Mincho',Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px;margin:0;flex:1 1 260px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+button{font:700 15px Mulish,sans-serif;border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:hover{border-color:var(--ink)}
+.frame{flex:1;min-height:0;margin:0 max(4vw,16px) max(16px,env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,#5a4130,#2e2018);border-radius:6px;padding:clamp(10px,1.6vw,18px);box-shadow:0 18px 34px -20px rgba(0,0,0,.6)}
+.box{position:relative;width:100%;height:100%;min-height:300px;border-radius:2px;overflow:hidden;box-shadow:inset 0 4px 10px rgba(0,0,0,.35)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+</style>
+<header><h1>Jardin de sable</h1><p class="sub">Ratisse le sable en glissant, pose des pierres, et regarde les sillons s'enrouler autour d'elles.</p>
+<div class="tools" role="group" aria-label="Outils"><button id="t-rake" aria-pressed="true">Râteau</button><button id="t-stone" aria-pressed="false">Pierre</button><button id="t-smooth" aria-pressed="false">Lisser</button><button id="clr">Sable neuf</button></div></header>
+<div class="frame"><div class="box" id="box"><canvas id="c"></canvas><canvas id="s"></canvas></div></div>
+<script>
+{
+const box=document.getElementById('box'),cv=document.getElementById('c'),sv=document.getElementById('s'),x=cv.getContext('2d'),sx=sv.getContext('2d');
+const CELL=3;let GW,GH,h,img,W,H,stones=[],tool='rake';
+const SP=7/CELL; // tine spacing in cells
+function resize(){W=box.clientWidth;H=box.clientHeight;const d=devicePixelRatio||1;sv.width=W*d;sv.height=H*d;sx.setTransform(d,0,0,d,0,0);
+ const nw=Math.ceil(W/CELL),nh=Math.ceil(H/CELL);if(nw!==GW||nh!==GH){GW=nw;GH=nh;cv.width=GW;cv.height=GH;img=x.createImageData(GW,GH);h=new Float32Array(GW*GH);compose()}render()}
+function lines(){for(let y=0;y<GH;y++){const v=Math.cos(y/SP*Math.PI*2)*.5;for(let i=0;i<GW;i++)h[y*GW+i]=v}}
+function ripple(st){const cx=st.x/CELL,cy=st.y/CELL,r0=st.r/CELL,R=r0+SP*5;
+ for(let y=Math.max(0,cy-R|0);y<Math.min(GH,cy+R+1);y++)for(let i=Math.max(0,cx-R|0);i<Math.min(GW,cx+R+1);i++){const d=Math.hypot(i-cx,y-cy);if(d<R){const v=Math.cos((d-r0)/SP*Math.PI*2)*.5;const k=Math.min(1,(R-d)/SP);h[y*GW+i]=h[y*GW+i]*(1-k)+v*k}}}
+function compose(){lines();stones=[{x:W*.3,y:H*.45,r:Math.min(W,H)*.07,s:1},{x:W*.37,y:H*.6,r:Math.min(W,H)*.035,s:2},{x:W*.72,y:H*.35,r:Math.min(W,H)*.055,s:3}];stones.forEach(ripple)}
+function render(){const d=img.data;for(let y=0;y<GH;y++)for(let i=0;i<GW;i++){const k=y*GW+i,hx=h[k]-h[y*GW+Math.max(0,i-1)],hy=h[k]-h[Math.max(0,y-1)*GW+i];
+ let l=.86+(hx+hy)*.55+h[k]*.06;l=Math.max(.55,Math.min(1.08,l));const g=((k*2654435761)>>>27)/32*.05;const j=k*4;d[j]=(233-12*g*20)*l;d[j+1]=(223-10*g*20)*l;d[j+2]=(200-8*g*20)*l;d[j+3]=255}
+ x.putImageData(img,0,0);drawStones()}
+function drawStones(){sx.clearRect(0,0,W,H);for(const st of stones){let s=st.s*9301+49297;const R=()=>(s=s*16807%2147483647)/2147483647;
+ sx.fillStyle='rgba(40,30,20,.28)';sx.beginPath();sx.ellipse(st.x+st.r*.25,st.y+st.r*.3,st.r*1.05,st.r*.85,0,0,7);sx.fill();
+ sx.beginPath();const n=9;for(let a=0;a<=n;a++){const t=a/n*Math.PI*2,rr=st.r*(.85+R()*.2);sx[a?'lineTo':'moveTo'](st.x+Math.cos(t)*rr,st.y+Math.sin(t)*rr*.82)}sx.closePath();
+ const g=sx.createRadialGradient(st.x-st.r*.4,st.y-st.r*.45,st.r*.1,st.x,st.y,st.r*1.1);g.addColorStop(0,'#8d8a80');g.addColorStop(.6,'#55524b');g.addColorStop(1,'#2f2d29');sx.fillStyle=g;sx.fill();
+ if(st.s%2){sx.fillStyle='rgba(93,122,58,.75)';sx.beginPath();sx.ellipse(st.x-st.r*.15,st.y-st.r*.45,st.r*.45,st.r*.2,-.3,0,7);sx.fill()}}}
+let last=null,down=false;
+function rakeAt(px,py,dx,dy){const L=Math.hypot(dx,dy);if(L<.01)return;const nx=-dy/L,ny=dx/L,cx=px/CELL,cy=py/CELL,half=SP*2.5,rad=half+2;
+ for(let y=Math.max(0,cy-rad|0);y<Math.min(GH,cy+rad+1);y++)for(let i=Math.max(0,cx-rad|0);i<Math.min(GW,cx+rad+1);i++){const ox=i-cx,oy=y-cy,across=ox*nx+oy*ny,along=ox*dx/L+oy*dy/L;
+  if(Math.abs(across)<half&&Math.abs(along)<1.6){h[y*GW+i]=Math.cos((across+half)/SP*Math.PI*2)*.5}}}
+function smoothAt(px,py){const cx=px/CELL,cy=py/CELL,R=10;for(let y=Math.max(1,cy-R|0);y<Math.min(GH-1,cy+R);y++)for(let i=Math.max(1,cx-R|0);i<Math.min(GW-1,cx+R);i++){if(Math.hypot(i-cx,y-cy)<R)h[y*GW+i]*=.8}}
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+sv.addEventListener('pointerdown',e=>{const [px,py]=pos(e);down=true;sv.setPointerCapture(e.pointerId);last=[px,py];
+ if(tool=='stone'){const r=Math.min(W,H)*(.03+Math.random()*.04);const st={x:px,y:py,r,s:(Math.random()*1000|0)+1};stones.push(st);ripple(st);render();down=false}
+ else if(tool=='smooth'){smoothAt(px,py);render()}});
+sv.addEventListener('pointermove',e=>{if(!down)return;const [px,py]=pos(e);const dx=px-last[0],dy=py-last[1],L=Math.hypot(dx,dy);if(L<2)return;
+ if(tool=='rake'){const n=Math.ceil(L/CELL);for(let k=1;k<=n;k++)rakeAt(last[0]+dx*k/n,last[1]+dy*k/n,dx,dy);for(const st of stones)if(Math.hypot(px-st.x,py-st.y)<st.r*3)ripple(st)}
+ else if(tool=='smooth')smoothAt(px,py);last=[px,py];render()});
+sv.addEventListener('pointerup',()=>down=false);
+const tb=['rake','stone','smooth'];tb.forEach(t=>document.getElementById('t-'+t).onclick=()=>{tool=t;tb.forEach(u=>document.getElementById('t-'+u).setAttribute('aria-pressed',u==t))});
+document.getElementById('clr').onclick=()=>{stones=[];h.fill(0);render()};
+new ResizeObserver(resize).observe(box);resize();
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>

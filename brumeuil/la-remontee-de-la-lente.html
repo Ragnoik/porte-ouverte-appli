@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Remontée de la Lente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  un jeu de rôle tendre et nocturne : on remonte une rivière, on apaise au lieu de combattre
+   IDEA   la Lente remonte la nuit jusqu'à la Source où l'on lave les rêves ; quelque chose les retient
+   PICTURE cartes peintes à la lampe, chemins en pointillés, une barque, des Égarements aux grands yeux
+   COLOUR nuit bleu-vert #0c1424, papier #efe3c6, or de lanterne #e8c060, une couleur par cœur
+   TYPE   IM Fell French Canon + EB Garamond */
+:root{color-scheme:dark;--bg:#0b1120;--panel:#121a30;--panel2:#18223e;--line:#2e3a62;--ink:#efe6d0;--dim:#a8a6b8;--gold:#e8c060;--ok:#8fd48a;--no:#ff8a7a;--cour:#ff9a8a;--flam:#ffd06a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
+body{color:var(--ink);font:16.5px/1.45 'EB Garamond',Georgia,serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'IM Fell French Canon',Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{background:#202a4c;border:1px solid #3d4878;border-radius:11px;padding:7px 13px;font-size:16px;min-height:40px;line-height:1.2}
+.b:hover:not(:disabled){border-color:var(--gold)}
+.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.b:disabled{opacity:.4;cursor:default}
+.b.gold{background:var(--gold);border-color:var(--gold);color:#1d1606;font-weight:600}
+.b.small{min-height:32px;padding:3px 10px;font-size:15px}
+#hud{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px max(2.4vw,10px,env(safe-area-inset-left,0px)) 6px;border-bottom:1px solid var(--line);background:#0d1428;position:relative;z-index:5}
+#hud h2{font-size:clamp(18px,2.4vw,23px);color:var(--gold);flex:1;min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud h2 small{font-family:'EB Garamond',serif;font-style:italic;color:var(--dim);font-size:15px;margin-left:6px}
+span.sm{display:none}
+#luc{font-size:15px;color:var(--dim);white-space:nowrap}#luc b{color:#d8ff7a;font-size:18px}
+.hb{display:flex;gap:6px;flex-wrap:wrap}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hint{padding:6px max(2.4vw,10px);border-top:1px solid var(--line);background:#0d1428;font-size:15px;color:var(--dim);text-align:center;min-height:32px}
+#hint b{color:var(--ink)}
+/* équipe sur la carte */
+#strip{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:3;max-width:calc(100% - 20px)}
+.mini{display:flex;align-items:center;gap:6px;background:#0d1428e6;border:1px solid var(--line);border-radius:12px;padding:4px 9px 4px 4px;cursor:pointer;font-size:14px}
+.mini svg{width:34px;height:34px;flex:none;border-radius:50%;background:#1a2442}
+.mini .nm{font-weight:600;line-height:1}.mini .nv{color:var(--dim);font-size:12.5px}
+.bar{height:5px;border-radius:3px;background:#2a2a40;overflow:hidden;width:64px;margin-top:2px}.bar i{display:block;height:100%;background:var(--cour);transition:width .35s}
+.bar.f i{background:var(--flam)}.bar.x i{background:#9fb4ff}
+/* dialogues */
+#dlg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));z-index:8;background:linear-gradient(#18223ef2,#101830f2);border:1px solid #4a5688;border-radius:16px;padding:14px 16px 12px;display:flex;gap:14px;box-shadow:0 14px 40px #000a;cursor:pointer}
+#dlg .por{flex:none;width:86px;height:86px;border-radius:14px;background:#1e2a4e;overflow:hidden}
+#dlg .por svg{width:100%;height:100%}
+#dlg .tx{flex:1}
+#dlg .who{font-family:'IM Fell French Canon',serif;color:var(--gold);font-size:19px;margin-bottom:2px}
+#dlg .txt{font-size:17.5px;line-height:1.45;min-height:50px}
+#dlg.narr{font-style:italic}#dlg.narr .txt{color:#e4dcc6}
+#dlg .ch{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+#dlg .ch button{text-align:left;font-style:normal}
+#dlg .q{font-style:normal;color:var(--gold);margin-top:6px}
+#dlg .suite{position:absolute;right:14px;bottom:8px;color:var(--dim);font-size:13px;animation:cl 1.2s infinite}
+@keyframes cl{50%{opacity:.3}}
+/* veillées */
+#cui{position:absolute;inset:0;pointer-events:none;z-index:4;display:flex;flex-direction:column;justify-content:space-between}
+#cui>*{pointer-events:auto}
+#clog{margin:10px auto 0;max-width:min(720px,calc(100% - 20px));background:#0b1120d8;border:1px solid var(--line);border-radius:12px;padding:7px 14px;font-size:16.5px;text-align:center;min-height:38px}
+#clog b{color:var(--gold);font-weight:600}
+#clog .fort{color:#8fe08a;font-weight:600}#clog .faible{color:#ff9a7a;font-weight:600}
+#cbas{padding:0 8px 8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+#cmenu{width:min(760px,100%);background:#101830ee;border:1px solid #4a5688;border-radius:14px;padding:9px 10px}
+#cmenu .tt{font-size:14.5px;color:var(--dim);margin:0 2px 6px}#cmenu .tt b{color:var(--gold)}
+#cmenu .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:6px}
+.gb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#1c2648;border:1px solid #3d4878;border-radius:10px;padding:5px 9px;min-height:44px}
+.gb:hover:not(:disabled),.gb:focus-visible{border-color:var(--gold);outline:none}
+.gb:disabled{opacity:.38;cursor:default}
+.gb .n{font-weight:600;font-size:15.5px;line-height:1.15}.gb .s{font-size:13px;color:var(--dim);line-height:1.2}
+.gb .ap{font-weight:600}
+.gb.ef{border-color:#6ac86a;background:#1c3a30}.gb.mf{border-color:#a8584a}
+#cparty{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;width:min(760px,100%)}
+.pc{flex:1;min-width:150px;max-width:190px;background:#0d1428ee;border:1px solid var(--line);border-radius:12px;padding:5px 8px;display:flex;gap:7px;align-items:center;transition:transform .2s,border-color .2s}
+.pc svg{width:40px;height:40px;flex:none;border-radius:50%;background:#1a2442}
+.pc .bar{width:100%}.pc .nm{font-weight:600;font-size:14.5px;line-height:1.1;display:flex;justify-content:space-between;gap:4px}
+.pc .nums{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.pc.act{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 0 0 2px #e8c06044}
+.pc.dort{opacity:.5}.pc .et{font-size:11.5px;color:#9fb4ff;min-height:13px;line-height:1.1}
+#legende{display:flex;flex-wrap:wrap;justify-content:center;font-size:13.5px;color:var(--dim);text-align:center;background:#0b1120cc;border-radius:10px;padding:3px 10px;max-width:calc(100% - 16px)}
+#legende span{white-space:nowrap;margin:0 5px}
+/* panneaux */
+.over{position:absolute;inset:0;z-index:10;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px max(3vw,10px);background:rgba(6,9,22,.78)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,3vw,24px);width:100%;max-width:760px;margin:auto 0;position:relative}
+.card h1{font-size:clamp(32px,6vw,54px);color:var(--gold);letter-spacing:-.01em}
+.card h2{font-size:26px;color:var(--gold);margin-bottom:8px}
+.card h3{font-size:20px;color:var(--gold);margin:14px 0 6px}
+.card p{margin:6px 0}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:26px;color:var(--dim);line-height:1;padding:4px 8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding-right:30px}
+.tabs button{background:none;border:1px solid var(--line);border-radius:20px;padding:4px 13px;color:var(--dim)}
+.tabs button.on{background:var(--gold);color:#1d1606;border-color:var(--gold);font-weight:600}
+.mb{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.mb:first-of-type{border-top:0}
+.mb svg.po{width:76px;height:76px;border-radius:14px;background:#1a2442}
+.stats{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:15px;color:var(--dim)}.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ges{font-size:14.5px;color:var(--dim);margin-top:4px}.ges b{color:var(--ink)}
+.ges .no{opacity:.45}
+select{font:inherit;background:#1c2648;color:var(--ink);border:1px solid #3d4878;border-radius:8px;padding:3px 6px;max-width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #222c4c}
+.it:first-child{border-top:0}
+.it .d{font-size:14.5px;color:var(--dim)}
+.qt{padding:6px 0;border-top:1px solid #222c4c}.qt b{color:var(--gold)}.qt.ok b{color:var(--ok)}.qt .d{font-size:15px;color:var(--dim)}
+.eg{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #222c4c}
+.eg canvas{width:70px;height:70px;background:#141c36;border-radius:10px}
+.coeur{font-weight:600}
+table.tb{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}table.tb td,table.tb th{border-bottom:1px solid #2a345a;padding:5px 6px;text-align:left}table.tb th{color:var(--gold);font-weight:600}
+input.nom{font:inherit;font-size:20px;background:#0d1428;color:var(--ink);border:1px solid #4a5688;border-radius:10px;padding:8px 12px;width:min(320px,100%)}
+.choixg{display:flex;gap:8px;margin:8px 0}
+.choixg button.on{background:var(--gold);color:#1d1606;border-color:var(--gold)}
+#titre .card{background:#0f172ce8;text-align:center}
+#titre .sous{font-style:italic;color:var(--dim);font-size:18px;margin:4px 0 14px}
+#titre .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#titre .pied{font-size:14px;color:var(--dim);margin-top:14px}
+#toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+#toast div{background:#101830f0;border:1px solid var(--gold);color:var(--ink);border-radius:20px;padding:6px 16px;font-size:15.5px;animation:tin .3s;box-shadow:0 6px 20px #0008}
+#toast div b{color:var(--gold)}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.shop .it .pr{color:#d8ff7a;white-space:nowrap}
+.fin{text-align:center}.fin p{font-size:18px}
+@media (max-width:560px){#cmenu .gr{grid-template-columns:1fr 1fr}.gb{min-height:40px;padding:4px 7px}.gb .s{font-size:12px}#cmenu .tt{font-size:13.5px}body.cb #hint{display:none}.pc{flex:1 1 22%;min-width:0;max-width:none;flex-direction:column;align-items:stretch;gap:1px;padding:4px 5px}.pc svg{display:none}.pc .nm{font-size:13px}.pc .nm .nums{display:none}.pc .nums{font-size:10.5px}.pc .et{font-size:10px;min-height:0}#cparty{flex-wrap:nowrap;gap:4px}.pc.act{transform:translateY(-3px)}#legende{font-size:12px}.lg{display:none}.sm{display:inline!important}.pc{padding:4px 6px}.pc svg{width:30px;height:30px}#dlg .por{width:60px;height:60px}#dlg{padding:10px 12px;gap:10px}#dlg .txt{font-size:16.5px}.hb .b{padding:4px 9px;font-size:14.5px;min-height:34px}#hud h2 small{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="hud">
+ <h2 id="rnom">La Remontée de la Lente</h2>
+ <span id="luc" title="Lucioles : la monnaie de l’amont"><b id="lucN">0</b> lucioles</span>
+ <div class="hb">
+  <button class="b small" id="bEq" type="button">Équipe</button>
+  <button class="b small" id="bSac" type="button">Sac</button>
+  <button class="b small" id="bQu" type="button">Quêtes</button>
+  <button class="b small" id="bCa" type="button">Carnet</button>
+  <button class="b small" id="bAi" type="button"><span class="lg">Comment jouer</span><span class="sm">Aide</span></button>
+  <button class="b small" id="bSon" type="button" aria-pressed="true">Son</button>
+ </div>
+</header>
+<div id="stage">
+ <canvas id="cv"></canvas>
+ <div id="strip"></div>
+ <div id="cui" hidden><div id="clog"></div><div id="cbas"><div id="legende"></div><div id="cmenu" hidden></div><div id="cparty"></div></div></div>
+ <div id="dlg" hidden></div>
+ <div id="panel" class="over" hidden></div>
+ <div id="titre" class="over"></div>
+ <div id="toast" aria-live="polite"></div>
+</div>
+<div id="hint">Touche un lieu voisin sur la carte pour t’y rendre.</div>
+<script>// ============================================================
+//  LE FIL D'ARGENT — données partagées
+//  Les douze nœuds cachés dans les créations de Brumeuil,
+//  et l'Almanach (heure, lune, saison, fêtes réelles).
+//  Utilisé par La Porte Ouverte (carnet, chambre secrète)
+//  et par chaque création (fil-page.js).
+// ============================================================
+var FIL_PORTE_URL='https://claude.ai/artifact/DFtNi91TVBifMrVo5JFaNq';
+var FIL_CLE='brumeuil.fil';
+// breloques : petits dessins d'argent, viewBox 0 0 40 40
+var FIL_NOEUDS=[
+ {id:'atlas',nom:'L’Atlas de Brumeuil',mot:'BOUSSOLE',
+  indice:'Dans l’Atlas, ouvre le lexique : le nœud attend après le dernier mot.',
+  vers:'une boussole qui n’indique pas le nord, mais le chemin du retour',
+  svg:'<circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 9l4 11-4 11-4-11z" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="#0b1024"/>'},
+ {id:'bureau',nom:'Le Bureau des Objets Perdus',mot:'BOUTON',
+  indice:'Au Bureau, quand au moins trois objets attendent sur l’étagère, regarde dans son coin.',
+  vers:'un bouton tombé d’un manteau, que quelqu’un attend encore',
+  svg:'<circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="16.5" cy="16.5" r="1.8" fill="currentColor"/><circle cx="23.5" cy="16.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="23.5" r="1.8" fill="currentColor"/><circle cx="23.5" cy="23.5" r="1.8" fill="currentColor"/>'},
+ {id:'contes',nom:'Contes de la Porte Ouverte',mot:'PLUME',
+  indice:'Dans le livre des Contes, va jusqu’à la toute dernière page.',
+  vers:'une plume qui finit les histoires sans jamais les fermer',
+  svg:'<path d="M30 6Q12 10 10 32l3-3Q28 24 30 6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 34L26 12" stroke="currentColor" stroke-width="1.6"/><path d="M16 22l5 1M18 18l5 0M14 27l4 1" stroke="currentColor" stroke-width="1"/>'},
+ {id:'radio',nom:'Radio Brumeuil',mot:'SOUFFLE',
+  indice:'Sur la radio, cherche entre deux stations, là où l’on entend la ville ronfler.',
+  vers:'le souffle de la ville endormie, entre deux stations',
+  svg:'<path d="M6 16q6-6 12 0t12 0M8 24q6-6 12 0t12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="12" r="2" fill="currentColor"/>'},
+ {id:'metier',nom:'Le Métier des Tisserandes',mot:'NAVETTE',
+  indice:'Au Métier, ouvre le carnet des tissus : le nœud y est rangé avec les échantillons.',
+  vers:'une navette qui passe et repasse, pour que la brume tienne',
+  svg:'<path d="M4 20Q20 10 36 20Q20 30 4 20z" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="15" y="17.5" width="10" height="5" rx="2" fill="currentColor"/><path d="M2 20h6M32 20h6" stroke="currentColor" stroke-width="1"/>'},
+ {id:'boulangerie',nom:'Le Grimoire de la Boulangerie',mot:'MIETTE',
+  indice:'Dans la boulangerie, ouvre le Grimoire de Marcel et regarde entre ses pages.',
+  vers:'une miette du premier pain, gardée pour les moineaux',
+  svg:'<path d="M8 26q0-12 12-12t12 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 20l3-3M19 19l3-3M24 20l3-3" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="32" r="1.6" fill="currentColor"/><circle cx="19" cy="33" r="1.1" fill="currentColor"/><circle cx="27" cy="31.5" r="1.4" fill="currentColor"/>'},
+ {id:'toits',nom:'Les Élections des Toits',mot:'MOUSTACHE',
+  indice:'Sur les Toits, regarde près de la lune, une fois la troisième nuit commencée.',
+  vers:'une moustache de chat, qui mesure la largeur des rêves',
+  svg:'<path d="M20 20Q12 14 3 16M20 21Q11 21 3 23M20 22Q12 26 4 30M20 20Q28 14 37 16M20 21Q29 21 37 23M20 22Q28 26 36 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 18l3 3 3-3z" fill="currentColor"/>'},
+ {id:'cauchemars',nom:'Les Attrapeurs de Cauchemars',mot:'MÈCHE',
+  indice:'Chez les Attrapeurs, quand tu marches dans le noir, regarde sous la petite carte.',
+  vers:'une mèche qui tient tête au noir, sans jamais le chasser',
+  svg:'<path d="M20 6q7 9 0 18q-7-9 0-18z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 24v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34h14" stroke="currentColor" stroke-width="2"/>'},
+ {id:'ombres',nom:'Le Théâtre des Ombres',mot:'PAPIER',
+  indice:'Au Théâtre, regarde en haut, dans le coin de l’écran de papier.',
+  vers:'un papier tendu où les ombres apprennent à danser',
+  svg:'<rect x="7" y="7" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 30q-1-8 4-10l-1-4 2 2h2l2-2-1 4q5 2 4 10z" fill="currentColor"/>'},
+ {id:'reussite',nom:'La Réussite du Veilleur',mot:'ATOUT',
+  indice:'À la Réussite, joue jusqu’à trois heures du matin, puis regarde près de l’horloge.',
+  vers:'un atout gardé dans la manche jusqu’à l’aube',
+  svg:'<rect x="10" y="5" width="20" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 12l5 8-5 8-5-8z" fill="currentColor"/>'},
+ {id:'brumeneuve',nom:'Brumeneuve',mot:'PAVÉ',
+  indice:'À Brumeneuve, le nœud s’est glissé sous la légende du plan.',
+  vers:'un pavé posé, et une rue qui commence',
+  svg:'<path d="M6 24l14-7 14 7-14 7z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 24v4l14 7 14-7v-4M20 31v4" fill="none" stroke="currentColor" stroke-width="2.2"/>'},
+ {id:'veilleur',nom:'Le Veilleur de Minuit',mot:'LANTERNE',
+  indice:'Dans le Veilleur de Minuit, une fois la nuit commencée, regarde à côté de l’horloge.',
+  vers:'une lanterne, pour que quelqu’un veille',
+  svg:'<path d="M15 6h10l-2 4h-6z" fill="currentColor"/><rect x="12" y="10" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 14q4 5 0 10q-4-5 0-10z" fill="currentColor"/><path d="M11 30h18l-2 4H13z" fill="currentColor"/>'}
+];
+function filNorm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'')}
+function filLire(){try{return JSON.parse(localStorage.getItem(FIL_CLE)||'{}')||{}}catch(e){return {}}}
+function filEcrire(o){try{localStorage.setItem(FIL_CLE,JSON.stringify(o))}catch(e){}}
+
+// ---------------- L'Almanach de Brumeuil ----------------
+var ALMANACH=(function(){
+ var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+ var SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+ function lune(d){var a=((d-REF)/864e5)%SYN;if(a<0)a+=SYN;var p=a/SYN,n;
+  if(a<1.2||a>SYN-1.2)n='nouvelle lune';else if(a<6.4)n='premier croissant';else if(a<8.4)n='premier quartier';else if(a<13.8)n='lune gibbeuse croissante';else if(a<15.8)n='pleine lune';else if(a<21.1)n='lune gibbeuse décroissante';else if(a<23.1)n='dernier quartier';else n='dernier croissant';
+  var luciole=a<1.2||a>SYN-1.2?'Noire':a<8.4?'Petite':a<13.8?'Gibbeuse':a<15.8?'Pleine':a<23.1?'Rousse':'Bleue';
+  return {age:a,p:p,nom:n,luciole:luciole,illum:(1-Math.cos(2*Math.PI*p))/2}}
+ function saison(d){var m=d.getMonth();return m===11||m<2?'hiver':m<5?'printemps':m<8?'ete':'automne'}
+ // lever et coucher approximatifs (heure de Paris), par mois
+ var SR=[8.6,8.0,7.2,7.2,6.4,5.9,6.1,6.7,7.4,8.0,7.7,8.4],SS=[17.3,18.0,18.8,20.6,21.3,21.9,21.9,21.2,20.2,19.1,17.3,16.9];
+ function moment(d){var h=d.getHours()+d.getMinutes()/60,m=d.getMonth(),sr=SR[m],ss=SS[m];
+  if(h>=sr+1&&h<ss-.8)return 'jour';if(h>=sr-.9&&h<sr+1)return 'aube';if(h>=ss-.8&&h<ss+1)return 'crepuscule';return 'nuit'}
+ var FETES=[
+  {m:2,j:21,nom:'L’Envol des Soupirs',txt:'Les soupirs quittent le Pont des Soupirs-Légers tous ensemble. On ne travaille pas, par respect.'},
+  {m:5,j:21,nom:'La Fête des Lanternes',txt:'Toute la ville descend au Marais avec une lanterne de papier. Les grenouilles chantent en mineur.'},
+  {m:7,j:12,nom:'Le Grand Recensement',txt:'Les chats comptent les étoiles, les humains comptent les chats. Personne ne trouve le même nombre.'},
+  {m:10,j:2,nom:'La Nuit des Choses Rendues',txt:'Le Bureau des Objets Perdus ouvre grand ses portes. Ce qui n’a pas été réclamé est offert à qui raconte une belle histoire.'},
+  {m:11,j:21,nom:'La Veillée',txt:'Le soir le plus long : tout le monde reste éveillé autour du Feu du Parc, et Gaspard raconte la Nuit de trois jours.'},
+  {m:11,j:24,nom:'La Nuit des Fenêtres',txt:'Chaque maison pose une bougie à sa fenêtre entrebâillée, pour ceux qui marchent tard. Les chats font la tournée des bougies.'},
+  {m:0,j:1,nom:'Le Fil Neuf',txt:'Au premier matin de l’année, la Mère Navette noue un fil neuf au métier du Faubourg. On dit que toute l’année tiendra à ce nœud-là.'}
+ ];
+ function fetesDu(d){var r=[],l=lune(d);
+  FETES.forEach(function(f){if(f.m===d.getMonth()&&f.j===d.getDate())r.push(f)});
+  if(l.nom==='nouvelle lune')r.push({nom:'Le Marché des Choses Perdues',txt:'Nouvelle lune : sous les arcades des Quais, de minuit à l’aube, on paie en souvenirs.'});
+  if(l.nom==='pleine lune')r.push({nom:'L’Élection des Toits',txt:'Pleine lune : les chats élisent leur président au ronron, sur la cheminée de la boulangerie.'});
+  return r}
+ function prochaine(d){for(var i=1;i<370;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,21);var f=fetesDu(x);if(f.length)return {f:f[0],dans:i,date:x}}return null}
+ var BRUMES=['une brume fine comme une dentelle','une brume en grosse laine, à mailles serrées','une brume à carreaux, très rare','une brume de soie, presque rien','une brume rayée, tissée en vitesse','une brume tressée de pluie fine','une brume à double épaisseur, pour les mauvais rêves','une brume brodée d’étoiles','une brume ajourée, pour laisser passer la lune','une brume couleur de thé au lait'];
+ var VENTS=['Le vent vient des Hauts et sent la pomme de pin.','Pas un souffle : les soupirs dorment sous le pont.','Un petit vent du port, qui sent le sel et le pain chaud.','Le vent tourne autour de la Tour du Carillon sans oser entrer.','Une brise qui fait chanter l’arche de la Porte, toujours en la.','Le vent du Marais apporte des chansons de grenouilles.'];
+ function graine(d){var s=d.getFullYear()*372+d.getMonth()*31+d.getDate();return function(){s=(s*9301+49297)%233280;return s/233280}}
+ function bulletin(d){var r=graine(d);r();var s=saison(d),b=BRUMES[Math.floor(r()*BRUMES.length)],v=VENTS[Math.floor(r()*VENTS.length)];
+  var ciel={hiver:'Il neige sur les toits, et les chats marchent sur la pointe des pattes.',printemps:'Les soupirs se préparent à partir, on les entend s’étirer sous les arches.',ete:'Les lucioles d’Odile sortent tôt, et le Marais sent la menthe.',automne:'Les feuilles tombent dans la Lente, qui les remonte la nuit vers les Hauts.'}[s];
+  return {brume:b,vent:v,ciel:ciel}}
+ function date(d){return d.getDate()+(d.getDate()===1?'er':'')+' '+MOIS[d.getMonth()]}
+ function maintenant(d){d=d||new Date();var h=d.getHours(),mi=d.getMinutes();
+  return {d:d,lune:lune(d),saison:saison(d),moment:moment(d),fetes:fetesDu(d),prochaine:prochaine(d),bulletin:bulletin(d),date:date(d),minuit:h===0&&mi<10}}
+ return {maintenant:maintenant,lune:lune,date:date,MOIS:MOIS}
+})();
+</script>
+<script>// ============================================================
+//  LA REMONTÉE DE LA LENTE — le monde du jeu de rôle
+//  Personnages, gestes, objets, Égarements, et les six régions
+//  en amont de Brumeuil, avec leurs événements (fonctions
+//  asynchrones qui reçoivent G, l'interface du moteur).
+// ============================================================
+
+// ---------- cœurs et approches ----------
+// Chaque Égarement a un cœur. Chaque geste a une approche.
+const COEURS={
+ peur:{nom:'Peur',coul:'#9fb4ff',faible:'lumiere',resiste:'chant',ic:'◐'},
+ chagrin:{nom:'Chagrin',coul:'#7fc8d8',faible:'recit',resiste:'lumiere',ic:'💧'},
+ colere:{nom:'Colère',coul:'#ff8a6a',faible:'chant',resiste:'calin',ic:'✸'},
+ solitude:{nom:'Solitude',coul:'#c8a8ff',faible:'calin',resiste:'recit',ic:'○'}
+};
+const APPROCHES={
+ lumiere:{nom:'Lumière',coul:'#ffd86a',ic:'✦'},
+ recit:{nom:'Récit',coul:'#8fd4e8',ic:'❦'},
+ chant:{nom:'Chant',coul:'#ff9a7a',ic:'♪'},
+ calin:{nom:'Câlin',coul:'#d8b0ff',ic:'❤'}
+};
+
+// ---------- l'équipe ----------
+// base : niveau 1 ; crois : gain par niveau
+const PERSOS={
+ toi:{nom:null,role:'Porte-lanterne',coul:'#e8c060',
+  base:{cour:36,flam:12,dou:7,apl:4,viv:6},crois:{cour:7,flam:2.4,dou:1.7,apl:1.2,viv:.8},
+  gestes:[[1,'lanterne'],[1,'rassurer'],[3,'partage'],[6,'veille'],[9,'phare'],[13,'aube']],
+  bio:'Tu portes la lanterne de la ville. Le Gardien sans clé t’a choisi{e} parce que tu sais laisser une porte ouverte.'},
+ iris:{nom:'Iris',role:'Rêveuse',coul:'#c79bff',
+  base:{cour:28,flam:16,dou:8,apl:3,viv:7},crois:{cour:5.2,flam:3.2,dou:2,apl:.9,viv:.9},
+  gestes:[[1,'raconter'],[1,'portePeinte'],[4,'reveParta'],[7,'berceuse'],[11,'sansFin']],
+  bio:'Arrivée aux Prés-Bas il y a peu, elle a rêvé si fort que la Porte s’est fermée. Le Gardien l’a prise en apprentissage, « dans très longtemps » : elle a décidé que très longtemps, c’était maintenant.'},
+ ecrou:{nom:'Écrou',role:'Chat du Bureau',coul:'#ffb36a',
+  base:{cour:30,flam:12,dou:7,apl:4,viv:10},crois:{cour:5.6,flam:2.2,dou:1.7,apl:1,viv:1.3},
+  gestes:[[1,'pattes'],[1,'ronron'],[4,'distraire'],[8,'grandRonron'],[12,'neufVies']],
+  bio:'Le chat de Joséphine Trouvaille. Il retrouve tout ce qui se perd, surtout ce qu’on ne lui a pas demandé de chercher.'},
+ minute:{nom:'Minute',role:'Petite horloge',coul:'#9fe0b0',
+  base:{cour:30,flam:16,dou:9,apl:5,viv:9},crois:{cour:5.4,flam:3,dou:2,apl:1.1,viv:1},
+  gestes:[[1,'tictac'],[1,'avance'],[5,'sonnerie'],[9,'secondeGardee'],[13,'heureJuste']],
+  bio:'Le petit réveil de l’Horlogerie Pendule. Elle a gardé la Seconde au chaud et l’a rendue. Elle sonne un peu plus chaud depuis.'}
+};
+
+// ---------- les gestes ----------
+// c : coût en Flamme ; a : approche ; p : puissance ; cible : ennemi | ennemis | allie | allies | soi | dormeur
+const GESTES={
+ lanterne:{nom:'Lever la lanterne',c:0,a:'lumiere',p:1,cible:'ennemi',d:'Tu lèves ta lanterne vers l’Égarement. Rien ne rassure comme de voir clair.',v:'lève sa lanterne'},
+ rassurer:{nom:'Rassurer',c:3,a:'calin',p:1.5,cible:'ennemi',d:'Tu t’approches doucement et tu dis que tout ira bien. Câlin.',v:'s’approche et rassure'},
+ partage:{nom:'Lanterne partagée',c:5,soin:.9,base:8,cible:'allies',d:'Chacun se réchauffe à ta flamme. Rend du Courage à toute l’équipe.',v:'partage sa lanterne'},
+ veille:{nom:'Veiller sur eux',c:4,cible:'allies',etat:'veille',d:'Jusqu’à ton prochain tour, toute l’équipe reçoit deux fois moins de frayeur.',v:'veille sur les autres'},
+ phare:{nom:'Grand Phare',c:9,a:'lumiere',p:1.25,cible:'ennemis',d:'Ta lanterne tourne comme le phare de la capitaine Ambre. Lumière sur tous les Égarements.',v:'fait tourner la lumière comme un phare'},
+ aube:{nom:'Lever du jour',c:14,a:'lumiere',p:2.6,cible:'ennemi',d:'Tu ouvres la lanterne en grand : un petit matin, rien que pour lui.',v:'ouvre la lanterne en grand'},
+ raconter:{nom:'Raconter',c:0,a:'recit',p:1,cible:'ennemi',d:'Iris lui raconte une histoire. Récit.',v:'raconte une histoire'},
+ portePeinte:{nom:'Porte imaginée',c:3,cible:'allie',bouclier:1.1,base:10,d:'Iris imagine une porte devant un ami. Elle arrête la prochaine frayeur.',v:'imagine une porte'},
+ reveParta:{nom:'Rêve partagé',c:7,a:'recit',p:1,cible:'ennemis',d:'Iris raconte un rêve à tout le monde à la fois. Récit sur tous.',v:'partage un rêve'},
+ berceuse:{nom:'Berceuse',c:6,a:'chant',p:.95,cible:'ennemis',d:'Iris chante ce que sa mère lui chantait, là d’où elle vient. Chant sur tous.',v:'chante une berceuse'},
+ sansFin:{nom:'Histoire sans fin',c:12,a:'recit',p:2.7,cible:'ennemi',d:'Une histoire si longue qu’on oublie d’avoir peur au milieu.',v:'commence une histoire sans fin'},
+ pattes:{nom:'Pattes de velours',c:0,a:'calin',p:.95,cible:'ennemi',d:'Écrou se frotte contre ses jambes, s’il en a. Câlin.',v:'se frotte en ronronnant'},
+ ronron:{nom:'Ronronner',c:3,soin:1.3,base:10,cible:'allie',d:'Un ronron sur les genoux de quelqu’un. Rend du Courage à un ami.',v:'ronronne sur ses genoux'},
+ distraire:{nom:'Courir après un bouton',c:4,cible:'ennemi',etat:'distrait',d:'Écrou fait rouler un bouton. L’Égarement le regarde et oublie son prochain tour (moins sûr avec les grands).',v:'fait rouler un bouton'},
+ grandRonron:{nom:'Grand ronron',c:7,soin:.9,base:12,cible:'allies',d:'Un ronron si grand qu’il fait trembler les rames. Courage pour tous.',v:'ronronne si fort que la barque tremble'},
+ neufVies:{nom:'Neuf vies',c:10,cible:'dormeur',reveil:.6,d:'Écrou réveille un ami endormi en lui marchant sur la figure. Il revient avec beaucoup de Courage.',v:'marche sur la figure d’un dormeur'},
+ tictac:{nom:'Tic-tac',c:0,a:'chant',p:.95,cible:'ennemi',d:'Minute bat la mesure. Un tic-tac régulier, ça calme. Chant.',v:'bat la mesure'},
+ avance:{nom:'Prendre de l’avance',c:4,cible:'allie',etat:'avance',d:'Minute avance l’heure d’un ami : il joue tout de suite après elle.',v:'avance l’heure'},
+ sonnerie:{nom:'Sonnerie',c:6,a:'chant',p:1.1,cible:'ennemis',d:'Un réveil qui sonne pour de bon. Chant sur tous.',v:'sonne de toutes ses forces'},
+ secondeGardee:{nom:'La seconde gardée',c:8,cible:'dormeur',reveil:.5,etat:'avance',d:'Minute rend une seconde à un ami endormi : il se réveille et joue aussitôt.',v:'rend une seconde'},
+ heureJuste:{nom:'L’heure juste',c:12,a:'chant',p:1.6,cible:'ennemis',d:'Minute sonne exactement la bonne heure. Tout le monde s’arrête pour écouter. Chant sur tous.',v:'sonne l’heure juste'}
+};
+
+// ---------- le sac ----------
+const OBJETS={
+ pain:{nom:'Pain de seuil',d:'Le pain de Marcel, qu’on pose sur le pas des portes. Rend 45 de Courage à un ami.',soin:45,cible:'allie',prix:12},
+ croissant:{nom:'Croissant du matin',d:'Rend 28 de Courage à toute l’équipe.',soin:28,cible:'allies',prix:24},
+ the:{nom:'Thé de la Serre',d:'Le thé de Capucine. Rend 15 de Flamme à un ami.',flam:15,cible:'allie',prix:16},
+ plume:{nom:'Plume de coucou',d:'Chatouille un ami endormi : il se réveille avec la moitié de son Courage.',reveil:.5,cible:'dormeur',prix:30},
+ bocal:{nom:'Bocal de lucioles',d:'On l’ouvre, les lucioles s’envolent. Lumière (40) sur tous les Égarements.',deg:40,a:'lumiere',cible:'ennemis',prix:28},
+ miel:{nom:'Miel de minuit',d:'Rend 90 de Courage et 20 de Flamme à un ami.',soin:90,flam:20,cible:'allie',prix:55},
+ // objets de quête
+ secret:{nom:'Secret de roseau',d:'Un petit secret qui s’est échappé des Roselières. Il chuchote dans ta poche.',quete:1},
+ bouton:{nom:'Le bouton de nacre',d:'Le bouton qu’Écrou poursuivait. Il vient du Bureau des Objets Perdus.',quete:1},
+ meche:{nom:'Mèche d’amadou',d:'Trois brins de mèche qui ne s’éteignent pas, de la part de Tante Amadou.',quete:1},
+ brume:{nom:'Brume orpheline',d:'Un petit nuage de brume qui s’est enfui du Faubourg. Il se tient sage dans un bocal.',quete:1},
+ duvet:{nom:'Duvet de rêve',d:'Le premier duvet sorti de la Source. Pour la Mère Navette.',quete:1}
+};
+// tenue : Aplomb et Courage ; fétiche : Douceur, Flamme, Vivacité
+const EQUIP={
+ echarpe:{nom:'Écharpe tissée',t:'tenue',b:{apl:2,cour:6},prix:30,d:'Tissée au Faubourg. Elle tient chaud même aux idées.'},
+ cire:{nom:'Ciré du port',t:'tenue',b:{apl:4,cour:10},prix:70,d:'Un ciré jaune de pêcheur de reflets.'},
+ cape:{nom:'Cape de brume',t:'tenue',b:{apl:6,cour:18},prix:140,d:'Une cape où la brume reste accrochée. On y disparaît un peu.'},
+ manteau:{nom:'Manteau de veilleur',t:'tenue',b:{apl:9,cour:28},prix:260,d:'Le manteau long des veilleurs de l’An 707, avec des poches pour trois nuits.'},
+ drap:{nom:'Drap de Dormeur Debout',t:'tenue',b:{apl:12,cour:40},prix:420,d:'On le porte comme une cape. Il sent le linge propre et l’oreiller.'},
+ grelot:{nom:'Grelot d’argent',t:'fetiche',b:{viv:2,dou:1},prix:28,d:'Il tinte quand on se dépêche.'},
+ bouchon:{nom:'Bouchon flotteur',t:'fetiche',b:{dou:2,flam:4},prix:45,d:'Un bouchon des passeurs. Il remonte toujours.'},
+ plumeP:{nom:'Plume de héron',t:'fetiche',b:{dou:3,viv:2},prix:90,d:'Grise et longue. On écrit mieux les histoires avec.'},
+ meule:{nom:'Petite meule',t:'fetiche',b:{dou:4,flam:8},prix:150,d:'Une meule de poche. Elle moud les soucis en farine.'},
+ braise:{nom:'Braise d’Amadou',t:'fetiche',b:{dou:6,flam:10,viv:2},prix:260,d:'Une braise qui ne brûle pas les doigts.'},
+ cloche:{nom:'Clochette du La',t:'fetiche',b:{dou:8,flam:14,viv:3},prix:420,d:'Fondue dans le même bronze que la cloche du La. Elle sonne juste.'}
+};
+
+// ---------- les Égarements ----------
+// Ce ne sont pas des monstres : des soucis, des peurs, des chagrins qui ont pris forme.
+// On ne les bat pas : on les apaise. pv = Trouble.
+// actions : [texte, puissance, cible('un'|'tous'|'soi'), effet]
+const EGAREMENTS={
+ doute:{nom:'Petit Doute',coeur:'peur',pv:24,atk:6,viv:5,xp:5,luc:3,forme:'goutte',coul:'#5a6aa8',
+  act:[['murmure « et si… ? »',1,'un'],['fait une grimace d’ombre',1.15,'un']],
+  apaise:'Le Petit Doute rétrécit, rétrécit, et devient une virgule qui s’envole.',d:'Gros comme un poing, il pousse dans les jardins mouillés. Il demande « et si… ? » jusqu’à ce qu’on réponde.'},
+ moustique:{nom:'Moustique de minuit',coeur:'colere',pv:18,atk:6,viv:11,xp:4,luc:3,forme:'moustique',coul:'#c86a4a',
+  act:[['bourdonne à ton oreille',1,'un'],['pique, vexé',1.3,'un']],
+  apaise:'Le Moustique se pose sur une feuille et s’endort, la trompe dans la rosée.',d:'Il n’est pas méchant : il est vexé que personne ne dorme quand il chante.'},
+ grosDoute:{nom:'Le Gros Doute',coeur:'peur',pv:200,atk:10,viv:4,xp:30,luc:20,forme:'goutte',coul:'#3a4688',taille:1.7,boss:1,
+  act:[['demande « et si on n’y arrivait pas ? »',1,'un'],['grossit d’un coup',0,'soi','soin14'],['roule sur tout le monde',.75,'tous']],
+  apaise:'Le Gros Doute se dégonfle avec un long soupir. Il ne reste qu’un petit « peut-être », qui se range dans la poche d’Iris.',d:'Il barre le chemin du ponton. Il se nourrit de toutes les questions qu’on n’ose pas poser.'},
+ chuchotis:{nom:'Chuchotis',coeur:'solitude',pv:46,atk:11,viv:8,xp:9,luc:5,forme:'roseau',coul:'#8aa868',
+  act:[['te chuchote que personne ne t’attend',1,'un'],['chuchote à tout le monde',.6,'tous']],
+  apaise:'Le Chuchotis se tait. Pour une fois, il écoute.',d:'Un roseau qui répète les secrets qu’il a entendus. Il voudrait seulement qu’on lui en confie un.'},
+ grenouille:{nom:'Grenouille en mineur',coeur:'chagrin',pv:52,atk:11,viv:6,xp:10,luc:6,forme:'grenouille',coul:'#4a8a6a',
+  act:[['coasse une complainte',1,'un'],['soupire très fort',.65,'tous']],
+  apaise:'La Grenouille saute dans l’eau, et chante, pour la première fois, en majeur.',d:'Les cousines de celles du Marais. Elles chantent en mineur parce que personne ne leur a appris l’autre façon.'},
+ follet:{nom:'Feu follet égaré',coeur:'peur',pv:40,atk:12,viv:12,xp:10,luc:7,forme:'flamme',coul:'#9ff0ff',
+  act:[['file entre les roseaux et te fait sursauter',1,'un'],['clignote',1.2,'un']],
+  apaise:'Le Feu follet se pose sur ta lanterne et s’y installe, tout content d’avoir trouvé une maison.',d:'Une petite flamme qui a perdu sa lanterne. Elle fait peur parce qu’elle a peur.'},
+ heronne:{nom:'La Héronne grise',coeur:'chagrin',pv:520,atk:14,viv:7,xp:80,luc:50,forme:'oiseau',coul:'#8a96a8',taille:1.7,boss:1,tours:2,
+  act:[['donne un coup de bec mélancolique',1.1,'un'],['déploie ses ailes de pluie',.75,'tous'],['avale un souvenir',.9,'un','volFlam']],
+  apaise:'La Héronne grise ouvre le bec. Un rêve en sort, tout chiffonné : celui de son petit, parti au printemps. Elle le regarde longtemps, puis le laisse remonter la Lente.',d:'Elle a avalé un rêve pour ne pas l’oublier. Depuis, aucun autre ne passe.'},
+ tourbillon:{nom:'Tourbillon de farine',coeur:'colere',pv:104,atk:18,viv:10,xp:18,luc:8,forme:'tourbillon',coul:'#e8e0c8',
+  act:[['tourne en sens inverse',1,'un'],['t’envoie de la farine dans les yeux',.7,'tous']],
+  apaise:'Le Tourbillon ralentit, ralentit, et retombe en un petit tas de farine bien sage.',d:'Le vent du Moulin tourne à l’envers et la farine s’énerve.'},
+ epouvantail:{nom:'Épouvantail insomniaque',coeur:'peur',pv:123,atk:19,viv:5,xp:21,luc:10,forme:'epouvantail',coul:'#c89a50',
+  act:[['écarte les bras d’un coup',1.15,'un'],['grince de toutes ses coutures',.7,'tous']],
+  apaise:'L’Épouvantail baisse les bras et s’endort debout, un corbeau sur l’épaule.',d:'Il effraie les corbeaux depuis si longtemps qu’il s’effraie lui-même.'},
+ coucou:{nom:'Coucou déréglé',coeur:'colere',pv:90,atk:16,viv:13,xp:17,luc:9,forme:'coucou',coul:'#a8743a',
+  act:[['sort de sa boîte au mauvais moment',1.1,'un'],['crie « COUCOU » quatorze fois',.6,'tous']],
+  apaise:'Le Coucou rentre dans sa boîte et referme la petite porte… en la laissant entrouverte.',d:'Les horloges, en amont, comptent à l’envers. Les coucous ne savent plus quand sortir.'},
+ sac:{nom:'Sac de nœuds',coeur:'solitude',pv:129,atk:16,viv:6,xp:22,luc:11,forme:'sac',coul:'#9a8060',
+  act:[['s’emmêle autour de toi',1.1,'un','ralenti'],['se replie sur lui-même',0,'soi','soin18']],
+  apaise:'Le Sac de nœuds se dénoue tout seul. À l’intérieur, il n’y avait que de la farine et un peu d’envie qu’on vienne le chercher.',d:'Un sac oublié dans la grange depuis si longtemps que ses ficelles se sont nouées de tristesse.'},
+ vent:{nom:'Le Vent Contraire',coeur:'colere',pv:880,atk:18,viv:9,xp:150,luc:90,forme:'vent',coul:'#d8e4f0',taille:1.8,boss:1,tours:2,
+  act:[['souffle une rafale',.75,'tous'],['retourne tout à l’envers',1.1,'un','ralenti'],['siffle dans les ailes du moulin',1.3,'un']],
+  rage:['lève une tempête de farine',1,'tous'],
+  apaise:'Le Vent Contraire se calme. Il voulait juste souffler dans l’autre sens, une fois, pour voir. Les ailes du Moulin repartent à l’endroit.',d:'Depuis la Seconde, il souffle vers l’amont. Il trouvait injuste que tout descende toujours.'},
+ ombreS:{nom:'Ombre sauvage',coeur:'peur',pv:162,atk:24,viv:13,xp:25,luc:12,forme:'ombre',coul:'#1a1630',
+  act:[['souffle sur ta flamme',1,'un','volFlam'],['te frôle dans le noir',1.2,'un']],
+  apaise:'L’Ombre sauvage cligne de ses yeux pâles et s’assoit au pied d’un arbre, comme ses cousines de la ville.',d:'Les cousines des Ombres de Brumeuil. Personne ne leur a jamais donné de porte.'},
+ luciolesG:{nom:'Lucioles en grève',coeur:'colere',pv:139,atk:21,viv:14,xp:23,luc:13,forme:'lucioles',coul:'#d8ff7a',
+  act:[['éteignent tout en même temps',.7,'tous'],['brandissent une pancarte minuscule',1.1,'un']],
+  apaise:'Les Lucioles rallument, une à une. Elles voulaient seulement qu’on leur dise merci.',d:'Elles ont cessé d’éclairer la forêt parce que personne ne les remarquait plus.'},
+ hibou:{nom:'Hibou soupçonneux',coeur:'solitude',pv:180,atk:22,viv:9,xp:26,luc:14,forme:'hibou',coul:'#8a7050',
+  act:[['te fixe sans cligner',1.1,'un'],['hulule « qui ? qui ? »',.7,'tous']],
+  apaise:'Le Hibou cligne enfin. « Ah, c’est toi. » Il fait comme s’il te connaissait depuis toujours.',d:'Il demande « qui ? » à tout le monde parce que personne ne lui a jamais demandé qui il était, lui.'},
+ racine:{nom:'Racine-Souci',coeur:'chagrin',pv:210,atk:22,viv:5,xp:31,luc:16,forme:'racine',coul:'#6a4a3a',
+  act:[['s’enroule autour d’un souvenir',1.15,'un','ralenti'],['pousse sous tout le monde',.7,'tous']],
+  apaise:'La Racine-Souci desserre ses doigts. Il en sort une petite pousse verte.',d:'Un souci si ancien qu’il a pris racine.'},
+ cerf:{nom:'Le Cerf-Mèche',coeur:'peur',pv:1250,atk:24,viv:10,xp:260,luc:140,forme:'cerf',coul:'#4a3a2a',taille:1.6,boss:1,tours:2,
+  act:[['brame dans le noir',.75,'tous'],['charge, bois baissés',1.4,'un'],['secoue ses bois et souffle les mèches',.4,'tous','eteindre']],
+  rage:['brame à faire trembler la forêt',1,'tous'],
+  apaise:'Les bois du Cerf-Mèche s’allument d’un coup, chaque andouiller une bougie. Il baisse la tête vers Tante Amadou, et la forêt entière se rallume.',d:'Ses bois sont des mèches. Il a eu si peur du noir qu’il a soufflé toutes les lampes pour ne plus voir qu’il faisait noir.'},
+ echo:{nom:'Écho',coeur:'chagrin',pv:225,atk:29,viv:11,xp:31,luc:16,forme:'echo',coul:'#b8c0d8',
+  act:[['répète ta dernière phrase, en plus triste',1.1,'un'],['répète tout ce qu’on a dit',.7,'tous']],
+  apaise:'L’Écho dit quelque chose de nouveau, tout bas. Il a l’air surpris.',d:'Ils répètent. C’est tout ce qu’ils savent faire, et ça les rend tristes.'},
+ pierre:{nom:'Pierre qui roule',coeur:'colere',pv:270,atk:31,viv:7,xp:34,luc:18,forme:'pierre',coul:'#7a7068',
+  act:[['dévale vers toi',1.25,'un'],['entraîne un éboulis',.7,'tous']],
+  apaise:'La Pierre s’arrête. Un peu de mousse commence déjà à pousser dessus.',d:'Elle roule depuis si longtemps qu’elle ne sait plus s’arrêter. On dit qu’elle n’amasse pas mousse : c’est ce qui l’énerve.'},
+ brumeO:{nom:'Brume orpheline',coeur:'solitude',pv:240,atk:29,viv:12,xp:32,luc:17,forme:'brume',coul:'#c8d4e8',
+  act:[['t’enveloppe et te fait oublier où tu vas',1.1,'un','ralenti'],['se répand partout',.7,'tous']],
+  apaise:'La Brume se roule en boule et se laisse prendre dans les mains, comme un chat.',d:'Des brumes échappées du Faubourg, il y a longtemps. Elles ne se souviennent plus du chemin.'},
+ aine:{nom:'L’Écho Aîné',coeur:'chagrin',pv:1550,atk:29,viv:11,xp:400,luc:200,forme:'echo',coul:'#8a94b8',taille:2,boss:1,tours:2,
+  act:[['te renvoie ton dernier geste',1,'un','repete'],['répète le chagrin de toute la vallée',.8,'tous'],['répète ton nom, jusqu’à ce qu’il ne veuille plus rien dire',1.3,'un']],
+  rage:['répète toutes les tristesses à la fois',1.1,'tous'],
+  apaise:'L’Écho Aîné se tait. Puis il dit, de sa propre voix, une phrase que personne n’avait jamais dite. Les gorges se remplissent d’échos nouveaux.',d:'Le premier écho des gorges. Il a tant répété qu’il ne sait plus parler. Il ne s’apaise qu’avec des mots nouveaux : ne lui dis jamais deux fois la même chose de suite.'},
+ reveB:{nom:'Rêve bousculé',coeur:'chagrin',pv:280,atk:34,viv:12,xp:39,luc:20,forme:'reve',coul:'#ffc8e8',coeurs:['peur','chagrin','colere','solitude'],
+  act:[['se cogne contre toi',1.1,'un'],['tourbillonne avec les autres',.7,'tous']],
+  apaise:'Le Rêve se défroisse et redescend vers le lavoir, en battant des ailes.',d:'Un rêve de Brumeuil qui attend depuis trop longtemps qu’on le lave. Chacun a son propre cœur.'},
+ insomnie:{nom:'Insomnie',coeur:'colere',pv:301,atk:35,viv:13,xp:42,luc:22,forme:'insomnie',coul:'#ff6a5a',
+  act:[['compte les moutons à l’envers',1.15,'un'],['allume toutes les lumières',.75,'tous']],
+  apaise:'L’Insomnie bâille. Elle a l’air très étonnée de bâiller.',d:'Elles tombent du lit du Géant, comme des miettes. Elles ne demandent qu’à dormir.'},
+ geant:{nom:'Le Grand Éveillé',coeur:'solitude',pv:2300,atk:37,viv:10,xp:0,luc:0,forme:'geant',coul:'#5a6a8a',taille:1.9,boss:1,tours:2,
+  phases:[[1,'solitude'],[.66,'chagrin'],[.33,'peur']],
+  act:[['bâille à faire trembler la vallée',.8,'tous'],['se retourne dans son lit',1.35,'un'],['compte les rêves, un par un',0,'soi','soin6']],
+  rage:['tend la main vers tous les rêves à la fois',1.05,'tous'],
+  apaise:'',d:'Il veille la Source depuis mille ans. Il n’a jamais rêvé.'}
+};
+
+// rencontres en chemin, par région
+const RENCONTRES={
+ presbas:[['doute'],['doute','doute'],['moustique','doute'],['moustique']],
+ roselieres:[['chuchotis','grenouille'],['follet','follet'],['grenouille'],['chuchotis','follet'],['grenouille','follet']],
+ moulin:[['tourbillon','coucou'],['epouvantail'],['sac','tourbillon'],['coucou','coucou'],['tourbillon','epouvantail']],
+ foret:[['ombreS','ombreS'],['luciolesG','hibou'],['racine'],['ombreS','luciolesG'],['hibou','racine']],
+ gorges:[['echo','echo'],['pierre'],['brumeO','echo'],['pierre','brumeO'],['echo','pierre']],
+ source:[['reveB','reveB'],['insomnie'],['reveB','insomnie'],['insomnie','reveB','reveB']]
+};
+
+// ---------- les PNJ (portraits) ----------
+// p : peau, h : cheveux, v : vêtement, x : particularité
+const PNJ={
+ narr:{nom:''},
+ toi:{nom:'{nom}'},
+ odile:{nom:'Odile, passeuse',p:'#e0b090',h:'#3a2a20',v:'#2a5a5a',x:'chapeau'},
+ gardien:{nom:'Le Gardien sans clé',p:'#c8a888',h:'#ccc',v:'#4a4458',x:'capuche'},
+ iris:{nom:'Iris',p:'#e8c0a0',h:'#5a3020',v:'#8a5ac8',x:'nattes'},
+ ecrou:{nom:'Écrou',x:'chat'},
+ minute:{nom:'Minute',x:'reveil'},
+ fanal:{nom:'Maître Fanal, lanternier',p:'#d8a878',h:'#888',v:'#6a4a2a',x:'lunettes'},
+ equerre:{nom:'Maîtresse Équerre',p:'#e8c0a8',h:'#2a2a3a',v:'#3a4a6a',x:'chignon'},
+ heronnier:{nom:'Le Héronnier',p:'#b88860',h:'#ddd',v:'#5a6a4a',x:'barbe'},
+ brocante:{nom:'Madame Brocante',p:'#e8b898',h:'#a84a3a',v:'#7a3a5a',x:'foulard'},
+ aube:{nom:'Aube, meunière',p:'#f0d0b0',h:'#e8e0c8',v:'#c8b890',x:'farine'},
+ parapluies:{nom:'Le Marchand de Parapluies',p:'#c89878',h:'#2a2018',v:'#2a3a5a',x:'chapeau'},
+ amadou:{nom:'Tante Amadou',p:'#c08860',h:'#eee',v:'#7a3a2a',x:'chignon'},
+ boutons:{nom:'Le Vendeur de Boutons',p:'#d8b090',h:'#6a4a2a',v:'#5a5a2a',x:'lunettes'},
+ somnole:{nom:'Madame Somnole, mairesse',p:'#e0c0a8',h:'#8a7aa8',v:'#e8e8f0',x:'bonnet'},
+ jules:{nom:'Monsieur Jules',p:'#e8c8a8',h:'#bbb',v:'#c8d0e8',x:'bonnet'},
+ lavandiere:{nom:'La Lavandière',p:'#a8b8c8',h:'#e8f0f8',v:'#4a6a8a',x:'foulard'},
+ geant:{nom:'Le Grand Éveillé',x:'geant'},
+ navette:{nom:'La Mère Navette',p:'#d8b898',h:'#fff',v:'#6a4a7a',x:'chignon'}
+};
+
+// ---------- les régions ----------
+// nœud : {id,nom,x,y,t(type),ev}. t : quai, camp, boutique, pnj, coffre, combat, boss, mystere
+// liens : [a,b,danger] ; danger = chance de rencontre en chemin
+const REGIONS=[
+{id:'presbas',nom:'Les Prés-Bas',sous:'le dernier quartier avant l’amont',fond:['#16233a','#2a3a4a','#3a5a4a'],deco:'presbas',niv:'1–3',
+ depart:'ponton',
+ intro:'Les Prés-Bas, au pied de la colline. Les réverbères ont tous un prénom, et la Lente passe au bout du pré.',
+ noeuds:[
+  {id:'chemin',nom:'Le Chemin de la Porte',x:470,y:80,t:'pnj',ev:async G=>{
+   if(!G.f.gardien){G.f.gardien=1;
+    await G.dire('gardien','Te voilà. Je descends rarement de ma colline, mais il fallait que je te voie partir.');
+    await G.dire('gardien','Tu connais la Lente : le jour elle descend, la nuit elle remonte. La nuit, elle emporte les rêves de la ville jusqu’à la Source, tout là-haut. Là, on les lave. Et au matin, elle redescend avec le duvet des rêves propres, que les Tisserandes filent pour faire la brume.');
+    await G.dire('gardien','Depuis que la Porte s’est rouverte, Brumeuil rêve deux fois plus. Et depuis trois matins, la Lente redescend… vide. Pas un flocon de duvet. La Mère Navette a encore de quoi tisser trois nuits de brume. Après, la ville sera toute nue sous le ciel.');
+    await G.dire('gardien','Quelque chose retient les rêves, en amont. Personne n’est jamais allé jusqu’à la Source. Odile t’attend au ponton avec sa barque. Mais d’abord, fais le tour des Prés-Bas : on ne remonte pas une rivière les poches vides.');
+    await G.dire('gardien','Une dernière chose. En chemin, tu croiseras des Égarements : des soucis, des peurs, des chagrins qui ont pris forme. On ne les combat pas. On les apaise. Ta lanterne t’apprendra comment.');
+    G.donne('pain',3);G.donne('the',1);G.quete('lente',0);
+    G.tuto('carte');
+   }else await G.dire('gardien',G.pick(['La Porte est ouverte derrière moi. Elle le restera. Va.','Laisse les portes ouvertes en chemin. On ne sait jamais qui voudra te suivre.','Si tu croises Iris, dis-lui que l’apprentissage commence par se brosser les dents.']));
+  }},
+  {id:'atelier',nom:'L’Atelier des lanternes',x:250,y:170,t:'boutique',ev:async G=>{
+   if(!G.f.fanal){G.f.fanal=1;await G.dire('fanal','Ah, la lanterne de la ville ! Entre, entre. On l’a mis à l’écart pour ne réveiller personne, mon atelier, mais on y trouve de tout pour la route.')}
+   await G.boutique('fanal',['pain','the','plume','echarpe','grelot','bouchon']);
+  }},
+  {id:'jardin',nom:'Les jardinets mouillés',x:660,y:190,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('Les jardinets sont calmes. Une virgule dort sur une feuille de chou.');
+   await G.narre('Entre les rangs de poireaux, deux petites boules d’inquiétude grossissent dans la brume. Des Petits Doutes.');
+   G.tuto('combat');
+   if(await G.combat(['doute','doute'],{tuto:1})){G.finir();await G.narre('Les jardinets respirent. Une femme passe la tête à sa fenêtre : « Ah, merci. Ils empêchaient les choux de dormir. »');G.luc(6)}
+  }},
+  {id:'maison',nom:'La maison sans serrure',x:780,y:330,t:'pnj',ev:async G=>{
+   if(!G.f.iris){G.f.iris=1;
+    await G.narre('La porte de la petite maison est entrouverte. Elle n’a pas de serrure : c’est elle, la maison qu’on a bâtie pour Iris.');
+    await G.dire('iris','Je le savais ! Le Gardien a dit que tu passerais. Je viens avec toi.');
+    const c=await G.choix('Iris a déjà son sac sur le dos, et sa lampe-tempête.',['« Tes parents sont d’accord ? »','« C’est peut-être dangereux… »','« Monte, apprentie. »']);
+    if(c===0)await G.dire('iris','Ils ont dit oui si je reviens avant que la brume soit finie. Et si je me brosse les dents. Ça fait deux conditions, c’est beaucoup.');
+    if(c===1)await G.dire('iris','Les Égarements, c’est des rêves qui ont mal tourné. J’en connais un rayon, en rêves qui tournent mal. Je sais comment leur parler.');
+    if(c===2)await G.dire('iris','Apprentie gardienne ! Il l’a dit, « dans très longtemps ». J’ai décidé que très longtemps, c’était maintenant.');
+    await G.dire('iris','Moi, je raconte. Les histoires, ça marche sur les chagrins. Ta lanterne, ça marche sur les peurs. Il faut regarder le cœur de chaque Égarement avant de choisir.');
+    G.rejoint('iris');G.tuto('coeurs');
+   }else await G.narre('La maison sans serrure laisse sa porte entrebâillée. Sur le paillasson, quelqu’un a écrit à la craie : « Reviens vite. »');
+  }},
+  {id:'reverberes',nom:'L’allée des réverbères',x:470,y:300,t:'mystere',ev:async G=>{
+   if(!G.f.reverbere){
+    await G.narre('Aux Prés-Bas, chaque réverbère reçoit un prénom le jour où on le pose. Au bout de l’allée, il y en a un tout neuf, qui n’a pas encore de nom. Sa flamme tremble, un peu gênée.');
+    const noms=['Célestin','Brindille','Pâquerette','Firmament'];
+    const c=await G.choix('Quel prénom lui donnes-tu ?',noms);
+    G.f.reverbere=noms[c];
+    await G.narre('« '+noms[c]+' ». La flamme se redresse d’un coup, bien droite, et éclaire toute l’allée. Sous le réverbère, il y avait une petite boîte que personne n’avait vue.');
+    G.donne('bocal',1);G.donne('croissant',1);G.xp(6);
+   }else await G.narre(G.f.reverbere+' brille fièrement. Il a l’air de te faire un clin d’œil.');
+  }},
+  {id:'camp',nom:'Le feu des Prés-Bas',x:620,y:440,t:'camp',ev:async G=>{await G.camp()}},
+  {id:'champ',nom:'Le pré aux doutes',x:360,y:450,t:'boss',
+   requis:G=>G.f.iris,msg:'Un énorme Doute barre le pré. Tu ne passeras pas tout{e} seul{e} : va d’abord voir à la maison sans serrure.',
+   ev:async G=>{
+   if(G.fini())return G.narre('Le pré est vide, à part un « peut-être » qui fait des bulles dans une flaque.');
+   await G.narre('Au milieu du pré, entre toi et le ponton, une forme énorme et molle se balance. Le Gros Doute. Il est fait de toutes les questions qu’on n’ose pas poser.');
+   await G.dire('iris','Il est gros… mais c’est un Doute. Un cœur de Peur. Ta lanterne, {nom}.');
+   if(await G.combat(['grosDoute'])){G.finir();G.f.r0boss=1;
+    await G.dire('iris','On a réussi ! Je le garde, le petit « peut-être ». Ça peut servir, un peut-être.');
+    G.quete('lente',1);
+   }}},
+  {id:'ponton',nom:'Le ponton d’Odile',x:180,y:520,t:'quai',
+   requis:G=>G.f.r0boss,msg:'Le Gros Doute barre encore le pré. Il faut l’apaiser avant de rejoindre le ponton.',
+   ev:async G=>{
+   if(!G.f.odile){G.f.odile=1;
+    await G.dire('odile','Vous voilà, tous les deux. Je vous présente La Patiente. C’est ma barque. Elle ne va pas vite, mais elle n’a jamais coulé, et c’est tout ce qu’on demande à une barque.');
+    await G.dire('odile','La nuit, la Lente remonte : on n’a même pas besoin de ramer. On ira de rive en rive. À chaque ponton, je vous attendrai. Quand vous voudrez repartir, revenez à la barque.');
+    await G.dire('odile','Et si un jour vous voulez redescendre, pour faire des courses ou revoir un endroit, la Patiente connaît le chemin.');
+   }
+   await G.voyage();
+  }}
+ ],
+ liens:[['chemin','atelier',0],['chemin','jardin',.15],['chemin','reverberes',0],['jardin','maison',.3],['atelier','reverberes',.15],['reverberes','maison',.2],['reverberes','camp',.2],['maison','camp',0],['camp','champ',.25],['atelier','champ',.3],['champ','ponton',0]]},
+
+{id:'roselieres',nom:'Les Roselières Chuchoteuses',sous:'là où la Lente apprend les secrets',fond:['#132a2a','#1e3e36','#3a5a3a'],deco:'roseaux',niv:'3–6',
+ depart:'debarcadere',
+ intro:'Des roseaux plus hauts que les maisons. Quand le vent passe, ils répètent tout ce qu’ils ont entendu, et ils ont tout entendu.',
+ noeuds:[
+  {id:'debarcadere',nom:'Le débarcadère',x:880,y:500,t:'quai',ev:async G=>{
+   if(!G.f.r1arr){G.f.r1arr=1;await G.dire('odile','Les Roselières. Mon grand-père disait : ne dis rien ici que tu ne veux pas entendre demain. Allez voir le Héronnier, sur ses pilotis. Il sait tout ce qui se passe sur l’eau.')}
+   await G.voyage()}},
+  {id:'pilotis',nom:'La maison sur pilotis',x:700,y:320,t:'pnj',ev:async G=>{
+   if(!G.f.heronnier){G.f.heronnier=1;
+    await G.dire('heronnier','Des visiteurs ! Et d’en bas, en plus. Asseyez-vous, attention, la troisième planche est une planche de rêve, elle n’existe que la nuit.');
+    await G.dire('heronnier','Les rêves ? Oui, ils passent ici chaque nuit. Ou plutôt, ils passaient. Depuis trois nuits, ils s’arrêtent au grand nid. La Héronne grise. Elle a avalé un rêve, et depuis, plus rien ne passe derrière.');
+    await G.dire('heronnier','Elle n’est pas mauvaise, vous savez. Elle a eu un petit, ce printemps, qui est parti. Ça rend lourd, un départ. Le grand nid est au nord, de l’autre côté des nénuphars.');
+    await G.dire('heronnier','Et puis, tant que vous êtes là… Trois secrets se sont échappés des roseaux. Les roseaux sont malheureux sans eux. Si vous les trouvez, rapportez-les au cercle des murmures.');
+    G.quete('secrets',0);
+   }else if(G.f.r1boss)await G.dire('heronnier','La Héronne pêche de nouveau. Elle m’a apporté un poisson, ce matin. Je crois que c’était pour vous.');
+   else await G.dire('heronnier',G.pick(['Le grand nid est au nord. Prenez des pains, elle a le bec dur.','Les Chuchotis ? Confiez-leur quelque chose, ils se calment. Ou une caresse, ça marche aussi.','La troisième planche, attention.']));
+  }},
+  {id:'brocante',nom:'Le radeau de Madame Brocante',x:520,y:470,t:'boutique',ev:async G=>{
+   if(!G.f.brocante){G.f.brocante=1;await G.dire('brocante','Le Marché des Choses Perdues ne rouvre qu’à la nouvelle lune, alors je fais la tournée de l’amont. Les gens perdent des tas de choses, par ici. Regardez, regardez.')}
+   await G.boutique('brocante',['pain','the','plume','croissant','bocal','echarpe','cire','bouchon','plumeP']);
+  }},
+  {id:'murmures',nom:'Le cercle des murmures',x:430,y:250,t:'mystere',ev:async G=>{
+   const n=G.a('secret');
+   if(!G.f.murmures){G.f.murmures=1;
+    await G.narre('Les roseaux forment un cercle parfait. Au centre, le vent s’arrête, et on entend les roseaux chuchoter tous ensemble.');
+    await G.narre('« Donne-nous un secret, disent-ils. Un seul. Nous le garderons. »');
+    const c=await G.choix('Que leur confies-tu ?',['Ce qui te fait peur, la nuit','Le nom de ton premier chat','Rien : un secret, ça se garde']);
+    if(c===2){await G.narre('Les roseaux se taisent. Puis ils frémissent, d’un frisson approbateur. « Tu sais tisser ta brume. » Le vent te pousse doucement dans le dos.');G.xp(12)}
+    else{await G.narre('Les roseaux répètent ton secret, très bas, une seule fois. Puis plus jamais. Ils l’ont rangé. Ça fait du bien, un secret bien rangé.');G.soin();G.xp(8)}
+   }
+   if(n>0&&G.q('secrets')<1){
+    G.retire('secret',n);G.f.secretsRendus=(G.f.secretsRendus||0)+n;
+    await G.narre(n>1?'Tu ouvres la main. Les '+n+' secrets s’envolent et rentrent chacun dans son roseau.':'Tu ouvres la main. Le secret s’envole et rentre dans son roseau.');
+    if(G.f.secretsRendus>=3){G.quete('secrets',1);await G.narre('Les trois secrets sont rentrés. Toute la roselière chante, d’un coup, comme un orgue. Au pied du plus vieux roseau, une plume grise dépasse de la vase.');G.donne('plumeP',1,'equip');G.luc(30);G.xp(25)}
+    else await G.narre('Il en manque encore '+(3-G.f.secretsRendus)+'.');
+   }else if(G.f.murmures&&n===0&&G.q('secrets')<1&&G.f.heronnier)await G.narre('Le cercle attend ses secrets. Il en manque '+(3-(G.f.secretsRendus||0))+'.');
+   else if(G.q('secrets')>=1)await G.narre('Le cercle chuchote doucement. Il te dit merci, en boucle, depuis que tu es passé{e}.');
+  }},
+  {id:'nenuphars',nom:'Le gué des nénuphars',x:240,y:350,t:'mystere',ev:async G=>{
+   if(G.fini())return G.narre('Les nénuphars flottent, sages. Tu connais le chemin par cœur.');
+   await G.narre('Pour traverser, il faut sauter de nénuphar en nénuphar. Ils sont larges, mais ils bougent.');
+   const r=G.test('viv',9);
+   if(r.ok){await G.narre(r.nom+' passe en tête, d’un bond, et montre les bons nénuphars. Tout le monde traverse sans se mouiller. Sous le dernier nénuphar, quelque chose chuchote.')}
+   else{await G.narre('Plouf. Puis re-plouf. Tout le monde traverse, mais trempé jusqu’aux genoux. Sous le dernier nénuphar, quelque chose chuchote.');G.blesse(8)}
+   await G.narre('Un secret de roseau ! Tu le mets dans ta poche.');G.donne('secret',1);G.finir();
+  }},
+  {id:'cabane',nom:'La cabane de cannes',x:140,y:180,t:'coffre',ev:async G=>{
+   if(G.fini())return G.narre('La cabane est vide. Il y reste une odeur de thé et de vase.');
+   await G.narre('Une cabane abandonnée, faite de cannes tressées. Sur la table, un panier, et dans le panier : deux pains, un thé, et un secret qui fait semblant de dormir.');
+   G.donne('pain',2);G.donne('the',1);G.donne('secret',1);G.finir();
+  }},
+  {id:'roseau',nom:'Le Roseau-qui-sait',x:300,y:110,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('Le Roseau-qui-sait se balance. Il ne dit plus rien de méchant.');
+   await G.narre('Le plus grand roseau de la roselière. Il garde un secret serré contre sa tige, et trois Chuchotis le protègent en sifflant.');
+   if(await G.combat(['chuchotis','chuchotis','chuchotis'])){G.finir();await G.narre('Les Chuchotis s’écartent. Le Roseau-qui-sait laisse tomber son secret dans ta main, comme on rend une bille.');G.donne('secret',1)}
+  }},
+  {id:'vase',nom:'Le bouton dans la vase',x:560,y:140,t:'pnj',ev:async G=>{
+   if(!G.f.ecrou){G.f.ecrou=1;
+    await G.narre('Dans la vase, un chat roux, plein de boue jusqu’aux oreilles, essaie d’attraper quelque chose de brillant. Il porte un collier avec une petite étiquette : « Écrou — Bureau des Objets Perdus — Si trouvé, ne pas rendre, il revient tout seul. »');
+    await G.dire('iris','C’est le chat de Joséphine ! Qu’est-ce qu’il fait là ?');
+    await G.narre('Écrou attrape enfin l’objet et le pose à tes pieds, très fier. C’est un bouton de nacre. Il te regarde comme si c’était évident.');
+    await G.dire('iris','Il a suivi un bouton perdu jusqu’ici. Depuis la ville. À pied. Tu crois qu’il veut venir ?');
+    await G.narre('Écrou a déjà sauté dans ton sac. Il n’a pas l’air de penser que c’était une question.');
+    G.donne('bouton',1);G.rejoint('ecrou');
+   }else await G.narre('La vase garde la forme d’un chat. On dirait un moulage, ou une signature.');
+  }},
+  {id:'feu',nom:'Le feu flottant',x:640,y:560,t:'camp',ev:async G=>{await G.camp()}},
+  {id:'nid',nom:'Le grand nid',x:180,y:520,t:'boss',
+   requis:G=>G.f.heronnier,msg:'Un grand nid de branches flotte là-bas, mais un rideau de roseaux te barre la route. Va d’abord voir le Héronnier.',
+   ev:async G=>{
+   if(G.fini())return G.narre('Le grand nid est vide. La Héronne pêche plus loin, tranquille.');
+   await G.narre('Le grand nid flotte au milieu de l’eau, fait de branches et de vieux parapluies. Derrière, des dizaines de rêves s’entassent, coincés comme des feuilles dans une grille. La Héronne grise se lève, immense, le bec serré.');
+   await G.dire('iris','Elle est triste, pas méchante. Un cœur de Chagrin. Les histoires… et pas trop de lumière, ça lui fait mal aux yeux.');
+   if(await G.combat(['heronne'])){G.finir();G.f.r1boss=1;G.quete('lente',2);
+    await G.narre('Les rêves coincés derrière le nid se décoincent un à un, et filent vers l’amont. La Héronne les regarde partir, puis plonge la tête sous l’eau, et en ressort avec un poisson qu’elle pose dans la barque.');
+    await G.dire('odile','Eh bien. Elle vous a adoptés. La rivière est libre jusqu’au Moulin. Mais il y a encore quelque chose plus haut : regardez, les rêves ralentissent déjà.');
+   }}}
+ ],
+ liens:[['debarcadere','pilotis',0],['debarcadere','feu',0],['pilotis','brocante',.2],['feu','brocante',0],['pilotis','murmures',.3],['pilotis','vase',.3],['murmures','vase',.2],['murmures','nenuphars',.3],['murmures','roseau',.25],['nenuphars','cabane',.3],['cabane','roseau',.3],['brocante','nid',.3],['nenuphars','nid',.3]]},
+
+{id:'moulin',nom:'Le Moulin à Rebours',sous:'où le vent souffle vers l’amont',fond:['#2a2638','#3e3a4a','#6a6050'],deco:'moulin',niv:'6–9',
+ depart:'ecluse',
+ intro:'Une colline de blé noir, et tout en haut un moulin dont les ailes tournent à l’envers. Le vent souffle vers l’amont. Il emporte la farine, et la farine ne se laisse pas faire.',
+ noeuds:[
+  {id:'ecluse',nom:'La vieille écluse',x:860,y:520,t:'quai',ev:async G=>{
+   if(!G.f.r2arr){G.f.r2arr=1;await G.dire('odile','Le Moulin à Rebours. D’habitude, il moud la nuit et il en sort de la farine de sommeil, que les boulangers d’en bas mettent dans le pain du soir. Mais regardez ses ailes : elles tournent à l’envers.')}
+   await G.voyage()}},
+  {id:'meunerie',nom:'La maison de la meunière',x:640,y:380,t:'pnj',ev:async G=>{
+   if(!G.f.aube){G.f.aube=1;
+    await G.dire('aube','Entrez, et secouez-vous sur le paillasson. Ici tout le monde a de la farine dans les cheveux, même le chat.');
+    await G.dire('aube','Depuis la Seconde, le vent souffle à l’envers. Le Vent Contraire, on l’appelle. Il fait tourner le moulin dans le mauvais sens, et le moulin, au lieu de moudre le sommeil, le démoud. Plus personne ne dort ici, même pas les épouvantails.');
+    await G.dire('aube','Et le Vent pousse les rêves contre le courant, trop vite, n’importe comment. Ils arrivent tout froissés à la Source, quand ils y arrivent.');
+    await G.dire('aube','Il est là-haut, au moulin. Avant de monter, passez par le pigeonnier-horloge : il s’y passe des choses bizarres. Une petite horloge est arrivée d’en bas, et depuis, tous les coucous sont en colère.');
+    G.quete('vent',0);
+   }else if(G.f.r2boss)await G.dire('aube','Le Moulin moud de nouveau. Tenez, de la farine de sommeil. Mettez-en dans vos poches, ça aide à dormir sur les barques.');
+   else await G.dire('aube',G.pick(['Le Vent est en colère. Ça ne se raisonne pas, la colère. Ça se chante.','Le pigeonnier est au nord-est. Et la grange, faites attention, il y a un Sac de nœuds.','Un épouvantail qui ne dort pas, c’est très fatigant à regarder.']));
+  }},
+  {id:'pigeonnier',nom:'Le pigeonnier-horloge',x:780,y:180,t:'combat',ev:async G=>{
+   if(G.f.minute)return G.narre('Le pigeonnier-horloge sonne l’heure, la bonne. Les coucous saluent Minute en passant.');
+   await G.narre('Une tour pleine de pigeons et de pendules. Tout en haut, perchée sur une poutre, une toute petite horloge se défend contre une nuée de coucous furieux, en sonnant de toutes ses forces.');
+   await G.dire('iris','Mais c’est Minute ! L’horloge de Mme Pendule !');
+   if(await G.combat(['coucou','coucou','tourbillon'])){G.f.minute=1;
+    await G.dire('minute','Driiing ! Merci. Hortense m’a envoyée voir pourquoi les horloges de l’amont comptent à l’envers. Moi, je suis petite, je passe partout, a-t-elle dit. Et me voilà coincée en haut d’un pigeonnier.');
+    await G.dire('minute','J’ai gardé une seconde, une fois. Je sais un peu comment marche le temps. Je viens avec vous : on remonte la Lente, c’est-à-dire le temps, un peu.');
+    G.rejoint('minute');
+   }}},
+  {id:'ble',nom:'Le champ de blé noir',x:440,y:420,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('L’Épouvantail dort debout, les bras le long du corps. Un corbeau ronfle sur son chapeau.');
+   await G.narre('Au milieu du blé noir, un épouvantail tourne la tête vers vous. Il ne devrait pas pouvoir tourner la tête. Il a des cernes jusqu’aux genoux.');
+   if(await G.combat(['epouvantail','tourbillon'])){G.finir();await G.narre('Dans la poche de l’Épouvantail, il y avait une petite meule de poche. On dit qu’elle moud les soucis.');G.donne('meule',1,'equip')}
+  }},
+  {id:'grange',nom:'La grange aux sacs',x:220,y:300,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('Les sacs sont bien rangés. Celui qui était noué ronfle dans un coin, déplié.');
+   await G.narre('La grange est pleine de sacs de farine. L’un d’eux bouge. Il s’est noué tout seul, si fort qu’on ne voit plus où il commence.');
+   if(await G.combat(['sac','coucou'])){G.finir();await G.narre('Derrière les sacs, une caisse oubliée : des pains, et un miel de minuit.');G.donne('pain',2);G.donne('miel',1)}
+  }},
+  {id:'four',nom:'Le four abandonné',x:380,y:560,t:'camp',ev:async G=>{await G.camp()}},
+  {id:'parapluies',nom:'L’étal du Marchand de Parapluies',x:620,y:560,t:'boutique',ev:async G=>{
+   if(!G.f.parapluies){G.f.parapluies=1;await G.dire('parapluies','Des parapluies contre la farine ! Le seul marché du monde où il pleut vers le haut. Et j’ai d’autres choses, pour la route.')}
+   await G.boutique('parapluies',['pain','the','plume','croissant','bocal','miel','cire','cape','plumeP','meule']);
+  }},
+  {id:'colline',nom:'La colline au vent',x:420,y:200,t:'mystere',ev:async G=>{
+   if(G.fini())return G.narre('Le vent passe sur la colline. Tu sais maintenant comment te tenir.');
+   await G.narre('Le Vent Contraire souffle si fort ici qu’il faut se tenir les uns aux autres. Quelqu’un doit passer devant et ouvrir la marche.');
+   const r=G.test('apl',11);
+   if(r.ok)await G.narre(r.nom+' passe devant, bien d’aplomb, et tout le monde suit à la queue leu leu. En haut, coincé dans un buisson, un bocal plein de lucioles.');
+   else{await G.narre('Le vent vous fait rouler jusqu’en bas, puis remonter, puis redescendre. C’est fatigant. En haut enfin, coincé dans un buisson, un bocal plein de lucioles.');G.blesse(14)}
+   G.donne('bocal',2);G.finir();G.xp(15);
+  }},
+  {id:'moulin',nom:'Le Moulin',x:160,y:90,t:'boss',
+   requis:G=>G.f.aube&&G.f.minute,msg:'Le vent est trop fort pour monter. La meunière saura peut-être comment faire, et quelqu’un, au pigeonnier, a l’air d’avoir besoin d’aide.',
+   ev:async G=>{
+   if(G.fini())return G.narre('Les ailes du Moulin tournent à l’endroit. À l’intérieur, ça sent le pain du soir.');
+   await G.narre('Les ailes du Moulin tournent à l’envers, de plus en plus vite. Autour, l’air siffle et se tord. Le Vent Contraire prend forme : un grand visage gonflé, les joues pleines, les sourcils froncés.');
+   await G.dire('minute','Un cœur de Colère. Les colères, ça ne s’écoute pas, ça ne se câline pas : ça se chante. Laissez-moi faire, je sonne fort.');
+   if(await G.combat(['vent'])){G.finir();G.f.r2boss=1;G.quete('vent',1);G.quete('lente',3);
+    await G.narre('Les ailes ralentissent, s’arrêtent, et repartent dans le bon sens, en grinçant de plaisir. Le Vent Contraire se roule en brise, et va dormir dans le blé noir.');
+    await G.dire('aube','Il voulait juste souffler une fois vers le haut. Je le comprends, notez. Tout descend toujours.');
+    G.donne('croissant',2);
+   }}}
+ ],
+ liens:[['ecluse','meunerie',0],['ecluse','pigeonnier',.3],['meunerie','pigeonnier',.3],['meunerie','parapluies',0],['parapluies','four',0],['meunerie','ble',.3],['ble','four',.2],['ble','grange',.35],['ble','colline',.3],['grange','colline',.3],['colline','moulin',.3],['pigeonnier','colline',.35]]},
+
+{id:'foret',nom:'La Forêt des Lampes Éteintes',sous:'où les arbres portent des lampes',fond:['#0e1a16','#1a2a1e','#2a3a24'],deco:'foret',niv:'9–12',
+ depart:'racines',
+ intro:'Ici, chaque arbre porte une lampe à huile accrochée à une branche, depuis toujours. Ce soir, elles sont toutes éteintes, et la forêt ne sait plus où elle commence.',
+ noeuds:[
+  {id:'racines',nom:'Le ponton des racines',x:880,y:300,t:'quai',ev:async G=>{
+   if(!G.f.r3arr){G.f.r3arr=1;await G.dire('odile','Je n’aime pas cette forêt quand elle est éteinte. Normalement on la voit depuis le Moulin, toute illuminée, comme une ville. Vous voyez la petite fumée, là-bas ? Quelqu’un y vit encore.')}
+   await G.voyage()}},
+  {id:'loge',nom:'La loge de Tante Amadou',x:700,y:420,t:'pnj',ev:async G=>{
+   if(!G.f.amadou){G.f.amadou=1;
+    await G.dire('amadou','Vous êtes d’en bas ? Vous connaissez mon frère, alors. Le Père Mèche. Il allumait les réverbères de la Vieille Ville. Moi j’allume les arbres. On est une famille de mèches.');
+    await G.dire('amadou','Il y a trois nuits, le Cerf-Mèche est passé. Ses bois sont des mèches, à lui aussi : c’est lui qui portait la flamme d’arbre en arbre. Mais il a eu peur, je ne sais pas de quoi. Il a soufflé toutes les lampes, et il est allé se cacher dans la Grande Clairière.');
+    await G.dire('amadou','Sans lampes, les rêves se perdent dans la forêt. Ils tournent en rond entre les troncs. Rallumez les trois grands arbres, le Chêne, le Bouleau et le Saule, et le chemin de la Clairière s’éclairera.');
+    await G.dire('amadou','Prenez ma mèche d’amadou. Elle ne s’éteint jamais, même sous la pluie. Même sous un souffle de cerf.');
+    G.donne('meche',1);G.quete('lampes',0);
+   }else if(G.f.r3boss)await G.dire('amadou','La forêt brille. Le Cerf vient manger dans ma main, maintenant. Dites à mon frère que sa sœur va bien, et qu’elle a encore les plus belles flammes.');
+   else{const n=(G.f.chene?1:0)+(G.f.bouleau?1:0)+(G.f.saule?1:0);await G.dire('amadou',n<3?'Encore '+(3-n)+' arbre'+(3-n>1?'s':'')+' à rallumer. Le Chêne est au nord, le Bouleau à l’ouest, le Saule au bord de l’eau.':'Les trois arbres brillent ! Le chemin de la Clairière est ouvert. Allez-y doucement : un cerf qui a peur, ça charge.')}
+  }},
+  {id:'chene',nom:'Le Chêne-Lanterne',x:560,y:110,t:'combat',ev:async G=>{
+   if(G.f.chene)return G.narre('Le Chêne-Lanterne brille, ses lampes en grappes comme des glands d’or.');
+   await G.narre('Le plus vieux chêne de la forêt. Sa grande lampe pend à une branche basse, éteinte. Autour du tronc, deux Ombres sauvages montent la garde : elles aiment le noir, ici, elles l’ont tout à elles.');
+   if(await G.combat(['ombreS','ombreS'])){G.f.chene=1;await G.narre('Tu tends la mèche d’amadou. La lampe s’allume, puis toutes les lampes du chêne, en cascade, et l’ombre des Ombres sauvages devient presque gentille.');G.lampe()}
+  }},
+  {id:'bouleau',nom:'Le Bouleau-Bougie',x:200,y:240,t:'mystere',ev:async G=>{
+   if(G.f.bouleau)return G.narre('Le Bouleau-Bougie brille dans l’ordre : blanche, jaune, rouge.');
+   await G.narre('Un bouleau blanc, avec trois bougies plantées dans l’écorce : une rouge, une jaune, une blanche. Gravé dans le bois : « Allume-moi comme se lève le jour. »');
+   const ordres=[['rouge','jaune','blanche'],['blanche','jaune','rouge'],['jaune','blanche','rouge']];
+   const c=await G.choix('Dans quel ordre allumes-tu les bougies ?',ordres.map(o=>o.join(', puis ')));
+   if(c===1){G.f.bouleau=1;await G.narre('D’abord le blanc de l’aube, puis le jaune du matin, puis le rouge du plein jour quand il fait chaud. Les trois bougies s’allument d’un coup, et l’arbre entier se met à briller comme une bougie d’anniversaire.');G.xp(30);G.lampe()}
+   else{await G.narre('La bougie s’allume… et s’éteint aussitôt, avec un petit « pfff » vexé. Ce n’est pas l’ordre du jour qui se lève.');await G.dire('iris','Le jour, il commence tout pâle, non ? Puis il devient jaune. Le rouge, c’est quand il fait très chaud, à midi. Enfin, dans mes dessins.')}
+  }},
+  {id:'saule',nom:'Le Saule-Veilleuse',x:420,y:540,t:'combat',ev:async G=>{
+   if(G.f.saule)return G.narre('Le Saule-Veilleuse trempe ses lampes dans l’eau, et l’eau brille aussi.');
+   await G.narre('Le Saule-Veilleuse pleure ses branches dans la Lente. Ses lampes sont éteintes, et autour, un nuage de Lucioles brandit de minuscules pancartes : « EN GRÈVE ».');
+   const c=await G.choix('Que fais-tu ?',['Les écouter d’abord','Allumer quand même']);
+   if(c===0){await G.narre('Tu t’assois. Les Lucioles expliquent : elles éclairent la forêt depuis toujours, et personne ne leur dit jamais merci. On remercie les lampes, jamais les lucioles.');
+    await G.narre('Tu dis merci. Iris dit merci. Écrou fait un ronron de remerciement. Minute sonne un petit merci. La moitié des Lucioles rallume aussitôt. L’autre moitié veut un merci un peu plus… sonore.');
+    if(await G.combat(['luciolesG'])){G.f.saule=1;await G.narre('Tout le nuage rallume. Le Saule aussi.');G.lampe()}}
+   else if(await G.combat(['luciolesG','luciolesG','hibou'])){G.f.saule=1;await G.narre('Les Lucioles rallument en boudant un peu. Le Saule s’illumine. Tu dis merci quand même. Elles font semblant de ne pas avoir entendu, et brillent un peu plus fort.');G.lampe()}
+  }},
+  {id:'hiboux',nom:'Le Parlement des hiboux',x:300,y:380,t:'mystere',ev:async G=>{
+   if(G.fini())return G.narre('Les hiboux te saluent d’un clignement collectif. « Toi, on sait qui tu es. »');
+   await G.narre('Sur les branches, une assemblée de hiboux, comme le Parlement des Toits en ville, mais en plumes. Le président se penche : « Qui ? »');
+   const c=await G.choix('« Qui ? » répète tout le Parlement.',['« {nom}, de Brumeuil. »','« Personne. »','« Et vous, qui êtes-vous ? »']);
+   if(c===2){await G.narre('Silence. Personne n’avait jamais posé la question au Parlement. Les hiboux se regardent. Puis ils répondent tous en même temps, chacun son nom, pendant une bonne heure. Ils ont l’air ravis.');G.xp(40);G.donne('miel',1);G.donne('the',2);G.finir()}
+   else if(c===0){await G.narre('« {nom}, de Brumeuil », note le secrétaire du Parlement. « Bien. Nous le savons maintenant. » Il te tend un thé, par politesse.');G.donne('the',1);G.xp(10);G.finir()}
+   else{await G.narre('« Personne ? Personne… Personne ! » Les hiboux s’énervent : ils détestent qu’on se moque d’eux. Deux d’entre eux descendent de leur branche.');if(await G.combat(['hibou','hibou'])){G.finir();G.donne('the',1)}}
+  }},
+  {id:'braises',nom:'La clairière des braises',x:600,y:260,t:'camp',ev:async G=>{await G.camp()}},
+  {id:'roulotte',nom:'La roulotte du Vendeur de Boutons',x:760,y:560,t:'boutique',ev:async G=>{
+   if(!G.f.boutons){G.f.boutons=1;await G.dire('boutons','Tiens, ce chat. Il m’a volé un bouton de nacre, à la ville, il y a des semaines. Il le rapporte ? Non ? Il le garde. Bon. Je vous fais un prix quand même.');
+    if(G.a('bouton')){const c=await G.choix('Rendre le bouton de nacre ?',['Le rendre','Le garder (Écrou y tient)']);if(c===0){G.retire('bouton',1);G.luc(60);await G.dire('boutons','Oh ! Merci. Tenez, pour la peine. Et pour le chat… une caresse, s’il veut bien.');await G.narre('Écrou ne veut pas bien. Puis si, un peu.')}else await G.narre('Écrou pose une patte sur le bouton, très digne. Le Vendeur rit.')}}
+   await G.boutique('boutons',['pain','the','plume','croissant','bocal','miel','cape','manteau','meule','braise']);
+  }},
+  {id:'souche',nom:'La souche creuse',x:130,y:470,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('Une pousse verte sort de la souche. Elle a l’air contente.');
+   await G.narre('Une souche creuse, d’où sortent des racines qui se tordent. La plus grosse serre quelque chose : un rêve, coincé, qui bat des ailes.');
+   if(await G.combat(['racine','ombreS'])){G.finir();await G.narre('Le rêve s’échappe et monte, vers l’amont. Dans la souche, une petite cape tissée de brume, oubliée là par on ne sait qui.');G.donne('cape',1,'equip')}
+  }},
+  {id:'clairiere',nom:'La Grande Clairière',x:150,y:90,t:'boss',
+   requis:G=>G.f.chene&&G.f.bouleau&&G.f.saule,msg:'La Grande Clairière est trop noire pour qu’on en trouve le chemin. Rallume d’abord les trois grands arbres.',
+   ev:async G=>{
+   if(G.fini())return G.narre('La Grande Clairière brille comme une salle de bal. Le Cerf-Mèche y broute, ses bois allumés.');
+   await G.narre('Au milieu de la Grande Clairière, dans le noir complet, deux yeux brillent. Puis on distingue les bois : immenses, ramifiés, et au bout de chaque andouiller, une mèche éteinte qui fume encore.');
+   await G.dire('iris','Il tremble. C’est lui qui a peur. Un cœur de Peur, {nom}. C’est ta lanterne qu’il lui faut.');
+   if(await G.combat(['cerf'])){G.finir();G.f.r3boss=1;G.quete('lampes',1);G.quete('lente',4);
+    await G.dire('amadou','Il avait peur du noir, ce grand bêta. Il a soufflé les lampes pour ne plus voir qu’il faisait noir. C’est très logique, si on y pense, et très bête.');
+    await G.narre('Les rêves perdus entre les arbres trouvent enfin le chemin. Ils remontent la Lente en file, comme des lampions.');
+    G.donne('braise',1,'equip');
+   }}}
+ ],
+ liens:[['racines','loge',0],['racines','braises',.2],['loge','braises',.2],['loge','roulotte',0],['braises','chene',.3],['loge','saule',.3],['roulotte','saule',.25],['braises','hiboux',.3],['saule','hiboux',.3],['hiboux','bouleau',.3],['hiboux','souche',.3],['saule','souche',.35],['chene','clairiere',.35],['bouleau','clairiere',.35]]},
+
+{id:'gorges',nom:'Les Gorges de l’Écho',sous:'où les mots reviennent',fond:['#1a1a2a','#2a2a3e','#4a4a5a'],deco:'gorges',niv:'12–15',
+ depart:'gue',
+ intro:'La Lente s’enfonce entre deux falaises. Ici, tout ce qu’on dit revient, un peu plus tard, un peu plus triste.',
+ noeuds:[
+  {id:'gue',nom:'Le dernier gué',x:880,y:520,t:'quai',ev:async G=>{
+   if(!G.f.r4arr){G.f.r4arr=1;await G.dire('odile','Les Gorges. Parlez bas, ici. Ou plutôt : dites des choses que vous voulez bien entendre deux fois.');await G.narre('« … deux fois », répète la falaise. « … fois », ajoute une autre, plus loin.')}
+   await G.voyage()}},
+  {id:'village',nom:'Le Village des Dormeurs Debout',x:680,y:360,t:'pnj',ev:async G=>{
+   if(!G.f.somnole){G.f.somnole=1;
+    await G.narre('Un village accroché à la falaise. Les habitants marchent, travaillent, se saluent… les yeux fermés, en pyjama. Ils dorment debout. Ils ont l’air parfaitement heureux.');
+    await G.dire('somnole','Bienvenue, bienvenue. Ne nous réveillez pas, surtout. Ici, on dort debout : c’est plus pratique pour faire les choses en même temps.');
+    await G.dire('somnole','Les rêves ? Ils passaient sous nos fenêtres, chaque nuit, et on en profitait un peu, au passage. Plus maintenant. L’Écho Aîné les retient au fond des gorges. Il les répète, encore et encore, jusqu’à ce qu’ils soient tout usés.');
+    await G.dire('somnole','On ne peut l’apaiser qu’avec des mots neufs. Tout ce qu’il entend deux fois de suite, il le répète et le renvoie. Changez de manière à chaque fois. Ne lui dites jamais deux fois la même chose de suite.');
+    await G.dire('somnole','Et… si vous voyez un monsieur en pyjama rayé qui ne vient pas d’ici, il s’appelle Jules. Il arrive chaque nuit en dormant, depuis Brumeuil, et repart au matin. Mais cette nuit, il s’est perdu dans le nid des brumes.');
+    G.quete('aine',0);G.quete('jules',0);
+   }else if(G.f.r4boss)await G.dire('somnole','Les rêves passent de nouveau. J’en ai attrapé un, cette nuit : je faisais du vélo en dormant debout. C’était très réaliste.');
+   else await G.dire('somnole',G.pick(['L’Écho Aîné est tout au fond, à l’ouest, après le pont de corde.','Les Pierres qui roulent n’amassent pas mousse. C’est ce qui les met en colère.','Vous voulez dormir debout ? On donne des cours.']));
+  }},
+  {id:'auberge',nom:'L’auberge du Lit Debout',x:780,y:180,t:'camp',ev:async G=>{
+   if(!G.f.aubergeVu){G.f.aubergeVu=1;await G.narre('Les lits de l’auberge sont accrochés au mur, à la verticale. On s’y attache avec une ceinture. Étonnamment, on y dort très bien.')}
+   await G.camp()}},
+  {id:'drapier',nom:'Le drapier somnambule',x:560,y:520,t:'boutique',ev:async G=>{
+   if(!G.f.drapier){G.f.drapier=1;await G.narre('Le drapier dort debout derrière son comptoir. Il te vend ce que tu veux en ronflant poliment, et il rend toujours la monnaie juste.')}
+   await G.boutique(null,['pain','the','plume','croissant','bocal','miel','manteau','drap','braise','cloche']);
+  }},
+  {id:'pont',nom:'Le pont de corde',x:420,y:330,t:'mystere',ev:async G=>{
+   if(G.fini())return G.narre('Le pont de corde se balance. Tu le traverses sans regarder en bas.');
+   await G.narre('Un pont de corde au-dessus du vide. En bas, la Lente n’est plus qu’un fil d’argent. Le vent fait balancer les planches, et l’écho fait balancer le vent.');
+   const r=G.test('viv',15);
+   if(r.ok)await G.narre(r.nom+' traverse en trois bonds, attache une deuxième corde de l’autre côté, et tout le monde passe en se tenant. Au milieu du pont, accroché à une planche : un sac oublié.');
+   else{await G.narre('Le pont tangue, tout le monde s’agrippe, et on traverse à quatre pattes en tremblant. Au milieu, accroché à une planche : un sac oublié.');G.blesse(20)}
+   G.donne('miel',1);G.donne('plume',1);G.luc(40);G.finir();G.xp(40);
+  }},
+  {id:'grotte',nom:'La grotte aux échos',x:300,y:130,t:'mystere',ev:async G=>{
+   if(G.fini())return G.narre('Dans la grotte, les échos s’essaient à de nouvelles phrases. Ils font des progrès.');
+   await G.narre('Une grotte pleine d’échos. Ils répètent tous la même phrase, en boucle : « Il fait froid, il fait froid, il fait froid. » Si on leur dit quelque chose de neuf, peut-être…');
+   const dits=[];const ph=['Il fait froid','Il fera chaud demain','La Porte est ouverte','Il fait froid, il fait froid','Le pain de Marcel est encore tiède'];
+   let ok=0;
+   for(let i=0;i<3;i++){const c=await G.choix('Que leur dis-tu ? ('+(i+1)+'/3)',ph.filter(p=>!dits.includes(p)));const p=ph.filter(p=>!dits.includes(p))[c];dits.push(p);
+    if(/froid/.test(p)){await G.narre('« … froid, froid, froid », répètent les échos, ravis. Ils connaissent déjà.');}
+    else{ok++;await G.narre('« '+p+' »… Les échos hésitent. Puis l’un d’eux répète, tout étonné : « '+p+' ». Les autres essaient aussi.')}}
+   if(ok>=3){await G.narre('La grotte résonne de phrases neuves. Au fond, quelque chose brille : une clochette fondue dans le même bronze que la cloche du La.');G.donne('cloche',1,'equip');G.xp(50)}
+   else if(ok>=2){await G.narre('Les échos ont appris deux phrases. C’est déjà beaucoup pour un écho. Ils te donnent ce qu’ils ont : de l’écho en bocal. Ça ressemble à des lucioles.');G.donne('bocal',2);G.xp(30)}
+   else{await G.narre('Les échos n’apprennent rien de neuf. Mais deux d’entre eux sortent de la grotte, vexés de ne rien comprendre.');await G.combat(['echo','echo'])}
+   G.finir();
+  }},
+  {id:'corniche',nom:'La corniche',x:520,y:200,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('Sur la corniche, deux pierres moussues font la sieste.');
+   await G.narre('Le chemin longe la falaise. Au-dessus, des pierres commencent à rouler, l’air furieux.');
+   if(await G.combat(['pierre','pierre'])){G.finir();G.donne('croissant',2);G.luc(30)}
+  }},
+  {id:'nidBrumes',nom:'Le nid des brumes',x:160,y:470,t:'combat',ev:async G=>{
+   if(G.f.jules)return G.narre('Le nid des brumes est presque vide. Les dernières brumes jouent à cache-cache.');
+   await G.narre('Un creux de la falaise, plein de petites brumes égarées, enroulées les unes sur les autres. Au milieu, un monsieur en pyjama rayé dort debout, perdu, avec une brume autour du cou comme une écharpe.');
+   if(await G.combat(['brumeO','brumeO','echo'])){G.f.jules=1;G.quete('jules',1);
+    await G.dire('jules','Hmm ? Où suis-je ? Ah. Ce n’est pas ma chambre. Ce n’est pas non plus le village. C’est… dites-moi, ce n’est pas Brumeuil, ici ?');
+    await G.dire('jules','Je marche en dormant depuis quarante ans. Je viens ici chaque nuit, je repars au matin. Je ne sais pas comment. Mais cette nuit, j’ai suivi une brume qui pleurait.');
+    await G.narre('La petite brume enroulée autour de son cou n’a pas envie de le quitter. Puis elle te regarde, et saute dans un bocal vide que tu tends.');
+    G.donne('brume',1);G.quete('brume',0);
+    await G.dire('jules','Ramenez-la au Faubourg, voulez-vous ? Moi, je retourne au village. Je dormirai dans un lit debout, pour changer.');
+   }}},
+  {id:'aine',nom:'La chambre de l’Écho Aîné',x:120,y:200,t:'boss',
+   requis:G=>G.f.somnole&&G.n('pont'),msg:'Le chemin passe par le pont de corde. Et les Dormeurs Debout savent peut-être comment parler à l’Écho Aîné.',
+   ev:async G=>{
+   if(G.fini())return G.narre('La chambre de l’Écho Aîné résonne de phrases neuves. Il essaie d’inventer un poème. C’est un peu long.');
+   await G.narre('Une salle immense, creusée dans la roche. Les rêves s’y entassent jusqu’au plafond, usés à force d’avoir été répétés. Au milieu, une forme grise, haute comme la falaise, faite de voix. Elle dit : « … Lente… Lente… Lente… »');
+   await G.dire('minute','Souvenez-vous : jamais deux fois la même approche de suite, sinon il nous la renvoie. Lumière, Récit, Chant, Câlin : on alterne.');
+   if(await G.combat(['aine'])){G.finir();G.f.r4boss=1;G.quete('aine',1);G.quete('lente',5);
+    await G.narre('Les rêves usés se défroissent un à un et reprennent leurs couleurs. Ils filent vers l’amont, vers la Source, qu’on voit maintenant briller au bout des gorges.');
+    await G.dire('odile','La Source. Je ne l’avais jamais vue. Mon arrière-grand-mère disait qu’on y trouve quelqu’un qui ne dort jamais.');
+   }}}
+ ],
+ liens:[['gue','village',0],['gue','auberge',.2],['village','auberge',.2],['village','drapier',0],['village','pont',.3],['drapier','pont',.3],['auberge','corniche',.35],['pont','corniche',.3],['corniche','grotte',.3],['pont','nidBrumes',.35],['grotte','aine',.3],['pont','aine',.35],['nidBrumes','aine',.3]]},
+
+{id:'source',nom:'La Source',sous:'là où les rêves sont lavés',fond:['#10182e','#1a2a4a','#3a5a7a'],deco:'source',niv:'15+',
+ depart:'lac',
+ intro:'Un lac rond comme un œil, au fond d’un cirque de montagnes. Au centre, un lavoir de pierre. Et sur la rive d’en face, un lit. Un lit immense.',
+ noeuds:[
+  {id:'lac',nom:'La rive du Lac des Songes-Neufs',x:820,y:520,t:'quai',ev:async G=>{
+   if(!G.f.r5arr){G.f.r5arr=1;await G.dire('odile','Je vous attends ici. Je ne pourrai pas aller plus loin : la Patiente n’a jamais dépassé ce lac, et elle a bien raison. Allez. Et revenez, surtout.')}
+   await G.voyage()}},
+  {id:'lavoir',nom:'Le lavoir des rêves',x:560,y:380,t:'pnj',ev:async G=>{
+   if(!G.f.lavandiere){G.f.lavandiere=1;
+    await G.dire('lavandiere','Enfin quelqu’un. Je lave les rêves de Brumeuil depuis que Brumeuil existe. On les trempe, on les frotte, on les rince dans l’eau de la Source, et ils deviennent ce duvet que la Lente vous redescend.');
+    await G.dire('lavandiere','Mais regardez : je n’ai plus rien à laver. Les rêves arrivent, et ils montent tout droit chez lui. Le Grand Éveillé. Il veille la Source depuis mille ans. Il n’a jamais dormi. Il n’a jamais rêvé.');
+    await G.dire('lavandiere','Depuis que votre ville rêve deux fois plus, il en voit passer tellement… Il s’est mis à les garder. Il les essaie, un par un. Il voudrait en trouver un qui marche pour lui. Aucun ne marche : ce sont les rêves des autres.');
+    await G.dire('lavandiere','Ne lui en voulez pas. Mais il faut qu’il dorme. Sinon, il n’y aura plus jamais de duvet.');
+    G.quete('geant',0);
+   }else await G.dire('lavandiere',G.pick(['Le lit est en haut de l’escalier. Montez doucement.','Il a été seul mille ans, puis triste, puis il a eu peur de ne jamais dormir. C’est dans cet ordre-là que ça se défait, je crois.','Les Insomnies tombent de son lit comme des miettes. Il faut les bercer.']));
+  }},
+  {id:'tas',nom:'La montagne de rêves',x:340,y:470,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('Les rêves de la montagne attendent leur tour au lavoir, sagement, en rang.');
+   await G.narre('Une montagne de rêves entassés, si haute qu’elle cache les étoiles. Tu en reconnais certains : un ciel de Paris, une vague de pendules, des bulles jusqu’à la lune, une dernière rame de métro. Ceux du haut tombent et roulent, tout bousculés.');
+   if(await G.combat(['reveB','reveB','reveB'])){G.finir();await G.narre('Les rêves se remettent en rang vers le lavoir. L’un d’eux, en passant, laisse tomber un miel de minuit et deux croissants. Des rêves de boulangerie, sûrement.');G.donne('miel',1);G.donne('croissant',2)}
+  }},
+  {id:'feu',nom:'Le dernier feu',x:700,y:200,t:'camp',ev:async G=>{await G.camp()}},
+  {id:'escalier',nom:'L’escalier du Géant',x:380,y:220,t:'combat',ev:async G=>{
+   if(G.fini())return G.narre('L’escalier est calme. Une Insomnie ronfle sur une marche.');
+   await G.narre('Des marches taillées pour quelqu’un de très grand. Sur chaque marche, des Insomnies, tombées du lit du Géant, rouges et nerveuses, qui comptent les moutons à l’envers.');
+   if(await G.combat(['insomnie','insomnie','reveB'])){G.finir();G.luc(80)}
+  }},
+  {id:'lit',nom:'Le lit du Grand Éveillé',x:150,y:110,t:'boss',
+   requis:G=>G.f.lavandiere&&G.n('escalier'),msg:'L’escalier est encombré d’Insomnies. Et la Lavandière, au lavoir, a sûrement des choses à te dire avant.',
+   ev:async G=>{
+   if(G.f.fin)return G.narre('Le Grand Éveillé dort. Il sourit. De temps en temps, il dit un mot dans son sommeil, et un rêve neuf s’envole vers la Lente.');
+   await G.narre('Un lit grand comme une place de village. Assis dedans, les couvertures jusqu’à la taille, un géant aux yeux grands ouverts. Il tient un rêve entre deux doigts, le regarde, soupire, et le pose sur la pile des autres.');
+   await G.dire('geant','Encore un rêve qui n’est pas le mien. Ils ont tous l’air si bien, vos rêves. Je les essaie. Rien. Mille ans que je veille la Source. Pas une fois je n’ai fermé les yeux.');
+   await G.dire('geant','Vous venez me les reprendre ? Alors faites-moi dormir. Personne n’y est jamais arrivé.');
+   await G.dire('iris','Il est seul, d’abord. Ensuite il sera triste. Et à la fin il aura peur. Comme moi, la première nuit aux Prés-Bas. On fera dans l’ordre.');
+   if(await G.combat(['geant'],{final:1})){G.f.fin=1;G.quete('geant',1);G.quete('lente',6);await G.finale()}
+  }}
+ ],
+ liens:[['lac','lavoir',0],['lac','feu',.2],['lavoir','feu',.2],['lavoir','tas',.3],['lavoir','escalier',.35],['feu','escalier',.35],['tas','escalier',.3],['escalier','lit',0]]}
+];
+
+// ---------- les quêtes ----------
+const QUETES={
+ lente:{t:'La Remontée de la Lente',principale:1,etapes:['Faire le tour des Prés-Bas, puis rejoindre Odile au ponton.','Remonter jusqu’aux Roselières et trouver ce qui retient les rêves.','Gagner le Moulin à Rebours.','Traverser la Forêt des Lampes Éteintes.','Franchir les Gorges de l’Écho.','Atteindre la Source.','Redescendre la Lente.']},
+ secrets:{t:'Les trois secrets',etapes:['Rapporter trois secrets de roseau au cercle des murmures.','Les roseaux ont retrouvé leurs secrets.']},
+ vent:{t:'Le Vent Contraire',etapes:['Monter au Moulin et apaiser le Vent Contraire.','Le Moulin tourne à l’endroit.']},
+ lampes:{t:'Les lampes de la forêt',etapes:['Rallumer le Chêne, le Bouleau et le Saule, puis trouver le Cerf-Mèche.','La forêt brille de nouveau.']},
+ aine:{t:'Des mots neufs',etapes:['Apaiser l’Écho Aîné, sans jamais lui dire deux fois la même chose de suite.','L’Écho Aîné a dit sa première phrase.']},
+ jules:{t:'Le somnambule',etapes:['Retrouver Monsieur Jules dans le nid des brumes.','Monsieur Jules dort debout au village.']},
+ brume:{t:'La brume orpheline',etapes:['Ramener la petite brume au Faubourg des Tisserandes.','La brume est rentrée au Faubourg.']},
+ geant:{t:'Le Grand Éveillé',etapes:['Faire dormir le Grand Éveillé.','Il dort.']}
+};
+
+// ---------- conversations au coin du feu ----------
+// [condition, [qui, texte]...] : une seule fois chacune, dans l’ordre
+const VEILLEES=[
+ [G=>G.eq('iris')&&!G.eq('ecrou'),[['iris','Tu sais, là d’où je viens, il y avait une clé pour chaque chose. Même pour la boîte à biscuits. Ici, la boîte à biscuits est ouverte. Je n’arrive pas à décider si c’est merveilleux ou terrifiant.'],['toi','Les deux, je crois. Comme beaucoup de choses à Brumeuil.']]],
+ [G=>G.eq('iris')&&!G.eq('ecrou'),[['iris','Le Gardien dit qu’un gardien ne garde rien. Qu’il laisse passer. Je ne comprends pas encore. Toi, tu comprends ?'],['toi','Il garde le passage, je crois. Pas ce qui passe.'],['iris','… Je vais l’écrire dans mon carnet. Je comprendrai plus tard.']]],
+ [G=>G.eq('ecrou'),[['iris','Écrou, pourquoi tu as suivi ce bouton jusqu’ici ?'],['ecrou','…'],['iris','Il dit qu’un bouton seul, c’est triste. Il voulait le ramener à sa veste. Mais il ne sait pas à qui est la veste.'],['toi','Tu comprends ce qu’il dit ?'],['iris','Non. Mais c’est sûrement ça.']]],
+ [G=>G.eq('ecrou'),[['odile','Vous savez pourquoi on dit « prendre la Ligne Lente », en ville ? Pour quelqu’un qui arrive en retard mais au bon moment. Eh bien la Lente, la vraie, c’est pareil. Elle n’est jamais pressée. Et elle arrive toujours.']]],
+ [G=>G.eq('minute'),[['minute','Vous savez ce qui me fait peur ? Pas grand-chose. Mais une fois, j’ai eu peur de m’arrêter. Comme les horloges sauvages, cette nuit-là, figées en plein vol.'],['iris','Et alors ?'],['minute','Alors j’ai fait tic. Juste tic. Et après le tic, il y a eu un tac. C’est tout ce qu’il faut, en fait : le prochain tic.']]],
+ [G=>G.eq('minute'),[['iris','Minute, tu dors, toi ?'],['minute','Jamais. Une horloge qui dort, c’est une horloge en panne.'],['iris','Comme le Grand Éveillé, alors.'],['minute','Le quoi ?'],['odile','Une légende de mon arrière-grand-mère. Quelqu’un qui ne dort jamais, à la Source. On verra bien.']]],
+ [G=>G.eq('minute')&&G.f.r3boss,[['iris','Le Cerf avait peur du noir. Moi aussi, avant. Maintenant j’ai peur de tout ce qui est fermé.'],['toi','Et maintenant ?'],['iris','Maintenant je dors la fenêtre entrebâillée. Comme tout le monde ici. Et la peur, elle passe par la fente et elle s’en va.']]],
+ [G=>G.f.r4boss,[['minute','Je me demande ce qu’il y a, à la Source.'],['ecrou','…'],['iris','Écrou pense qu’il y a un lit. Il pense toujours qu’il y a un lit.'],['odile','Il n’a peut-être pas tort.']]],
+ [G=>G.f.r4boss,[['toi','Iris, quand tout ça sera fini, qu’est-ce que tu feras ?'],['iris','Je serai gardienne. Pas de la Porte, elle en a déjà un. D’autre chose. Je ne sais pas encore quoi. Quelque chose qui a besoin qu’on le laisse ouvert.']]]
+];
+</script>
+<script>
+// ============================================================
+//  LA REMONTÉE DE LA LENTE — le moteur
+// ============================================================
+const $=s=>document.querySelector(s);
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dormir=ms=>new Promise(r=>setTimeout(r,ms*(window.__vite||1)));
+const CLE='brumeuil.rpg';
+let J=null;           // la partie
+let MODE='titre';     // titre | carte | combat | voyage
+let OCC=false;        // un événement est en cours
+let TMP={};
+const FEM={iris:1,minute:1};
+
+// ---------- texte ----------
+function T(s){if(!J)return s;const f=J.genre==='f';return String(s).replace(/\{nom\}/g,J.nom).replace(/\{e\}/g,f?'e':'').replace(/\{r\}/g,TMP.r||'')}
+function nomDe(id){return id==='toi'?J.nom:PERSOS[id]?PERSOS[id].nom:(PNJ[id]&&PNJ[id].nom)||id}
+function fem(id){return id==='toi'?J.genre==='f':!!FEM[id]}
+
+// ---------- son ----------
+let AC=null,SON=localStorage.getItem('brumeuil.rpg.son')!=='non',MUS=null,MG=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=SON?1:0;MG.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function note(f,d=.6,v=.06,type='triangle',t0=0){const c=ac();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(MG);o.start(t);o.stop(t+d+.05)}
+const GAM=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784,880];
+function sfx(k){if(!SON)return;switch(k){
+ case 'clic':note(880,.12,.03,'sine');break;
+ case 'pas':note(220+Math.random()*40,.09,.025,'sine');break;
+ case 'coup':note(pick([523,587,659]),.35,.05);note(1046,.2,.02,'sine',.03);break;
+ case 'fort':[659,784,988].forEach((f,i)=>note(f,.4,.05,'triangle',i*.05));break;
+ case 'faible':note(220,.3,.04,'sine');break;
+ case 'aie':note(180,.25,.05,'sawtooth');note(150,.3,.03,'sine',.05);break;
+ case 'soin':[523,659,784,1046].forEach((f,i)=>note(f,.5,.035,'sine',i*.07));break;
+ case 'apaise':[784,988,1175,1568].forEach((f,i)=>note(f,.9,.04,'triangle',i*.09));break;
+ case 'niveau':[523,659,784,1046,1318].forEach((f,i)=>note(f,.7,.05,'triangle',i*.1));break;
+ case 'rencontre':note(330,.4,.05,'triangle');note(311,.5,.05,'triangle',.18);break;
+ case 'objet':note(1318,.3,.03,'sine');note(1760,.4,.025,'sine',.08);break;
+ case 'dort':[392,330,262].forEach((f,i)=>note(f,.6,.04,'sine',i*.18));break;
+}}
+// petite musique : arpèges lents, plus vifs en veillée
+let musT=0,musI=0;
+function musique(){if(!SON||!AC||document.hidden)return;const now=performance.now();const vit=MODE==='combat'?330:MODE==='voyage'?520:760;if(now-musT<vit)return;musT=now;
+ const base=MODE==='combat'?[0,2,4,2,5,4,2,1]:[0,4,2,5,4,7,5,2];const r=J?J.reg:0;const tr=[0,2,-3,0,-5,3][r]||0;
+ const g=base[musI++%base.length];const f=GAM[(g+10)%10]*Math.pow(2,tr/12)*(MODE==='combat'?.5:.5);note(f,MODE==='combat'?.5:1.6,MODE==='combat'?.022:.018,'sine');if(musI%4===0)note(f/2,2.2,.016,'sine')}
+function majSon(){$('#bSon').setAttribute('aria-pressed',SON);$('#bSon').textContent=SON?'Son':'Muet';if(MG)MG.gain.value=SON?1:0;localStorage.setItem('brumeuil.rpg.son',SON?'oui':'non')}
+
+// ---------- la partie ----------
+function sauver(){if(!J)return;try{J.tJeu=(J.tJeu||0)+(Date.now()-(J._t||Date.now()));J._t=Date.now();localStorage.setItem(CLE,JSON.stringify(J))}catch(e){}}
+function charger(){try{const s=JSON.parse(localStorage.getItem(CLE));if(s&&s.v===1)return s}catch(e){}return null}
+function membre(id,niv=1){const m={id,niv,xp:0,eq:{tenue:null,fetiche:null}};const s=stats(m);m.cour=s.cour;m.flam=s.flam;return m}
+function nouvelle(nom,genre){J={v:1,nom,genre,reg:0,noeud:'chemin',regMax:0,equipe:[membre('toi')],sac:{},equip:{},luc:15,f:{},faits:{},vus:{},quetes:{},carnet:{},veil:{},tutos:{},camp:{reg:0,noeud:'camp'},apaises:0,tJeu:0,_t:Date.now()};
+ vu(0,'chemin');J.f.arr_presbas=1}
+function R(){return REGIONS[J.reg]}
+function noeud(id,reg){return (reg==null?R():REGIONS[reg]).noeuds.find(n=>n.id===id)}
+function vu(reg,id){(J.vus[REGIONS[reg].id]=J.vus[REGIONS[reg].id]||{})[id]=1}
+function estVu(id){return !!(J.vus[R().id]||{})[id]}
+function voisins(id){const r=[];for(const [a,b,d] of R().liens){if(a===id)r.push([b,d]);if(b===id)r.push([a,d])}return r}
+function visible(id){if(estVu(id))return true;return voisins(id).some(([v])=>estVu(v))}
+function stats(m){const P=PERSOS[m.id],s={};for(const k in P.base)s[k]=P.base[k]+P.crois[k]*(m.niv-1);
+ for(const sl of ['tenue','fetiche']){const e=m.eq&&m.eq[sl];if(e&&EQUIP[e])for(const k in EQUIP[e].b)s[k]+=EQUIP[e].b[k]}
+ for(const k in s)s[k]=Math.round(s[k]);return s}
+function besoin(n){return Math.round(8*Math.pow(n,1.6))}
+function gestesDe(m){return PERSOS[m.id].gestes.filter(([n])=>m.niv>=n).map(([,g])=>g)}
+function eveilles(){return J.equipe.filter(m=>m.cour>0)}
+
+// ---------- canvas ----------
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function taille(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);decoCache=null}
+addEventListener('resize',taille);
+// repère virtuel de la carte : 1000 × 600
+let PAN=0;
+function vue(){const top=8,bas=MODE==='carte'?62:0;let s=Math.min(W/1000,(H-top-bas)/600);
+ if(W<700&&MODE==='carte'){s=Math.min((H-top-bas)/600,W/1000*2.3);const cxp=pos?pos.x:500;const ox=clamp(W/2-cxp*s+PAN,W-1000*s,0);return {s,ox,oy:top+(H-top-bas-600*s)/2}}
+ return {s,ox:(W-1000*s)/2,oy:top+(H-top-bas-600*s)/2}}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(MODE==='carte'&&W<700)drag={x:e.clientX,p:PAN,m:false}});
+addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.m=true;if(drag.m)PAN=drag.p+dx}});
+addEventListener('pointerup',()=>{setTimeout(()=>{drag=null},0)});
+function graine(n){let s=n*9301+49297;return()=>(s=(s*9301+49297)%233280)/233280}
+
+// ----- décor des régions -----
+const RIV={presbas:[[-20,585],[200,560],[420,592],[640,570],[860,590],[1020,575]],roselieres:[[-20,590],[220,575],[480,598],[700,585],[900,560],[1020,540]],
+ moulin:[[1020,610],[930,560],[905,430],[940,280],[920,120],[960,-20]],foret:[[1020,600],[950,470],[925,330],[960,180],[940,-20]],
+ gorges:[[1020,560],[860,580],[640,600],[400,575],[200,595],[-20,580]],source:[[1020,620],[900,560],[820,540]]};
+let decoCache=null,decoReg=-1;
+function chemin(c,pts){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;c.quadraticCurveTo(pts[i][0],pts[i][1],mx,my)}const l=pts[pts.length-1];c.lineTo(l[0],l[1])}
+function loinDesNoeuds(x,y,d=55){return R().noeuds.every(n=>Math.hypot(n.x-x,n.y-y)>d)}
+function decoFixe(){// dessiné une fois par région dans un canvas hors écran (repère 1000 × 600)
+ const c=document.createElement('canvas');c.width=1000*1.5;c.height=600*1.5;const g=c.getContext('2d');g.scale(1.5,1.5);
+ const Rg=R(),F=Rg.fond,rn=graine(J.reg+7);
+ const gr=g.createLinearGradient(0,0,0,600);gr.addColorStop(0,F[0]);gr.addColorStop(.55,F[1]);gr.addColorStop(1,F[2]);g.fillStyle=gr;g.fillRect(0,0,1000,600);
+ // grain de papier
+ for(let i=0;i<900;i++){g.fillStyle=`rgba(255,240,210,${rn()*.035})`;g.fillRect(rn()*1000,rn()*600,rnd(1,3),1)}
+ const d=Rg.deco;
+ if(d==='presbas'){// la colline et la Porte
+  g.fillStyle='#1c2c3c';g.beginPath();g.moveTo(250,600);g.quadraticCurveTo(470,-10,700,600);g.fill();
+  g.fillStyle='#8a8070';g.save();g.translate(470,38);g.fillRect(-14,0,6,26);g.fillRect(8,0,6,26);g.beginPath();g.arc(0,2,14,Math.PI,0);g.lineWidth=6;g.strokeStyle='#8a8070';g.stroke();g.restore();
+  for(let i=0;i<26;i++){const x=rn()*1000,y=120+rn()*420;if(!loinDesNoeuds(x,y,48))continue;const w=18+rn()*16,h=14+rn()*12;g.fillStyle=rn()<.5?'#2a3448':'#33304a';g.fillRect(x-w/2,y-h,w,h);g.beginPath();g.moveTo(x-w/2-3,y-h);g.lineTo(x,y-h-12);g.lineTo(x+w/2+3,y-h);g.fill();g.fillStyle='#ffd27a';if(rn()<.7)g.fillRect(x-3,y-h+4,5,5)}
+ }
+ if(d==='roseaux'){for(let i=0;i<14;i++){const x=rn()*1000,y=100+rn()*450;g.fillStyle='rgba(40,80,90,.5)';g.beginPath();g.ellipse(x,y,40+rn()*70,12+rn()*18,0,0,7);g.fill()}}
+ if(d==='moulin'){g.fillStyle='#2e2c3a';g.beginPath();g.moveTo(0,260);g.quadraticCurveTo(160,40,420,230);g.quadraticCurveTo(600,330,1000,250);g.lineTo(1000,600);g.lineTo(0,600);g.fill();
+  for(let i=0;i<320;i++){const x=rn()*1000,y=260+rn()*330;if(!loinDesNoeuds(x,y,36))continue;g.strokeStyle=`rgba(${120+rn()*40},${100+rn()*30},70,.35)`;g.beginPath();g.moveTo(x,y);g.lineTo(x+rnd(-3,3),y-8-rn()*8);g.stroke()}}
+ if(d==='foret'){for(let i=0;i<70;i++){const x=rn()*1000,y=40+rn()*540;if(!loinDesNoeuds(x,y,50))continue;const h=40+rn()*50;g.fillStyle=`rgba(${14+rn()*14},${30+rn()*20},${22+rn()*14},.95)`;g.beginPath();g.moveTo(x,y-h);g.lineTo(x-h*.35,y);g.lineTo(x+h*.35,y);g.fill();g.fillStyle='#2a1e14';g.fillRect(x-2,y,4,6)}}
+ if(d==='gorges'){g.fillStyle='#14141f';g.beginPath();g.moveTo(0,0);g.lineTo(380,0);g.lineTo(330,90);g.lineTo(240,60);g.lineTo(60,150);g.lineTo(0,140);g.fill();
+  g.beginPath();g.moveTo(1000,0);g.lineTo(600,0);g.lineTo(660,80);g.lineTo(840,100);g.lineTo(1000,60);g.fill();
+  for(let i=0;i<40;i++){const x=rn()*1000,y=rn()*600;if(!loinDesNoeuds(x,y,50))continue;g.fillStyle=`rgba(90,90,110,${.15+rn()*.2})`;g.beginPath();g.moveTo(x,y);g.lineTo(x+20+rn()*30,y-10);g.lineTo(x+40+rn()*40,y+6);g.fill()}}
+ if(d==='source'){g.fillStyle='#16203a';g.beginPath();g.moveTo(0,330);g.lineTo(120,120);g.lineTo(220,240);g.lineTo(340,40);g.lineTo(480,210);g.lineTo(620,60);g.lineTo(760,230);g.lineTo(880,90);g.lineTo(1000,280);g.lineTo(1000,600);g.lineTo(0,600);g.fill();
+  g.fillStyle='#e8eef8';[[340,40],[620,60],[880,90],[120,120]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y);g.lineTo(x-22,y+30);g.lineTo(x+20,y+28);g.fill()});
+  const lg=g.createRadialGradient(600,450,20,600,450,280);lg.addColorStop(0,'#5a8ac8');lg.addColorStop(1,'#1e3a6a');g.fillStyle=lg;g.beginPath();g.ellipse(600,450,300,120,0,0,7);g.fill()}
+ // la Lente
+ const rv=RIV[Rg.id];if(rv){g.lineCap='round';g.lineJoin='round';g.strokeStyle='#18304a';g.lineWidth=48;chemin(g,rv);g.stroke();g.strokeStyle='#26507a';g.lineWidth=34;chemin(g,rv);g.stroke();g.strokeStyle='rgba(160,200,240,.25)';g.lineWidth=2;g.setLineDash([12,18]);chemin(g,rv);g.stroke();g.setLineDash([])}
+ return c}
+function decoAnime(t){// ce qui bouge, dans le repère 1000 × 600
+ const Rg=R(),d=Rg.deco,rn=graine(J.reg+99);
+ if(d==='roseaux'){for(let i=0;i<120;i++){const x=rn()*1000,y=60+rn()*540;if(!loinDesNoeuds(x,y,34)){rn();continue}const h=26+rn()*30,sw=Math.sin(t*1.3+x*.02)*4;cx.strokeStyle=`rgba(${90+rn()*40},${120+rn()*40},70,.7)`;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x,y-h/2,x+sw,y-h);cx.stroke();if(rn()<.4){cx.fillStyle='#5a3a22';cx.beginPath();cx.ellipse(x+sw,y-h,2.2,6,0,0,7);cx.fill()}}}
+ if(d==='presbas'){for(let i=0;i<9;i++){const x=80+rn()*860,y=140+rn()*400;if(!loinDesNoeuds(x,y,40))continue;cx.strokeStyle='#3a3a4a';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y-26);cx.stroke();const a=.5+.2*Math.sin(t*2+i);const gr=cx.createRadialGradient(x,y-28,1,x,y-28,22);gr.addColorStop(0,`rgba(255,215,130,${a})`);gr.addColorStop(1,'rgba(255,215,130,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y-28,22,0,7);cx.fill()}}
+ if(d==='moulin'){const n=noeud('moulin'),sens=J.f.r2boss?1:-1;cx.save();cx.translate(n.x+48,n.y-6);cx.fillStyle='#4a4038';cx.beginPath();cx.moveTo(-14,48);cx.lineTo(-9,0);cx.lineTo(9,0);cx.lineTo(14,48);cx.fill();cx.rotate(t*.8*sens);cx.strokeStyle='#c8b898';cx.lineWidth=3;for(let k=0;k<4;k++){cx.rotate(Math.PI/2);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-42);cx.stroke();cx.fillStyle='rgba(220,210,190,.35)';cx.fillRect(1,-42,9,30)}cx.restore();
+  if(!J.f.r2boss){for(let i=0;i<30;i++){const x=((rn()*1000+t*(60+rn()*60)*sens*-1)%1000+1000)%1000,y=rn()*600;cx.fillStyle='rgba(240,235,220,.35)';cx.fillRect(x,y,2,2)}}}
+ if(d==='foret'){const nl=(J.f.chene?1:0)+(J.f.bouleau?1:0)+(J.f.saule?1:0)+(J.f.r3boss?3:0);for(let i=0;i<46;i++){const x=rn()*1000,y=60+rn()*520;if(!loinDesNoeuds(x,y,40)){rn();continue}const lit=rn()<nl/6;if(lit){const a=.55+.25*Math.sin(t*3+i);const gr=cx.createRadialGradient(x,y,1,x,y,16);gr.addColorStop(0,`rgba(255,200,110,${a})`);gr.addColorStop(1,'rgba(255,200,110,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,16,0,7);cx.fill()}cx.fillStyle=lit?'#ffd88a':'#3a3428';cx.fillRect(x-2.5,y-3,5,6)}}
+ if(d==='gorges'){for(let i=0;i<5;i++){const n=R().noeuds[i*2%R().noeuds.length];const k=(t*.4+i*.3)%1;cx.strokeStyle=`rgba(200,210,240,${.18*(1-k)})`;cx.lineWidth=1.5;cx.beginPath();cx.arc(n.x,n.y,26+k*60,0,7);cx.stroke()}}
+ if(d==='source'){for(let i=0;i<40;i++){const a=rn()*6.28,r=rn();const x=600+Math.cos(a)*280*r,y=450+Math.sin(a)*110*r;cx.fillStyle=`rgba(255,230,250,${.25+.25*Math.sin(t*2+i)})`;cx.beginPath();cx.arc(x,y-Math.sin(t+i)*4,1.8,0,7);cx.fill()}}
+ // reflets sur la Lente
+ const rv=RIV[Rg.id];if(rv){cx.save();cx.strokeStyle='rgba(200,230,255,.28)';cx.lineWidth=1.5;cx.setLineDash([6,30]);cx.lineDashOffset=-t*30*(J.f.fin?1:-1);chemin(cx,rv);cx.stroke();cx.restore()}
+}
+
+// ----- icônes des lieux -----
+const COUL_T={quai:'#5a9ac8',camp:'#ff9a4a',boutique:'#d8ff7a',pnj:'#e8c060',coffre:'#c8a870',combat:'#c88aff',boss:'#ff6a6a',mystere:'#8ad8d0'};
+function icone(c,t,x,y,s,fait){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2;c.strokeStyle='#0b1120';c.fillStyle='#0b1120';
+ switch(t){
+ case 'quai':c.beginPath();c.moveTo(-10,1);c.lineTo(10,1);c.lineTo(6,7);c.lineTo(-6,7);c.closePath();c.fill();c.beginPath();c.moveTo(0,1);c.lineTo(0,-10);c.stroke();c.beginPath();c.moveTo(1,-9);c.lineTo(8,-2);c.lineTo(1,-2);c.fill();break;
+ case 'camp':c.beginPath();c.moveTo(0,-10);c.quadraticCurveTo(9,-1,4,6);c.lineTo(-4,6);c.quadraticCurveTo(-9,-1,0,-10);c.fill();c.beginPath();c.moveTo(-9,9);c.lineTo(9,5);c.moveTo(-9,5);c.lineTo(9,9);c.stroke();break;
+ case 'boutique':c.beginPath();c.arc(0,2,7,0,7);c.fill();c.fillRect(-3,-9,6,5);break;
+ case 'pnj':c.beginPath();c.arc(0,-4,5,0,7);c.fill();c.beginPath();c.arc(0,10,9,Math.PI,0);c.fill();break;
+ case 'coffre':c.fillRect(-9,-4,18,11);c.beginPath();c.arc(0,-4,9,Math.PI,0);c.fill();break;
+ case 'combat':c.beginPath();c.arc(0,0,9,0,7);c.fill();c.fillStyle=COUL_T.combat;c.beginPath();c.ellipse(-3.5,-1,2,3,0,0,7);c.ellipse(3.5,-1,2,3,0,0,7);c.fill();break;
+ case 'boss':c.beginPath();c.moveTo(-11,8);c.quadraticCurveTo(-11,-12,0,-12);c.quadraticCurveTo(11,-12,11,8);c.lineTo(6,4);c.lineTo(2,9);c.lineTo(-2,4);c.lineTo(-6,9);c.closePath();c.fill();c.fillStyle=COUL_T.boss;c.beginPath();c.ellipse(-4,-3,2.2,3.2,0,0,7);c.ellipse(4,-3,2.2,3.2,0,0,7);c.fill();break;
+ case 'mystere':c.font='bold 20px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText('?',0,1);break;
+ }
+ if(fait){c.strokeStyle='#0b1120';c.lineWidth=3;c.beginPath();c.moveTo(6,8);c.lineTo(10,12);c.lineTo(17,3);c.stroke()}
+ c.restore()}
+
+// ----- la carte -----
+let pos=null;      // position animée du jeton {x,y}
+let survol=null;
+function dessinerCarte(t){const {s,ox,oy}=vue();
+ cx.fillStyle='#0b1120';cx.fillRect(0,0,W,H);
+ if(!decoCache||decoReg!==J.reg){decoCache=decoFixe();decoReg=J.reg}
+ cx.save();cx.translate(ox,oy);cx.scale(s,s);
+ cx.drawImage(decoCache,0,0,1000,600);
+ decoAnime(t);
+ const Rg=R();
+ // chemins
+ for(const [a,b,d] of Rg.liens){if(!visible(a)||!visible(b))continue;if(!estVu(a)&&!estVu(b))continue;const A=noeud(a),B=noeud(b);
+  cx.strokeStyle=d>0?`rgba(230,200,150,${.35+d})`:'rgba(230,215,180,.55)';cx.lineWidth=d>.25?3:2.4;cx.setLineDash(d>0?[3,7]:[9,6]);cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke()}
+ cx.setLineDash([]);
+ // lieux
+ const ici=J.noeud;
+ for(const n of Rg.noeuds){if(!visible(n.id))continue;const v=estVu(n.id),f=J.faits[Rg.id+'.'+n.id]||(n.t==='boss'&&J.f[['r0boss','r1boss','r2boss','r3boss','r4boss','fin'][J.reg]]),voisin=voisins(ici).some(([x])=>x===n.id),h=survol===n.id;
+  const r=22*(h?1.12:1);
+  if(voisin&&!OCC){cx.strokeStyle=`rgba(232,192,96,${.4+.3*Math.sin(t*3)})`;cx.lineWidth=2;cx.beginPath();cx.arc(n.x,n.y,r+7,0,7);cx.stroke()}
+  cx.fillStyle=v?COUL_T[n.t]:'#3a4060';cx.globalAlpha=f?.55:1;cx.beginPath();cx.arc(n.x,n.y,r,0,7);cx.fill();cx.strokeStyle='#efe3c6';cx.lineWidth=h?3:1.6;cx.stroke();
+  if(v)icone(cx,n.t,n.x,n.y,r/22,f);else{cx.fillStyle='#c8c8e0';cx.font='bold 18px Georgia';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('?',n.x,n.y+1)}
+  cx.globalAlpha=1;
+  cx.font=`${h?600:400} 16px 'EB Garamond',Georgia,serif`;cx.textAlign='center';cx.textBaseline='top';const nm=v||voisin?n.nom:'…';
+  cx.lineWidth=4;cx.strokeStyle='rgba(8,12,26,.85)';cx.strokeText(nm,n.x,n.y+r+5);cx.fillStyle=h?'#ffe7a8':'#efe3c6';cx.fillText(nm,n.x,n.y+r+5)}
+ // l'équipe
+ const N=noeud(ici);if(!pos)pos={x:N.x,y:N.y};
+ const by=Math.sin(t*3)*3;cx.save();cx.translate(pos.x,pos.y-36+by);
+ const gl=cx.createRadialGradient(0,0,2,0,0,26);gl.addColorStop(0,'rgba(255,220,140,.7)');gl.addColorStop(1,'rgba(255,220,140,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(0,0,26,0,7);cx.fill();
+ cx.fillStyle='#3a3428';cx.fillRect(-5,-12,10,3);cx.fillStyle='#ffd27a';cx.strokeStyle='#3a3428';cx.lineWidth=2;cx.beginPath();cx.rect(-6,-9,12,16);cx.fill();cx.stroke();cx.fillStyle='#ff9a3a';cx.beginPath();cx.ellipse(0,0,2.4,4,0,0,7);cx.fill();cx.restore();
+ cx.restore()}
+function versVirtuel(e){const r=cv.getBoundingClientRect(),{s,ox,oy}=vue();return {x:(e.clientX-r.left-ox)/s,y:(e.clientY-r.top-oy)/s}}
+function noeudSous(e){const p=versVirtuel(e);let best=null,bd=34;for(const n of R().noeuds){if(!visible(n.id))continue;const d=Math.hypot(n.x-p.x,n.y-p.y);if(d<bd){bd=d;best=n}}return best}
+cv.addEventListener('pointermove',e=>{if(MODE==='carte'){const n=noeudSous(e);survol=n?n.id:null;cv.style.cursor=n&&!OCC?'pointer':'';if(!OCC)indice(n)}else if(MODE==='combat'&&CIBLAGE){const c=ennemiSous(e);CB.survol=c;cv.style.cursor=c?'pointer':''}});
+cv.addEventListener('click',e=>{ac();if(drag&&drag.m)return;if(MODE==='carte'&&!OCC){const n=noeudSous(e);if(n)allerA(n.id)}else if(MODE==='combat'&&CIBLAGE){const c=ennemiSous(e);if(c&&CIBLAGE.ok(c))CIBLAGE.choisir(c)}});
+function indice(n){const h=$('#hint');if(!n){h.innerHTML=R().intro;return}
+ const v=estVu(n.id);const lib={quai:'la barque d’Odile : voyager',camp:'feu de camp : se reposer et sauvegarder',boutique:'une boutique',pnj:'quelqu’un à qui parler',coffre:'quelque chose à fouiller',combat:'des Égarements',boss:'un grand Égarement',mystere:'une épreuve'};
+ h.innerHTML=`<b>${esc(v||voisins(J.noeud).some(([x])=>x===n.id)?n.nom:'Lieu inconnu')}</b>${v?' · '+lib[n.t]:''}${n.id===J.noeud?' · tu es ici (touche pour y revenir)':''}`}
+
+// ----- déplacement -----
+function trajet(dest){// plus court chemin par les lieux visibles
+ const prev={},q=[J.noeud];prev[J.noeud]=null;while(q.length){const c=q.shift();if(c===dest)break;for(const [v] of voisins(c)){if(v in prev)continue;if(!visible(v))continue;if(v!==dest&&!estVu(v))continue;prev[v]=c;q.push(v)}}
+ if(!(dest in prev))return null;const p=[];let c=dest;while(c!==J.noeud){p.unshift(c);c=prev[c]}return p}
+async function allerA(id){if(OCC)return;
+ if(id===J.noeud){await evenement(id);return}
+ const p=trajet(id);if(!p)return;OCC=true;PAN=0;
+ for(const nx of p){const A=noeud(J.noeud),B=noeud(nx),d=voisins(J.noeud).find(([v])=>v===nx)[1];
+  const t0=performance.now(),dur=(420+Math.hypot(B.x-A.x,B.y-A.y)*.9)*(window.__vite||1);sfx('pas');
+  const NB=noeud(nx);if(NB.requis&&!NB.requis(G(nx))){OCC=false;OCC=true;await dire('narr',NB.msg);fermerDlg();OCC=false;indice(null);return}
+  let rencontre=Math.random()<d*(J.f.douce?.5:1)&&J.pas>2;J.pas=(J.pas||0)+1;
+  await new Promise(res=>{function f(){const k=Math.min(1,(performance.now()-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pos={x:A.x+(B.x-A.x)*e,y:A.y+(B.y-A.y)*e};if(rencontre&&k>.5){res();return}if(k<1)requestAnimationFrame(f);else res()}f()});
+  if(rencontre){J.pas=0;OCC=true;const g=pick(RENCONTRES[R().id]);const ok=await combat(g,{route:1});if(DEFAITE){await apresDefaite();OCC=false;return}
+   await new Promise(res=>{const s=performance.now();const x0=pos.x,y0=pos.y;function f(){const k=Math.min(1,(performance.now()-s)/250);pos={x:x0+(B.x-x0)*k,y:y0+(B.y-y0)*k};k<1?requestAnimationFrame(f):res()}f()})}
+  J.noeud=nx;pos={x:B.x,y:B.y};const neuf=!estVu(nx);vu(J.reg,nx);sauver();
+  if(nx!==id&&!neuf)continue;
+  if(nx!==id&&neuf){/* un lieu nouveau sur le chemin : on s'y arrête */OCC=false;await evenement(nx);return}
+ }
+ OCC=false;await evenement(id)}
+let DEFAITE=false;
+async function evenement(id){const n=noeud(id);if(!n||OCC)return;OCC=true;majStrip();
+ try{
+  if(n.requis&&!n.requis(G())){await dire('narr',n.msg)}
+  else await n.ev(G(n.id));
+ }catch(e){console.error(e)}
+ fermerDlg();
+ if(DEFAITE)await apresDefaite();
+ OCC=false;sauver();majStrip();majHud();indice(null)}
+
+// ---------- l'interface des événements ----------
+function G(id){const cle=R().id+'.'+id;return {
+ f:J.f,pick,
+ dire:(q,t)=>dire(q,t),narre:t=>dire('narr',t),choix:(q,o)=>choix(q,o),
+ combat:(ids,o)=>combat(ids,o),
+ donne,retire:(k,n=1)=>{J.sac[k]=Math.max(0,(J.sac[k]||0)-n)},a:k=>J.sac[k]||0,
+ luc:n=>{J.luc+=n;toast(`+${n} <b>lucioles</b>`);majHud()},
+ rejoint,quete,q:k=>J.quetes[k]==null?-1:J.quetes[k],
+ soin:()=>{J.equipe.forEach(m=>{const s=stats(m);m.cour=s.cour;m.flam=s.flam});majStrip()},
+ blesse:n=>{J.equipe.forEach(m=>m.cour=Math.max(1,m.cour-n));sfx('aie');toast(`Toute l’équipe perd <b>${n}</b> de Courage`);majStrip()},
+ boutique,camp,voyage,finale,tuto,
+ test:(st,seuil)=>{let best=null,bv=-1;for(const m of eveilles()){const v=stats(m)[st];if(v>bv){bv=v;best=m}}const ok=bv+Math.random()*5>=seuil;TMP.r=fem(best.id)?'e':'';return {ok,nom:nomDe(best.id),v:bv}},
+ xp:n=>gagnerXp(n,true),
+ finir:()=>{J.faits[cle]=1},fini:()=>!!J.faits[cle],n:k=>!!J.faits[R().id+'.'+k],
+ eq:k=>J.equipe.some(m=>m.id===k),
+ lampe:()=>{const n=(J.f.chene?1:0)+(J.f.bouleau?1:0)+(J.f.saule?1:0);toast(`Arbre rallumé : <b>${n} sur 3</b>`);sfx('apaise');decoCache=null;if(n===3)return dire('narr','Les trois grands arbres brillent. Au nord-ouest, un chemin de lampes s’allume jusqu’à la Grande Clairière.')}
+}}
+function donne(k,n=1,sorte){if(EQUIP[k]&&(sorte==='equip'||!OBJETS[k])){J.equip[k]=(J.equip[k]||0)+n;toast(`Nouvel équipement : <b>${esc(EQUIP[k].nom)}</b>`)}else{J.sac[k]=(J.sac[k]||0)+n;toast(`+${n} <b>${esc(OBJETS[k].nom)}</b>`)}sfx('objet')}
+function rejoint(id){if(J.equipe.some(m=>m.id===id))return;const niv=Math.max(1,J.equipe[0].niv-1);J.equipe.push(membre(id,niv));toast(`<b>${esc(PERSOS[id].nom)}</b> rejoint l’équipe`);sfx('niveau');majStrip()}
+function quete(k,e){const av=J.quetes[k];J.quetes[k]=e;const Q=QUETES[k];
+ if(av==null)toast(`Nouvelle quête : <b>${esc(Q.t)}</b>`);else if(e>=Q.etapes.length-1&&!Q.principale)toast(`Quête accomplie : <b>${esc(Q.t)}</b>`);else if(Q.principale)toast(`<b>${esc(Q.t)}</b> : ${esc(Q.etapes[e])}`)}
+function gagnerXp(n,annonce){if(annonce)toast(`+${n} <b>souvenirs</b>`);const msgs=[];
+ for(const m of J.equipe){m.xp+=n;while(m.xp>=besoin(m.niv)){m.xp-=besoin(m.niv);const s0=stats(m);m.niv++;const s1=stats(m);m.cour+=s1.cour-s0.cour;m.flam+=s1.flam-s0.flam;
+  msgs.push(`<b>${esc(nomDe(m.id))}</b> passe au niveau ${m.niv}`);
+  for(const [nv,g] of PERSOS[m.id].gestes)if(nv===m.niv)msgs.push(`${esc(nomDe(m.id))} apprend <b>${esc(GESTES[g].nom)}</b>`)}}
+ if(msgs.length){sfx('niveau');msgs.forEach((t,i)=>setTimeout(()=>toast(t),i*700))}majStrip();return msgs}
+
+// ---------- dialogues ----------
+const dlg=$('#dlg');let dlgRes=null,tapeT=null,tapeFini=true,tapeTexte='';
+function fermerDlg(){dlg.hidden=true;dlg.innerHTML=''}
+function dire(qui,texte){return new Promise(res=>{texte=T(texte);const narr=qui==='narr';dlg.className=narr?'narr':'';dlg.hidden=false;
+ dlg.innerHTML=(narr?'':`<div class="por">${portrait(qui)}</div>`)+`<div class="tx">${narr?'':`<div class="who">${esc(T(PNJ[qui]?PNJ[qui].nom:nomDe(qui)))}</div>`}<div class="txt"></div></div><span class="suite">▸ touche pour continuer</span>`;
+ const el=dlg.querySelector('.txt');tapeTexte=texte;dlg.dataset.t=texte;tapeFini=false;let i=0;clearInterval(tapeT);
+ tapeT=setInterval(()=>{i+=2;el.textContent=texte.slice(0,i);if(i>=texte.length){clearInterval(tapeT);tapeFini=true}},16);
+ dlgRes=()=>{if(!tapeFini){clearInterval(tapeT);el.textContent=texte;tapeFini=true;return}dlgRes=null;sfx('clic');res()}})}
+dlg.addEventListener('click',e=>{if(e.target.closest('button'))return;dlgRes&&dlgRes()});
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&dlgRes&&!dlg.querySelector('button')){e.preventDefault();dlgRes()}if(e.key==='Escape'&&!$('#panel').hidden&&!PANEL_BLOQUE)fermerPanel()});
+function choix(q,opts){return new Promise(res=>{dlgRes=null;clearInterval(tapeT);dlg.className='narr';dlg.hidden=false;
+ dlg.innerHTML=`<div class="tx"><div class="txt">${esc(T(q))}</div><div class="ch">${opts.map((o,i)=>`<button class="b" type="button" data-i="${i}">${esc(T(o))}</button>`).join('')}</div></div>`;
+ dlg.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{sfx('clic');res(+b.dataset.i)});setTimeout(()=>{const b=dlg.querySelector('button');b&&b.focus({preventScroll:true})},30)})}
+
+// ---------- portraits ----------
+function portrait(id){const P=PNJ[id]||{};const x=P.x;
+ if(id==='toi')return portToi();
+ if(x==='chat')return `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2a2440"/><path d="M14 80q0-30 26-30t26 30z" fill="#d8782a"/><path d="M18 30l4-18 12 10h12l12-10 4 18q4 22-24 24t-24-24z" fill="#e88a3a"/><path d="M26 30l6 4M54 30l-6 4" stroke="#7a3a10" stroke-width="2"/><ellipse cx="31" cy="36" rx="4" ry="5" fill="#d8ff7a"/><ellipse cx="49" cy="36" rx="4" ry="5" fill="#d8ff7a"/><ellipse cx="31" cy="36" rx="1.2" ry="4" fill="#111"/><ellipse cx="49" cy="36" rx="1.2" ry="4" fill="#111"/><path d="M37 44h6l-3 3z" fill="#a84a4a"/><path d="M20 46l12-1M20 50l12-3M60 46l-12-1M60 50l-12-3" stroke="#fff8" stroke-width="1"/><circle cx="40" cy="62" r="4" fill="#e8c060"/></svg>`;
+ if(x==='reveil')return `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1e3a34"/><circle cx="22" cy="18" r="9" fill="#c8a050"/><circle cx="58" cy="18" r="9" fill="#c8a050"/><circle cx="40" cy="44" r="27" fill="#d8b060"/><circle cx="40" cy="44" r="21" fill="#fbf2da"/><path d="M40 44V28M40 44l9 6" stroke="#2a2018" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="40" r="2.4" fill="#2a2018"/><circle cx="49" cy="40" r="2.4" fill="#2a2018"/><path d="M33 52q7 5 14 0" stroke="#2a2018" stroke-width="2" fill="none"/><path d="M24 70l-4 8M56 70l4 8" stroke="#c8a050" stroke-width="4"/></svg>`;
+ if(x==='geant')return `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1a2440"/><path d="M8 80q0-40 32-40t32 40z" fill="#e8e0d0"/><ellipse cx="40" cy="38" rx="24" ry="26" fill="#8a9ab8"/><path d="M14 30q4-26 30-22t22 22q-20-10-52 0z" fill="#c84a4a"/><circle cx="66" cy="14" r="5" fill="#fff"/><circle cx="31" cy="38" r="6" fill="#fff"/><circle cx="49" cy="38" r="6" fill="#fff"/><circle cx="31" cy="38" r="2.6" fill="#1a1a2a"/><circle cx="49" cy="38" r="2.6" fill="#1a1a2a"/><path d="M24 46q3 3 6 1M50 47q3 2 6-1" stroke="#5a6a8a" stroke-width="2" fill="none"/><path d="M33 54q7-3 14 0" stroke="#3a4a6a" stroke-width="2.4" fill="none"/></svg>`;
+ return portHumain(P.p||'#e0b898',P.h||'#4a3a2a',P.v||'#3a4a6a',x)}
+function portHumain(p,h,v,x,lanterne){let s=`<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1c2848"/>`;
+ s+=`<path d="M10 80q2-26 30-26t30 26z" fill="${v}"/>`;
+ if(x==='nattes')s+=`<path d="M22 36q-6 14-2 26M58 36q6 14 2 26" stroke="${h}" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="20" cy="62" r="3" fill="#e8c060"/><circle cx="60" cy="62" r="3" fill="#e8c060"/>`;
+ if(x==='foulard'||x==='chignon'||x==='farine')s+=`<circle cx="40" cy="14" r="9" fill="${h}"/>`;
+ s+=`<rect x="34" y="44" width="12" height="12" fill="${p}"/><ellipse cx="40" cy="34" rx="16" ry="18" fill="${p}"/>`;
+ s+=`<path d="M24 32q0-18 16-18t16 18q-6-8-16-8t-16 8z" fill="${h}"/>`;
+ s+=`<circle cx="34" cy="35" r="2" fill="#1a1410"/><circle cx="46" cy="35" r="2" fill="#1a1410"/><path d="M35 43q5 3 10 0" stroke="#7a3a2a" stroke-width="1.8" fill="none"/><circle cx="30" cy="40" r="3" fill="#ff8a8a" opacity=".35"/><circle cx="50" cy="40" r="3" fill="#ff8a8a" opacity=".35"/>`;
+ if(x==='chapeau')s+=`<ellipse cx="40" cy="20" rx="24" ry="5" fill="#2a2420"/><path d="M28 20q0-14 12-14t12 14z" fill="#2a2420"/><rect x="28" y="15" width="24" height="3" fill="#a84a3a"/>`;
+ if(x==='capuche')s+=`<path d="M18 50q-4-40 22-40t22 40q-6-30-22-30t-22 30z" fill="${v}"/><path d="M24 52q0-14 16-14" stroke="#0004" fill="none"/>`;
+ if(x==='lunettes')s+=`<circle cx="34" cy="35" r="5" fill="none" stroke="#c8a050" stroke-width="1.6"/><circle cx="46" cy="35" r="5" fill="none" stroke="#c8a050" stroke-width="1.6"/><path d="M39 35h2" stroke="#c8a050"/>`;
+ if(x==='barbe')s+=`<path d="M26 38q2 20 14 20t14-20q-4 8-14 8t-14-8z" fill="${h}"/>`;
+ if(x==='foulard')s+=`<path d="M22 30q2-18 18-18t18 18l-4-2q-14-8-28 0z" fill="#c84a6a"/><circle cx="56" cy="30" r="3" fill="#c84a6a"/>`;
+ if(x==='bonnet')s+=`<path d="M24 26q2-16 16-16t18 10l10 10-6 2q-4-8-22-8-10 0-16 2z" fill="${v}"/><circle cx="66" cy="31" r="4" fill="#fff"/>`;
+ if(x==='farine')s+=`<circle cx="30" cy="28" r="1.4" fill="#fff"/><circle cx="50" cy="26" r="1.2" fill="#fff"/><circle cx="44" cy="22" r="1" fill="#fff"/>`;
+ if(lanterne)s+=`<path d="M62 52h10" stroke="#3a3428" stroke-width="2"/><rect x="61" y="54" width="12" height="16" rx="2" fill="#ffd27a" stroke="#3a3428" stroke-width="2"/><ellipse cx="67" cy="62" rx="2" ry="3.4" fill="#ff8a2a"/>`;
+ return s+'</svg>'}
+function portToi(){const f=J&&J.genre==='f';return portHumain('#e8c0a0',f?'#7a4a2a':'#3a2a1a','#3a3a5a',f?'chignon':'',1)}
+
+// ---------- toasts, hud ----------
+function toast(h){const d=document.createElement('div');d.innerHTML=h;const tt=$('#toast');tt.appendChild(d);while(tt.children.length>4)tt.firstChild.remove();setTimeout(()=>{d.style.transition='opacity .5s';d.style.opacity=0;setTimeout(()=>d.remove(),500)},2600)}
+function majHud(){if(!J)return;$('#lucN').textContent=J.luc;$('#rnom').innerHTML=esc(MODE==='combat'?'Une veillée':R().nom)+`<small>${esc(MODE==='combat'?R().nom:R().sous)}</small>`}
+function majStrip(){const st=$('#strip');if(!J||MODE!=='carte'){st.hidden=true;return}st.hidden=false;
+ st.innerHTML=J.equipe.map(m=>{const s=stats(m);return `<div class="mini" data-id="${m.id}" title="Ouvrir l’équipe">${m.id==='toi'?portToi():portrait(m.id)}<div><div class="nm">${esc(nomDe(m.id))} <span class="nv">niv. ${m.niv}</span></div><div class="bar"><i style="width:${100*m.cour/s.cour}%"></i></div><div class="bar f"><i style="width:${100*m.flam/s.flam}%"></i></div></div></div>`}).join('');
+ st.querySelectorAll('.mini').forEach(d=>d.onclick=()=>{if(!OCC)ouvrir('equipe')})}
+
+// ============================================================
+//  LES VEILLÉES (au tour par tour : on apaise les Égarements)
+// ============================================================
+let CB=null,CIBLAGE=null;
+function nouvelEnnemi(id,i,tot){const D=EGAREMENTS[id];const c=D.coeurs?pick(D.coeurs):D.coeur;return {id,D,nom:D.nom,pv:D.pv,pvMax:D.pv,coeur:c,et:{},i,tot,anim:0,secoue:0,fondu:1,apaise:false}}
+async function combat(ids,opts={}){const ancien=MODE;MODE='combat';DEFAITE=false;
+ const cnt={};const E=ids.map((id,i)=>nouvelEnnemi(id,i,ids.length));E.forEach(e=>{cnt[e.id]=(cnt[e.id]||0)+1});const vu2={};E.forEach(e=>{if(cnt[e.id]>1){vu2[e.id]=(vu2[e.id]||0)+1;e.nom+=' '+'ABCD'[vu2[e.id]-1]}});
+ CB={E,opts,part:[],log:'',survol:null,derniere:null,tour:0,boss:E.some(e=>e.D.boss),phase:0};
+ J.equipe.forEach(m=>{m.et={}});
+ fermerDlg();$('#strip').hidden=true;$('#cui').hidden=false;document.body.classList.add('cb');$('#hint').textContent='Une veillée : chacun son tour. Choisis un geste en bas.';majHud();majParty();legende();
+ sfx('rencontre');
+ E.forEach(e=>{if(!J.carnet[e.id])J.carnet[e.id]=0});
+ log(opts.route?`Sur le chemin, ${E.length>1?'des Égarements surgissent':'un Égarement surgit'} : <b>${esc(E.map(e=>e.nom).join(', '))}</b>.`:`<b>${esc(E.map(e=>e.nom).join(', '))}</b>`);
+ await dormir(900);
+ if(opts.tuto&&!J.tutos.combat1){J.tutos.combat1=1;await tuto('combat')}
+ let issue=null;
+ while(!issue){CB.tour++;
+  const acteurs=[...eveilles().map(m=>({m})),...E.filter(e=>!e.apaise).map(e=>({e}))];
+  const tours=[];acteurs.forEach(a=>{const v=a.m?stats(a.m).viv*(a.m.et.ralenti?.5:1):a.e.D.viv*(a.e.et.ralenti?.5:1);tours.push({...a,v:v+rnd(0,3)});if(a.e&&a.e.D.tours>1)tours.push({...a,v:v*.5+rnd(0,3),bis:1})});
+  tours.sort((a,b)=>b.v-a.v);CB.file=tours;
+  while(CB.file.length&&!issue){const a=CB.file.shift();
+   if(a.m){if(a.m.cour<=0)continue;await tourAllie(a.m)}
+   else{if(a.e.apaise)continue;await tourEnnemi(a.e)}
+   issue=bilan();if(CB.fuite)issue='fuite';
+  }
+  // fin de manche : états qui s'usent
+  J.equipe.forEach(m=>{if(m.et.ralenti&&--m.et.ralenti<=0)delete m.et.ralenti});E.forEach(e=>{if(e.et.ralenti&&--e.et.ralenti<=0)delete e.et.ralenti});majParty()
+ }
+ CIBLAGE=null;$('#cmenu').hidden=true;if(window.__cstat)window.__cstat({ids:ids.join(','),tours:CB.tour,issue,min:CB.min,niv:J.equipe.map(m=>m.niv).join('/')});
+ if(issue==='victoire'){await victoire()}
+ else if(issue==='defaite'){sfx('dort');log('Toute l’équipe s’est endormie…');await dormir(1500);DEFAITE=true}
+ else{log('Vous reculez doucement dans la brume. L’Égarement ne vous suit pas.');await dormir(1000)}
+ $('#cui').hidden=true;document.body.classList.remove('cb');MODE=ancien==='combat'?'carte':ancien;CB=null;
+ J.equipe.forEach(m=>{m.et={};if(m.cour<=0&&issue!=='defaite')m.cour=1});majHud();majStrip();
+ return issue==='victoire'}
+function bilan(){if(CB.E.every(e=>e.apaise))return 'victoire';if(eveilles().length===0)return 'defaite';return null}
+async function victoire(){const E=CB.E;let xp=0,luc=0;E.forEach(e=>{xp+=e.D.xp;luc+=e.D.luc;J.carnet[e.id]=(J.carnet[e.id]||0)+1;J.apaises++});
+ sfx('apaise');log(`Tout est calme. <b>+${xp}</b> souvenirs, <b>+${luc}</b> lucioles.`);J.luc+=luc;majHud();
+ const msgs=gagnerXp(xp,false);await dormir(1300+msgs.length*500)}
+function log(h){$('#clog').innerHTML=h}
+function legende(){$('#legende').innerHTML=Object.entries(COEURS).map(([k,c])=>`<span><b style="color:${c.coul}">${c.nom}</b> ← ${APPROCHES[c.faible].nom}</span>`).join('')+(CB&&CB.E.some(e=>e.id==='aine')?'<span style="color:#ffd27a">· jamais deux fois la même approche de suite</span>':'')}
+function majParty(actif){$('#cparty').innerHTML=J.equipe.map(m=>{const s=stats(m);const ets=[];if(m.et.garde)ets.push('en garde');if(m.et.veille)ets.push('veillé');if(m.et.bouclier)ets.push('porte imaginée');if(m.et.ralenti)ets.push('ralenti');if(m.et.avance)ets.push('en avance');if(m.cour<=0)ets.push('endormi');
+ return `<div class="pc ${m===actif?'act':''} ${m.cour<=0?'dort':''}">${m.id==='toi'?portToi():portrait(m.id)}<div style="flex:1"><div class="nm"><span>${esc(nomDe(m.id))}</span><span class="nums">niv. ${m.niv}</span></div>
+ <div class="nums">Courage ${Math.max(0,m.cour)}/${s.cour}</div><div class="bar"><i style="width:${clamp(100*m.cour/s.cour,0,100)}%"></i></div><div class="nums">Flamme ${m.flam}/${s.flam}</div><div class="bar f"><i style="width:${clamp(100*m.flam/s.flam,0,100)}%"></i></div><div class="et">${ets.join(' · ')}</div></div></div>`}).join('')}
+function efficacite(a,e){if(!a)return 0;if(COEURS[e.coeur].faible===a)return 1;if(COEURS[e.coeur].resiste===a)return -1;return 0}
+function tourAllie(m){return new Promise(res=>{
+ delete m.et.garde;delete m.et.veille_lanceur;if(m.id==='toi')J.equipe.forEach(x=>delete x.et.veille);
+ majParty(m);const s=stats(m);const gs=gestesDe(m);
+ log(`À toi de jouer pour <b>${esc(nomDe(m.id))}</b>.`);
+ const menu=$('#cmenu');menu.hidden=false;
+ const tuto=CB.opts.tuto&&CB.tour===1;
+ function principal(){CIBLAGE=null;
+  menu.innerHTML=`<div class="tt"><b>${esc(nomDe(m.id))}</b> · que fais-tu ?${tuto?' Choisis un geste, puis l’Égarement à apaiser. Le geste vert est le plus efficace contre son cœur.':''}</div><div class="gr">`+gs.map(g=>{const Gs=GESTES[g];const ok=m.flam>=Gs.c&&(Gs.cible!=='dormeur'||J.equipe.some(x=>x.cour<=0));
+   const ef=Gs.a&&CB.E.filter(e=>!e.apaise).some(e=>efficacite(Gs.a,e)>0);
+   return `<button class="gb ${ef?'ef':''}" data-g="${g}" ${ok?'':'disabled'} type="button" title="${esc(T(Gs.d))}"><span class="n">${esc(Gs.nom)}</span><span class="s">${Gs.a?`<span class="ap" style="color:${APPROCHES[Gs.a].coul}">${APPROCHES[Gs.a].nom}</span>`:soinOuEtat(Gs)}${Gs.cible==='ennemis'?' · sur tous':''} · ${Gs.c?Gs.c+' Flamme':'gratuit'}</span></button>`}).join('')+
+   `<button class="gb" data-k="sac" type="button" ${Object.keys(J.sac).some(k=>J.sac[k]>0&&!OBJETS[k].quete)?'':'disabled'}><span class="n">Sac</span><span class="s">utiliser un objet</span></button><button class="gb" data-k="garde" type="button"><span class="n">Garder</span><span class="s">moitié moins de frayeur, +3 Flamme</span></button>`+
+   (CB.boss||CB.opts.tuto?'':`<button class="gb" data-k="fuir" type="button"><span class="n">Reculer</span><span class="s">tenter de s’éloigner</span></button>`)+`</div>`;
+  menu.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{sfx('clic');choisirCible(b.dataset.g)});
+  menu.querySelector('[data-k=garde]').onclick=async()=>{fin();m.et.garde=1;m.flam=Math.min(s.flam,m.flam+3);log(`<b>${esc(nomDe(m.id))}</b> se met en garde.`);majParty();await dormir(650);res()};
+  menu.querySelector('[data-k=sac]').onclick=()=>sac();
+  const fu=menu.querySelector('[data-k=fuir]');if(fu)fu.onclick=async()=>{fin();const vm=Math.max(...CB.E.filter(e=>!e.apaise).map(e=>e.D.viv));if(Math.random()<.55+(s.viv-vm)*.04){CB.fuite=true}else{log('Impossible de reculer : la brume est trop épaisse.');await dormir(800)}res()};
+  const f=menu.querySelector('.gb:not(:disabled)');f&&f.focus({preventScroll:true})}
+ function soinOuEtat(Gs){return Gs.soin?'soin':Gs.bouclier?'protège':Gs.reveil?'réveille':Gs.etat==='distrait'?'distrait':Gs.etat==='avance'?'fait rejouer':Gs.etat==='veille'?'protège tous':''}
+ function fin(){menu.hidden=true;menu.innerHTML='';CIBLAGE=null}
+ function choisirCible(g){const Gs=GESTES[g];
+  if(Gs.cible==='ennemis'||Gs.cible==='allies'||Gs.cible==='soi'){fin();agir(m,g,null).then(res);return}
+  const liste=Gs.cible==='ennemi'?CB.E.filter(e=>!e.apaise):Gs.cible==='dormeur'?J.equipe.filter(x=>x.cour<=0):Gs.etat==='avance'?eveilles().filter(x=>x!==m):eveilles();
+  menu.innerHTML=`<div class="tt"><b>${esc(Gs.nom)}</b> · ${esc(T(Gs.d))}</div><div class="gr">`+liste.map((c,i)=>{if(c.D){const ef=efficacite(Gs.a,c);const C=COEURS[c.coeur];return `<button class="gb ${ef>0?'ef':ef<0?'mf':''}" data-i="${i}" type="button"><span class="n">${esc(c.nom)}</span><span class="s">cœur de <b style="color:${C.coul}">${C.nom}</b>${ef>0?' · <b style="color:#8fe08a">très efficace</b>':ef<0?' · <b style="color:#ff9a7a">peu efficace</b>':''}${CB.derniere&&c.id==='aine'&&CB.derniere===Gs.a?' · <b style="color:#ff9a7a">il va le répéter</b>':''}</span></button>`}
+   const s2=stats(c);return `<button class="gb" data-i="${i}" type="button"><span class="n">${esc(nomDe(c.id))}</span><span class="s">Courage ${Math.max(0,c.cour)}/${s2.cour}</span></button>`}).join('')+`<button class="gb" data-k="ret" type="button"><span class="n">Retour</span><span class="s">choisir autre chose</span></button></div>`;
+  menu.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{fin();agir(m,g,liste[+b.dataset.i]).then(res)});
+  menu.querySelector('[data-k=ret]').onclick=principal;
+  if(Gs.cible==='ennemi')CIBLAGE={ok:e=>!e.apaise,choisir:e=>{fin();agir(m,g,e).then(res)}};
+  const f=menu.querySelector('.gb');f&&f.focus({preventScroll:true})}
+ function sac(){const ks=Object.keys(J.sac).filter(k=>J.sac[k]>0&&!OBJETS[k].quete);
+  menu.innerHTML=`<div class="tt"><b>Le sac</b></div><div class="gr">`+ks.map(k=>`<button class="gb" data-o="${k}" type="button" title="${esc(OBJETS[k].d)}"><span class="n">${esc(OBJETS[k].nom)} ×${J.sac[k]}</span><span class="s">${esc(OBJETS[k].d.split('.').slice(-2).join('.').trim())}</span></button>`).join('')+`<button class="gb" data-k="ret" type="button"><span class="n">Retour</span></button></div>`;
+  menu.querySelector('[data-k=ret]').onclick=principal;
+  menu.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o,O=OBJETS[k];
+   if(O.cible==='ennemis'||O.cible==='allies'){fin();objet(m,k,null).then(res);return}
+   const liste=O.cible==='dormeur'?J.equipe.filter(x=>x.cour<=0):eveilles();
+   if(!liste.length){log('Personne à qui le donner.');return}
+   menu.innerHTML=`<div class="tt"><b>${esc(O.nom)}</b> · pour qui ?</div><div class="gr">`+liste.map((c,i)=>{const s2=stats(c);return `<button class="gb" data-i="${i}" type="button"><span class="n">${esc(nomDe(c.id))}</span><span class="s">Courage ${Math.max(0,c.cour)}/${s2.cour} · Flamme ${c.flam}/${s2.flam}</span></button>`}).join('')+`<button class="gb" data-k="ret" type="button"><span class="n">Retour</span></button></div>`;
+   menu.querySelector('[data-k=ret]').onclick=sac;
+   menu.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{fin();objet(m,k,liste[+x.dataset.i]).then(res)})})}
+ if(window.__auto){fin();window.__auto(m,gs).then(res);return}
+ principal()})}
+function deg(m,Gs,e){const s=stats(m);let v=(s.dou*1.5+4)*Gs.p*rnd(.9,1.1);const ef=efficacite(Gs.a,e);let note='';if(ef>0){v*=1.6;note='fort'}else if(ef<0){v*=.55;note='faible'}
+ if(e.id==='aine'&&CB.derniere===Gs.a){v*=.3;note='repete'}
+ return {v:Math.max(1,Math.round(v)),note}}
+async function agir(m,g,cible){const Gs=GESTES[g];const s=stats(m);m.flam-=Gs.c;majParty(m);const N=esc(nomDe(m.id));
+ if(Gs.a){const cibles=cible?[cible]:CB.E.filter(e=>!e.apaise);let txt=`<b>${N}</b> ${esc(Gs.v)}`;let notes=[];
+  const repetait=CB.derniere===Gs.a;
+  for(const e of cibles){const {v,note}=deg(m,Gs,e);e.pv-=v;CB.derniereVal=v;e.secoue=1;fx(e,'-'+v,note==='fort'?'#8fe08a':note?'#ff9a7a':'#ffe7a8');if(note==='fort')notes.push('<span class="fort">très efficace</span>');if(note==='faible')notes.push('<span class="faible">peu efficace</span>');if(note==='repete')notes.push('<span class="faible">il l’a déjà entendu</span>')}
+  CB.derniere=Gs.a;
+  sfx(notes.some(n=>/fort/.test(n))?'fort':notes.length?'faible':'coup');
+  log(txt+(notes.length?' · '+[...new Set(notes)].join(' · '):'')+'.');
+  await dormir(700);
+  for(const e of cibles)if(e.pv<=0&&!e.apaise)await apaiser(e);
+  for(const e of cibles)if(e.id==='aine'&&!e.apaise&&repetait){const v=Math.round((s.dou*1.5+4)*Gs.p*.6);await dormir(200);log(`L’Écho Aîné te renvoie ton ${APPROCHES[Gs.a].nom.toLowerCase()} : « … ${APPROCHES[Gs.a].nom.toLowerCase()}… ${APPROCHES[Gs.a].nom.toLowerCase()}… »`);blesser(m,v);await dormir(800)}
+  if(CB.E.some(e=>e.id==='geant'))await phaseGeant();
+ }else if(Gs.soin){const cibles=cible?[cible]:eveilles();const v0=Math.round(s.dou*Gs.soin+Gs.base);cibles.forEach(c=>{const s2=stats(c);const v=Math.min(v0,s2.cour-c.cour);c.cour+=v;fxAllie(c,'+'+v)});sfx('soin');log(`<b>${N}</b> ${esc(Gs.v)}. Le Courage revient.`);majParty();await dormir(750)}
+ else if(Gs.bouclier){cible.et.bouclier=Math.round(s.dou*Gs.bouclier+Gs.base);sfx('soin');log(`<b>${N}</b> ${esc(Gs.v)} devant <b>${esc(nomDe(cible.id))}</b>.`);majParty();await dormir(700)}
+ else if(Gs.reveil){const s2=stats(cible);cible.cour=Math.round(s2.cour*Gs.reveil);sfx('soin');log(`<b>${N}</b> ${esc(Gs.v)} : <b>${esc(nomDe(cible.id))}</b> se réveille.`);if(Gs.etat==='avance'){CB.file.unshift({m:cible})}majParty();await dormir(750)}
+ else if(Gs.etat==='veille'){J.equipe.forEach(x=>x.et.veille=1);sfx('soin');log(`<b>${N}</b> ${esc(Gs.v)}. Toute l’équipe se sent à l’abri.`);majParty();await dormir(700)}
+ else if(Gs.etat==='distrait'){const ch=cible.D.boss?.35:.8;sfx('clic');if(Math.random()<ch){cible.et.distrait=1;log(`<b>${N}</b> ${esc(Gs.v)}. <b>${esc(cible.nom)}</b> le suit des yeux, captivé.`)}else log(`<b>${N}</b> ${esc(Gs.v)}. <b>${esc(cible.nom)}</b> ne le regarde même pas.`);await dormir(750)}
+ else if(Gs.etat==='avance'){CB.file.unshift({m:cible});sfx('objet');log(`<b>${N}</b> ${esc(Gs.v)} de <b>${esc(nomDe(cible.id))}</b>, qui va jouer tout de suite.`);await dormir(650)}
+ majParty()}
+async function objet(m,k,cible){const O=OBJETS[k];J.sac[k]--;const N=esc(nomDe(m.id));
+ if(O.deg){CB.E.filter(e=>!e.apaise).forEach(e=>{let v=O.deg;const ef=efficacite(O.a,e);if(ef>0)v*=1.6;if(ef<0)v*=.55;v=Math.round(v);e.pv-=v;e.secoue=1;fx(e,'-'+v,'#ffe7a8')});sfx('fort');log(`<b>${N}</b> ouvre le <b>${esc(O.nom)}</b>. Les lucioles s’envolent partout.`);await dormir(700);for(const e of CB.E)if(e.pv<=0&&!e.apaise)await apaiser(e);if(CB.E.some(e=>e.id==='geant'))await phaseGeant()}
+ else{const cs=cible?[cible]:eveilles();cs.forEach(c=>{const s=stats(c);if(O.reveil&&c.cour<=0)c.cour=Math.round(s.cour*O.reveil);if(O.soin){c.cour=Math.min(s.cour,c.cour+O.soin);fxAllie(c,'+'+O.soin)}if(O.flam)c.flam=Math.min(s.flam,c.flam+O.flam)});sfx('soin');log(`<b>${N}</b> utilise <b>${esc(O.nom)}</b>.`);await dormir(700)}
+ majParty()}
+function blesser(c,v){if(c.et.bouclier){const a=Math.min(v,c.et.bouclier);c.et.bouclier-=a;v-=a;if(c.et.bouclier<=0)delete c.et.bouclier}
+ c.cour=Math.max(0,c.cour-v);if(CB){const tot=J.equipe.reduce((a,m)=>a+Math.max(0,m.cour),0)/J.equipe.reduce((a,m)=>a+stats(m).cour,0);CB.min=Math.min(CB.min==null?1:CB.min,tot)}fxAllie(c,v?'-'+v:'arrêté');if(v)sfx('aie');majParty();if(c.cour<=0){c.et={};sfx('dort')}}
+async function tourEnnemi(e){
+ if(e.et.distrait){delete e.et.distrait;log(`<b>${esc(e.nom)}</b> regarde encore le bouton rouler. Il oublie son tour.`);await dormir(800);return}
+ const D=e.D;let acts=D.act.filter(a=>a[2]!=='soi'||e.pv<e.pvMax*.6);
+ let a=pick(acts);if(D.rage&&e.pv<e.pvMax*.35&&Math.random()<.4)a=D.rage;
+ e.anim=1;const [txt,p,cb,eff]=a;
+ if(cb==='soi'){const n=+(eff||'soin0').replace('soin','');const v=Math.round(e.pvMax*n/100);e.pv=Math.min(e.pvMax,e.pv+v);fx(e,'+'+v,'#ff9a9a');log(`<b>${esc(e.nom)}</b> ${esc(txt)}. Son Trouble remonte.`);await dormir(900);return}
+ const cibles=cb==='tous'?eveilles():[pick(eveilles())];
+ log(`<b>${esc(e.nom)}</b> ${esc(T(txt))}${cb==='un'?' : <b>'+esc(nomDe(cibles[0].id))+'</b>':''}.`);
+ await dormir(450);
+ for(const c of cibles){const s=stats(c);let v=D.atk*p*rnd(.85,1.15)*14/(14+s.apl);if(c.et.garde)v*=.5;if(c.et.veille)v*=.5;v=Math.max(1,Math.round(v));
+  if(eff==='repete'&&CB.derniereVal)v=Math.max(v,Math.round(CB.derniereVal*.4));
+  blesser(c,v);
+  if(eff==='ralenti'&&c.cour>0)c.et.ralenti=2;
+  if(eff==='volFlam'){c.flam=Math.max(0,c.flam-4)}
+  if(eff==='eteindre'){c.flam=Math.max(0,c.flam-3);delete c.et.bouclier;delete c.et.veille}}
+ majParty();await dormir(750)}
+async function apaiser(e){e.apaise=true;e.mort=performance.now();if(e.id==='geant')return;sfx('apaise');log(esc(e.D.apaise));await dormir(1500)}
+async function phaseGeant(){const e=CB.E.find(x=>x.id==='geant');if(!e)return;const r=e.pv/e.pvMax;
+ if(e.pv<=0){e.apaise=true;return}
+ const ph=r<.33?2:r<.66?1:0;if(ph>CB.phase){CB.phase=ph;e.coeur=e.D.phases[ph][1];
+  const lignes=['',`Le Grand Éveillé n’est plus seul. Il vous regarde, et ses yeux se mouillent. Son cœur devient <b style="color:${COEURS.chagrin.coul}">Chagrin</b>.`,`Le Grand Éveillé a cessé de pleurer. Maintenant, il a peur : peur de fermer les yeux et de ne rien voir. Son cœur devient <b style="color:${COEURS.peur.coul}">Peur</b>.`];
+  log(lignes[ph]);sfx('rencontre');await dormir(2200)}}
+
+// ----- dessin des veillées -----
+const FX=[];
+function fx(e,t,c){const p=posE(e);FX.push({x:p.x+rnd(-14,14),y:p.y-p.s*.6,t,c,n:performance.now()})}
+function fxAllie(c,t){toastPc(c,t)}
+function toastPc(c,t){const i=J.equipe.indexOf(c);const el=$('#cparty').children[i];if(!el)return;const r=el.getBoundingClientRect(),r0=cv.getBoundingClientRect();FX.push({x:r.left-r0.left+r.width/2,y:r.top-r0.top-6,t,c:t.startsWith('+')?'#8fe08a':'#ff9a8a',n:performance.now()})}
+function posE(e){const n=e.tot,i=e.i;const mob=W<600;let s=(mob?W*.14:Math.min(W,H)*.15)*(e.D.taille||1)/(mob&&n>2?1.25:1);const bas=H*(mob?(n===1?.31:.25):.44);if(!mob)s=Math.min(s,(bas-104)/1.45);const x=W*(n===1?.5:n===2?(i?.68:.32):.2+.6*i/(n-1));return {x,y:bas,s}}
+function ennemiSous(ev){const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;for(const e of CB.E){if(e.apaise)continue;const p=posE(e);if(Math.hypot(x-p.x,y-(p.y-p.s*.3))<p.s*.9)return e}return null}
+function dessinerCombat(t){const F=R().fond;const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,F[0]);gr.addColorStop(.6,F[1]);gr.addColorStop(1,F[2]);cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+ // étoiles et lune réelle
+ const rn=graine(J.reg+3);for(let i=0;i<70;i++){cx.fillStyle=`rgba(255,250,230,${.2+.5*rn()*(.6+.4*Math.sin(t*2+i))})`;cx.fillRect(rn()*W,rn()*H*.45,1.5,1.5)}
+ lune(W*.86,H*.12,Math.min(W,H)*.045);
+ // sol et silhouettes
+ cx.fillStyle='rgba(0,0,0,.28)';cx.beginPath();cx.moveTo(0,H*.5);for(let x=0;x<=W;x+=W/12)cx.lineTo(x,H*.5-Math.abs(Math.sin(x*.013+J.reg))*H*.09);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+ decorCombat(t);
+ cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(W/2,H*.5,W*.55,H*.06,0,0,7);cx.fill();
+ if(!CB)return;
+ for(const e of CB.E){const p=posE(e);let a=1;if(e.apaise){a=Math.max(0,1-(performance.now()-e.mort)/1200);if(a<=0)continue}
+  const sx=e.secoue>0?Math.sin(t*60)*e.secoue*6:0;e.secoue=Math.max(0,e.secoue-.05);
+  const by=-(e.anim>0?Math.sin(e.anim*Math.PI)*p.s*.15:0);e.anim=Math.max(0,e.anim-.04);
+  cx.save();cx.globalAlpha=a;cx.translate(p.x+sx,p.y+by);
+  cx.fillStyle='rgba(0,0,0,.35)';cx.beginPath();cx.ellipse(0,p.s*.08,p.s*.55,p.s*.1,0,0,7);cx.fill();
+  creature(cx,e.D.forme,p.s,t,e.D.coul,e);
+  cx.restore();
+  if(e.apaise){for(let k=0;k<8;k++){const q=(performance.now()-e.mort)/1200;cx.fillStyle=`rgba(216,255,122,${(1-q)})`;cx.beginPath();cx.arc(p.x+Math.sin(k*2.3+q*4)*p.s*.5,p.y-p.s*.3-q*p.s*1.4-k*6,2.4,0,7);cx.fill()}continue}
+  // étiquette
+  const C=COEURS[e.coeur];const lw=Math.max(110,p.s*1.2);const ly=p.y+p.s*.2+8;
+  if(CB.survol===e&&CIBLAGE){cx.strokeStyle='#e8c060';cx.lineWidth=2;cx.beginPath();cx.ellipse(p.x,p.y-p.s*.3,p.s*.8,p.s*.85,0,0,7);cx.stroke()}
+  cx.fillStyle='rgba(8,12,26,.8)';cx.beginPath();cx.roundRect(p.x-lw/2,ly,lw,42,8);cx.fill();
+  cx.font="600 14px 'EB Garamond',Georgia";cx.textAlign='center';cx.textBaseline='top';cx.fillStyle='#efe3c6';cx.fillText(e.nom,p.x,ly+3);
+  cx.font="13px 'EB Garamond',Georgia";cx.fillStyle=C.coul;cx.fillText('cœur de '+C.nom+(e.et.distrait?' · distrait':''),p.x,ly+18);
+  cx.fillStyle='#2a2a40';cx.fillRect(p.x-lw/2+8,ly+34,lw-16,4);cx.fillStyle=C.coul;cx.fillRect(p.x-lw/2+8,ly+34,(lw-16)*clamp(e.pv/e.pvMax,0,1),4)}
+ // chiffres
+ const now=performance.now();for(let i=FX.length-1;i>=0;i--){const f=FX[i],k=(now-f.n)/1100;if(k>1){FX.splice(i,1);continue}cx.globalAlpha=1-k;cx.font="600 22px 'EB Garamond',Georgia";cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#0b1120';cx.strokeText(f.t,f.x,f.y-k*40);cx.fillStyle=f.c;cx.fillText(f.t,f.x,f.y-k*40);cx.globalAlpha=1}}
+function decorCombat(t){const d=R().deco,rn=graine(J.reg+50),hz=H*.47;cx.save();
+ if(d==='presbas'){for(let i=0;i<9;i++){const x=rn()*W,w=30+rn()*40,h=24+rn()*30;cx.fillStyle='#1a2236';cx.fillRect(x,hz-h,w,h);cx.beginPath();cx.moveTo(x-4,hz-h);cx.lineTo(x+w/2,hz-h-18);cx.lineTo(x+w+4,hz-h);cx.fill();cx.fillStyle='#ffd27a';if(rn()<.7)cx.fillRect(x+w*.4,hz-h+8,6,6)}}
+ if(d==='roseaux'){cx.strokeStyle='#1a3026';cx.lineWidth=2.4;for(let i=0;i<90;i++){const x=rn()*W,h=H*(.08+rn()*.14),sw=Math.sin(t*1.2+x*.03)*6;cx.beginPath();cx.moveTo(x,hz+10);cx.quadraticCurveTo(x,hz-h/2,x+sw,hz-h);cx.stroke()}}
+ if(d==='moulin'){const x=W*.12,y=hz;cx.fillStyle='#1e1c28';cx.beginPath();cx.moveTo(x-22,y);cx.lineTo(x-12,y-90);cx.lineTo(x+12,y-90);cx.lineTo(x+22,y);cx.fill();cx.translate(x,y-90);cx.rotate(t*(J.f.r2boss?.8:-.8));cx.strokeStyle='#2a2836';cx.lineWidth=5;for(let k=0;k<4;k++){cx.rotate(Math.PI/2);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-70);cx.stroke()}}
+ if(d==='foret'){for(let i=0;i<22;i++){const x=rn()*W,h=H*(.14+rn()*.16);cx.fillStyle='#0c1610';cx.beginPath();cx.moveTo(x,hz-h);cx.lineTo(x-h*.3,hz+4);cx.lineTo(x+h*.3,hz+4);cx.fill();const lit=J.f.r3boss||rn()<((J.f.chene?1:0)+(J.f.bouleau?1:0)+(J.f.saule?1:0))/5;cx.fillStyle=lit?'#ffd88a':'#2a2418';cx.fillRect(x+h*.08,hz-h*.5,5,7)}}
+ if(d==='gorges'){cx.fillStyle='#10101a';cx.beginPath();cx.moveTo(0,0);cx.lineTo(W*.22,0);cx.lineTo(W*.17,H*.3);cx.lineTo(W*.12,hz+10);cx.lineTo(0,hz+10);cx.fill();cx.beginPath();cx.moveTo(W,0);cx.lineTo(W*.8,0);cx.lineTo(W*.84,H*.28);cx.lineTo(W*.9,hz+10);cx.lineTo(W,hz+10);cx.fill()}
+ if(d==='source'){cx.fillStyle='#2a4a7a';cx.beginPath();cx.ellipse(W/2,hz+8,W*.42,H*.035,0,0,7);cx.fill();cx.fillStyle='rgba(255,230,250,.5)';for(let i=0;i<30;i++){cx.beginPath();cx.arc(rn()*W,hz-rn()*H*.3-Math.sin(t+i)*6,1.6,0,7);cx.fill()}}
+ cx.restore()}
+function lune(x,y,r){let ph=.5;try{ph=ALMANACH.maintenant().lune.p}catch(e){}cx.save();cx.fillStyle='#f4ecd0';cx.shadowColor='#f4ecd0';cx.shadowBlur=18;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.shadowBlur=0;
+ const k=Math.cos(ph*2*Math.PI);cx.fillStyle='rgba(12,18,36,.92)';cx.beginPath();if(ph<.5){cx.arc(x,y,r,Math.PI/2,-Math.PI/2);cx.ellipse(x,y,Math.abs(k)*r,r,0,-Math.PI/2,Math.PI/2,k<0)}else{cx.arc(x,y,r,-Math.PI/2,Math.PI/2);cx.ellipse(x,y,Math.abs(k)*r,r,0,Math.PI/2,-Math.PI/2,k<0)}cx.fill();cx.restore()}
+
+// ----- les Égarements, dessinés -----
+function yeux(c,x,y,sep,r,col='#e8eeff',pup='#141020',fatigue=0){c.fillStyle=col;c.beginPath();c.ellipse(x-sep,y,r,r*1.25,0,0,7);c.ellipse(x+sep,y,r,r*1.25,0,0,7);c.fill();c.fillStyle=pup;c.beginPath();c.arc(x-sep,y+r*.2,r*.45,0,7);c.arc(x+sep,y+r*.2,r*.45,0,7);c.fill();
+ if(fatigue){c.fillStyle='rgba(0,0,0,.35)';c.fillRect(x-sep-r,y-r*1.3,r*2,r*fatigue);c.fillRect(x+sep-r,y-r*1.3,r*2,r*fatigue)}}
+function creature(c,f,s,t,col,e){const w=Math.sin(t*2+(e?e.i:0));c.lineCap='round';c.lineJoin='round';
+ switch(f){
+ case 'goutte':c.fillStyle=col;c.beginPath();c.moveTo(0,-s*.95);c.bezierCurveTo(s*.5,-s*.5,s*.55+w*3,0,0,0);c.bezierCurveTo(-s*.55-w*3,0,-s*.5,-s*.5,0,-s*.95);c.fill();yeux(c,0,-s*.38,s*.12,s*.07);break;
+ case 'moustique':c.fillStyle='rgba(220,230,255,.4)';c.beginPath();c.ellipse(-s*.2,-s*.65+w*4,s*.25,s*.1,-.5+Math.sin(t*40)*.3,0,7);c.ellipse(s*.2,-s*.65-w*4,s*.25,s*.1,.5-Math.sin(t*40)*.3,0,7);c.fill();c.fillStyle=col;c.beginPath();c.ellipse(0,-s*.5,s*.14,s*.26,0,0,7);c.fill();c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(0,-s*.75);c.lineTo(s*.05,-s*1);c.moveTo(-s*.08,-s*.3);c.lineTo(-s*.25,-s*.05);c.moveTo(s*.08,-s*.3);c.lineTo(s*.25,-s*.05);c.stroke();yeux(c,0,-s*.68,s*.06,s*.045,'#ffd27a');break;
+ case 'roseau':c.strokeStyle=col;c.lineWidth=s*.07;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(w*s*.1,-s*.6,w*s*.15,-s*1.1);c.stroke();c.fillStyle='#6a4428';c.beginPath();c.ellipse(w*s*.15,-s*.9,s*.11,s*.25,0,0,7);c.fill();c.strokeStyle='#6a8a48';c.lineWidth=s*.04;c.beginPath();c.moveTo(0,-s*.1);c.quadraticCurveTo(-s*.4,-s*.4,-s*.45,-s*.7);c.moveTo(0,-s*.2);c.quadraticCurveTo(s*.4,-s*.4,s*.42,-s*.65);c.stroke();yeux(c,w*s*.15,-s*.92,s*.05,s*.04);break;
+ case 'grenouille':c.fillStyle=col;c.beginPath();c.ellipse(0,-s*.3,s*.5,s*.32,0,0,7);c.fill();c.beginPath();c.arc(-s*.24,-s*.58,s*.14,0,7);c.arc(s*.24,-s*.58,s*.14,0,7);c.fill();yeux(c,0,-s*.6,s*.24,s*.08);c.strokeStyle='#1a3a2a';c.lineWidth=2;c.beginPath();c.arc(0,-s*.2,s*.2,.3,Math.PI-.3,false);c.stroke();c.fillStyle='rgba(160,220,255,.6)';c.beginPath();c.arc(-s*.3,-s*.48,s*.025,0,7);c.fill();break;
+ case 'flamme':{const g=c.createRadialGradient(0,-s*.4,1,0,-s*.4,s*.7);g.addColorStop(0,'rgba(200,250,255,.6)');g.addColorStop(1,'rgba(160,240,255,0)');c.fillStyle=g;c.beginPath();c.arc(0,-s*.4,s*.7,0,7);c.fill();c.fillStyle=col;c.beginPath();c.moveTo(0,-s*(1+.08*Math.sin(t*9)));c.quadraticCurveTo(s*.4,-s*.4,s*.2,-s*.05);c.quadraticCurveTo(0,s*.05,-s*.2,-s*.05);c.quadraticCurveTo(-s*.4,-s*.4,0,-s*(1+.08*Math.sin(t*9)));c.fill();yeux(c,0,-s*.35,s*.08,s*.05,'#0a2a3a','#e8ffff');break}
+ case 'oiseau':c.strokeStyle='#4a4a40';c.lineWidth=s*.035;c.beginPath();c.moveTo(-s*.08,-s*.4);c.lineTo(-s*.12,0);c.moveTo(s*.08,-s*.4);c.lineTo(s*.1,0);c.stroke();c.fillStyle=col;c.beginPath();c.ellipse(0,-s*.55,s*.34,s*.2,-.2,0,7);c.fill();c.strokeStyle=col;c.lineWidth=s*.08;c.beginPath();c.moveTo(-s*.2,-s*.62);c.quadraticCurveTo(-s*.4,-s*1,-s*.15+w*4,-s*1.2);c.stroke();c.fillStyle=col;c.beginPath();c.arc(-s*.15+w*4,-s*1.22,s*.09,0,7);c.fill();c.fillStyle='#d8a040';c.beginPath();c.moveTo(-s*.08+w*4,-s*1.24);c.lineTo(s*.25+w*4,-s*1.18);c.lineTo(-s*.08+w*4,-s*1.18);c.fill();c.fillStyle='#e8eeff';c.beginPath();c.arc(-s*.14+w*4,-s*1.24,s*.028,0,7);c.fill();c.fillStyle='rgba(120,140,170,.5)';c.beginPath();c.moveTo(s*.1,-s*.6);c.quadraticCurveTo(s*.6,-s*.8,s*.5,-s*.4);c.fill();break;
+ case 'tourbillon':c.strokeStyle=col;c.lineWidth=s*.05;for(let k=0;k<4;k++){c.globalAlpha=.4+k*.15;c.beginPath();for(let a=0;a<7;a+=.2){const r=s*.1+a*s*.06;const an=a+t*3*(k%2?1:-1)+k;c.lineTo(Math.cos(an)*r,-s*.45+Math.sin(an)*r*.6)}c.stroke()}c.globalAlpha=1;yeux(c,0,-s*.5,s*.1,s*.05,'#5a4a3a','#fff');break;
+ case 'epouvantail':c.strokeStyle='#6a4a2a';c.lineWidth=s*.06;c.beginPath();c.moveTo(0,0);c.lineTo(0,-s*.9);c.moveTo(-s*.5,-s*.6+w*3);c.lineTo(s*.5,-s*.6-w*3);c.stroke();c.fillStyle='#8a5a3a';c.beginPath();c.moveTo(-s*.25,-s*.65);c.lineTo(s*.25,-s*.65);c.lineTo(s*.3,-s*.2);c.lineTo(-s*.3,-s*.2);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,-s*.85,s*.17,0,7);c.fill();c.fillStyle='#3a2a1a';c.beginPath();c.ellipse(0,-s*.98,s*.28,s*.05,0,0,7);c.fill();c.fillRect(-s*.13,-s*1.18,s*.26,s*.2);c.strokeStyle='#3a2a1a';c.lineWidth=2;c.beginPath();c.moveTo(-s*.1,-s*.88);c.lineTo(-s*.04,-s*.82);c.moveTo(-s*.04,-s*.88);c.lineTo(-s*.1,-s*.82);c.moveTo(s*.04,-s*.88);c.lineTo(s*.1,-s*.82);c.moveTo(s*.1,-s*.88);c.lineTo(s*.04,-s*.82);c.stroke();break;
+ case 'coucou':c.fillStyle='#5a3a22';c.beginPath();c.moveTo(-s*.3,0);c.lineTo(-s*.3,-s*.6);c.lineTo(0,-s*.9);c.lineTo(s*.3,-s*.6);c.lineTo(s*.3,0);c.fill();c.fillStyle='#2a1a10';c.fillRect(-s*.12,-s*.6,s*.24,s*.24);{const o=Math.max(0,Math.sin(t*3))*s*.25;c.fillStyle=col;c.beginPath();c.arc(0,-s*.5+0,s*.11,0,7);c.fill();c.fillStyle='#e8a030';c.beginPath();c.moveTo(0,-s*.5);c.lineTo(s*.1+o*.3,-s*.47);c.lineTo(0,-s*.44);c.fill();yeux(c,-s*.02,-s*.53,s*.04,s*.025)}c.fillStyle='#fbf2da';c.beginPath();c.arc(0,-s*.2,s*.1,0,7);c.fill();break;
+ case 'sac':c.fillStyle=col;c.beginPath();c.moveTo(-s*.2,-s*.75);c.quadraticCurveTo(-s*.55,-s*.4,-s*.4,0);c.lineTo(s*.4,0);c.quadraticCurveTo(s*.55,-s*.4,s*.2,-s*.75);c.fill();c.strokeStyle='#5a4028';c.lineWidth=3;c.beginPath();c.moveTo(-s*.22,-s*.75);c.quadraticCurveTo(0,-s*.68,s*.22,-s*.75);c.moveTo(-s*.3,-s*.4);c.bezierCurveTo(-s*.1,-s*.6,s*.1,-s*.2,s*.3,-s*.45);c.stroke();c.beginPath();c.arc(0,-s*.82,s*.06,0,7);c.stroke();yeux(c,0,-s*.3,s*.12,s*.06,'#e8e0c8');break;
+ case 'vent':{c.fillStyle=col;c.globalAlpha=.9;for(const [x,y,r] of [[-.35,-.6,.3],[0,-.75,.38],[.35,-.6,.3],[-.15,-.4,.3],[.2,-.4,.3]]){c.beginPath();c.arc(x*s+w*3,y*s,r*s,0,7);c.fill()}c.globalAlpha=1;c.fillStyle='#b8c4d8';c.beginPath();c.arc(-s*.2,-s*.5,s*.1,0,7);c.arc(s*.2,-s*.5,s*.1,0,7);c.fill();yeux(c,0,-s*.72,s*.16,s*.07,'#fff','#2a3a5a');c.strokeStyle='#3a4a6a';c.lineWidth=3;c.beginPath();c.moveTo(-s*.3,-s*.86);c.lineTo(-s*.08,-s*.8);c.moveTo(s*.3,-s*.86);c.lineTo(s*.08,-s*.8);c.stroke();c.fillStyle='#3a4a6a';c.beginPath();c.ellipse(0,-s*.48,s*.07,s*.05,0,0,7);c.fill();c.strokeStyle='rgba(230,240,255,.5)';c.lineWidth=2;for(let k=0;k<4;k++){const x=((t*200+k*90)%(s*2))-s;c.beginPath();c.moveTo(-x,-s*(.3+k*.15));c.lineTo(-x-s*.3,-s*(.3+k*.15));c.stroke()}break}
+ case 'ombre':c.fillStyle=col;c.beginPath();c.moveTo(-s*.4,0);c.quadraticCurveTo(-s*.45,-s*1,0,-s*1);c.quadraticCurveTo(s*.45,-s*1,s*.4,0);for(let k=0;k<5;k++)c.lineTo(s*.4-k*s*.2-s*.1,-s*.1*((k+Math.floor(t*4))%2));c.fill();yeux(c,0,-s*.66,s*.13,s*.06,'#d8e0ff','#d8e0ff');break;
+ case 'lucioles':for(let k=0;k<14;k++){const a=k*.9+t*(1+k%3*.3),r=s*(.15+.3*((k*37)%10)/10);const x=Math.cos(a)*r,y=-s*.5+Math.sin(a*1.3)*r*.7;const g=c.createRadialGradient(x,y,0,x,y,s*.07);g.addColorStop(0,col);g.addColorStop(1,'rgba(216,255,122,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,s*.07,0,7);c.fill()}c.fillStyle='#e8dcc0';c.fillRect(-s*.18,-s*1.05,s*.36,s*.16);c.strokeStyle='#8a6a4a';c.lineWidth=2;c.beginPath();c.moveTo(0,-s*.89);c.lineTo(0,-s*.7);c.stroke();c.fillStyle='#a8442c';c.font=`600 ${Math.max(9,s*.08)}px Georgia`;c.textAlign='center';c.fillText('GRÈVE',0,-s*.94);break;
+ case 'hibou':c.fillStyle=col;c.beginPath();c.ellipse(0,-s*.45,s*.32,s*.45,0,0,7);c.fill();c.beginPath();c.moveTo(-s*.28,-s*.8);c.lineTo(-s*.2,-s*.98);c.lineTo(-s*.1,-s*.82);c.moveTo(s*.28,-s*.8);c.lineTo(s*.2,-s*.98);c.lineTo(s*.1,-s*.82);c.fill();c.fillStyle='#e8d8b8';c.beginPath();c.arc(-s*.13,-s*.65,s*.12,0,7);c.arc(s*.13,-s*.65,s*.12,0,7);c.fill();c.fillStyle='#ffc83a';c.beginPath();c.arc(-s*.13,-s*.65,s*.07,0,7);c.arc(s*.13,-s*.65,s*.07,0,7);c.fill();c.fillStyle='#111';c.beginPath();c.arc(-s*.13,-s*.65,s*.035,0,7);c.arc(s*.13,-s*.65,s*.035,0,7);c.fill();c.fillStyle='#d8a040';c.beginPath();c.moveTo(-s*.04,-s*.55);c.lineTo(s*.04,-s*.55);c.lineTo(0,-s*.47);c.fill();break;
+ case 'racine':c.strokeStyle=col;c.lineWidth=s*.08;for(let k=0;k<6;k++){c.beginPath();c.moveTo(0,-s*.4);const a=-Math.PI/2+(k-2.5)*.55;c.bezierCurveTo(Math.cos(a)*s*.3,-s*.4+Math.sin(a)*s*.3,Math.cos(a+w*.3)*s*.6,-s*.3+Math.sin(a)*s*.5,Math.cos(a)*s*.7,k%2?0:-s*.9);c.stroke()}c.fillStyle=col;c.beginPath();c.arc(0,-s*.42,s*.2,0,7);c.fill();yeux(c,0,-s*.45,s*.08,s*.05,'#e8d8a8');break;
+ case 'cerf':{c.fillStyle=col;c.beginPath();c.ellipse(0,-s*.35,s*.45,s*.2,0,0,7);c.fill();c.strokeStyle=col;c.lineWidth=s*.06;for(const x of [-.3,-.15,.15,.3]){c.beginPath();c.moveTo(x*s,-s*.25);c.lineTo(x*s*1.05,0);c.stroke()}c.beginPath();c.moveTo(-s*.3,-s*.45);c.lineTo(-s*.45,-s*.75);c.stroke();c.beginPath();c.ellipse(-s*.5,-s*.8,s*.1,s*.14,-.4,0,7);c.fill();
+  c.strokeStyle='#6a5038';c.lineWidth=s*.03;const tips=[];for(const sg of [-1,1]){c.beginPath();c.moveTo(-s*.5,-s*.92);const bx=-s*.5+sg*s*.25,by=-s*1.35;c.quadraticCurveTo(-s*.5+sg*s*.05,-s*1.15,bx,by);c.stroke();tips.push([bx,by]);for(let k=1;k<4;k++){const px=-s*.5+sg*s*.07*k,py=-s*.95-s*.12*k;c.beginPath();c.moveTo(px,py);c.lineTo(px+sg*s*.12,py-s*.1);c.stroke();tips.push([px+sg*s*.12,py-s*.1])}}
+  const lit=e&&e.apaise;for(const [x,y] of tips){if(lit){c.fillStyle='#ffb84a';c.beginPath();c.ellipse(x,y-4,2.5,5,0,0,7);c.fill()}else{c.strokeStyle='rgba(200,200,200,.35)';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+4,y-8+Math.sin(t*3+x)*2,x,y-14);c.stroke()}}
+  yeux(c,-s*.5,-s*.82,s*.04,s*.03,'#fff');break}
+ case 'echo':for(let k=3;k>=0;k--){c.globalAlpha=.25+.2*(3-k);c.fillStyle=col;const o=k*s*.08*Math.sin(t*1.5+k);c.beginPath();c.ellipse(o,-s*.5,s*(.32+k*.05),s*(.5+k*.04),0,0,7);c.fill()}c.globalAlpha=1;yeux(c,0,-s*.62,s*.1,s*.05,'#2a3048','#e8eeff');c.strokeStyle='#2a3048';c.lineWidth=2;c.beginPath();c.ellipse(0,-s*.4,s*.06,s*.08*(1+.4*Math.sin(t*5)),0,0,7);c.stroke();break;
+ case 'pierre':c.fillStyle=col;c.beginPath();c.moveTo(-s*.45,0);c.lineTo(-s*.5,-s*.35);c.lineTo(-s*.2,-s*.7);c.lineTo(s*.3,-s*.65);c.lineTo(s*.5,-s*.3);c.lineTo(s*.4,0);c.fill();c.strokeStyle='#4a4038';c.lineWidth=2;c.beginPath();c.moveTo(-s*.25,-s*.52);c.lineTo(-s*.08,-s*.46);c.moveTo(s*.25,-s*.52);c.lineTo(s*.08,-s*.46);c.stroke();yeux(c,0,-s*.38,s*.15,s*.05,'#efe3c6');c.fillStyle='#6a8a4a';if(e&&e.apaise){c.beginPath();c.ellipse(0,-s*.68,s*.2,s*.05,0,0,7);c.fill()}break;
+ case 'brume':c.fillStyle=col;for(let k=0;k<6;k++){c.globalAlpha=.35;c.beginPath();c.arc(Math.cos(k+t*.5)*s*.25,-s*.45+Math.sin(k*1.7+t*.7)*s*.15,s*.25,0,7);c.fill()}c.globalAlpha=1;yeux(c,0,-s*.5,s*.09,s*.045,'#3a4a6a','#fff');break;
+ case 'reve':{const cols=['#ffc8e8','#c8e8ff','#ffe8a8','#c8ffd8'];c.fillStyle=e?COEURS[e.coeur].coul:col;c.beginPath();c.moveTo(-s*.45,-s*.5);c.lineTo(0,-s*.75+w*6);c.lineTo(s*.45,-s*.5);c.lineTo(0,-s*.35);c.fill();c.fillStyle=cols[(e?e.i:0)%4];c.beginPath();c.moveTo(0,-s*.35);c.lineTo(-s*.15,-s*.1);c.lineTo(s*.15,-s*.1);c.fill();c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1;c.beginPath();c.moveTo(0,-s*.75+w*6);c.lineTo(0,-s*.35);c.stroke();yeux(c,0,-s*.52,s*.08,s*.04);break}
+ case 'insomnie':c.fillStyle=col;c.beginPath();for(let k=0;k<16;k++){const a=k/16*6.28+t,r=k%2?s*.3:s*.42;c.lineTo(Math.cos(a)*r,-s*.45+Math.sin(a)*r)}c.fill();yeux(c,0,-s*.47,s*.11,s*.08,'#fff','#2a0a0a');c.strokeStyle='#5a0a0a';c.lineWidth=2;c.beginPath();c.moveTo(-s*.08,-s*.3);c.lineTo(s*.08,-s*.3);c.stroke();break;
+ case 'geant':{const ph=CB?CB.phase:0;c.fillStyle='#3a2a20';c.beginPath();c.roundRect(-s*1.02,-s*1.25,s*.16,s*1.3,s*.05);c.roundRect(s*.86,-s*1.25,s*.16,s*1.3,s*.05);c.fill();c.beginPath();c.moveTo(-s*.9,-s*.4);c.lineTo(-s*.9,-s*.95);c.quadraticCurveTo(0,-s*1.35,s*.9,-s*.95);c.lineTo(s*.9,-s*.4);c.fill();c.fillStyle='#d8d0c0';c.beginPath();c.roundRect(-s*.95,-s*.35,s*1.9,s*.4,s*.08);c.fill();c.save();c.beginPath();c.roundRect(-s*.95,-s*.35,s*1.9,s*.4,s*.08);c.clip();['#c8a8d8','#a8c8e8','#e8c8a8','#b8d8b8'].forEach((q,i)=>{for(let k=0;k<6;k++){if((k+i)%2)continue;c.fillStyle=q;c.fillRect(-s*.95+k*s*.32,-s*.35+(i%2)*s*.2,s*.32,s*.2)}});c.restore();c.fillStyle='#e8e0f0';c.beginPath();c.ellipse(-s*.6,-s*.5,s*.3,s*.12,0,0,7);c.fill();
+  c.fillStyle=col;c.beginPath();c.ellipse(0,-s*.55,s*.42,s*.35,0,0,7);c.fill();c.beginPath();c.ellipse(0,-s*1,s*.3,s*.32,0,0,7);c.fill();
+  c.fillStyle='#c84a4a';c.beginPath();c.moveTo(-s*.3,-s*1.08);c.quadraticCurveTo(0,-s*1.5,s*.45,-s*1.3);c.lineTo(s*.3,-s*1.08);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(s*.47,-s*1.3,s*.05,0,7);c.fill();
+  const fat=ph===0?.2:ph===1?.45:.1;yeux(c,0,-s*1,s*.11,s*.06,'#fff','#1a1a2a',fat);
+  if(ph===1){c.fillStyle='#9fd8ff';c.beginPath();c.ellipse(-s*.12,-s*.88+((t*20)%10),s*.015,s*.03,0,0,7);c.fill()}
+  c.strokeStyle='#3a4a6a';c.lineWidth=3;c.beginPath();if(ph===2){c.ellipse(0,-s*.85,s*.04,s*.05,0,0,7)}else{c.moveTo(-s*.08,-s*.84);c.quadraticCurveTo(0,-s*(ph===1?.88:.86),s*.08,-s*.84)}c.stroke();
+  if(e&&e.apaise){c.fillStyle='#e8eeff';c.font=`${s*.15}px Georgia`;c.fillText('z',s*.35,-s*1.1-((t*20)%20))}break}
+ }}
+
+// ============================================================
+//  CAMPS, BOUTIQUES, VOYAGES
+// ============================================================
+async function camp(){const g=G();
+ if(!J.tutos.camp){J.tutos.camp=1;await dire('narr','Un feu de camp. Ici, on se repose : tout le monde reprend son Courage et sa Flamme, et la partie est sauvegardée. Si l’équipe s’endort pendant une veillée, c’est ici qu’elle se réveillera.')}
+ J.camp={reg:J.reg,noeud:J.noeud};
+ for(;;){const v=VEILLEES.findIndex((x,i)=>!J.veil[i]&&x[0](g));
+  const c=await choix('Le feu crépite. Que faites-vous ?',['Se reposer (Courage et Flamme au maximum, partie sauvegardée)',...(v>=0?['Parler autour du feu']:[]),'Repartir']);
+  if(c===0){g.soin();sauver();sfx('soin');toast('Repos. <b>Partie sauvegardée.</b>');await dire('narr',pick(['Tout le monde s’endort un moment. Écrou, sur le sac de quelqu’un. Au réveil, le feu est encore chaud.','On fait griller du pain de seuil. Le Courage revient avec l’odeur.','Une petite sieste, la tête sur un sac. Quand vous vous réveillez, la nuit n’a pas bougé : elle vous attendait.']));if(v<0)return;continue}
+  if(v>=0&&c===1){J.veil[v]=1;for(const [q,t] of VEILLEES[v][1])await dire(q==='ecrou'?'ecrou':q,t);continue}
+  return}}
+async function boutique(qui,liste){
+ return new Promise(res=>{PANEL_BLOQUE=true;const p=$('#panel');p.hidden=false;
+  function rendu(){p.innerHTML=`<div class="card shop"><button class="x" type="button" aria-label="Fermer">×</button><h2>${qui?esc(PNJ[qui].nom):'Le drapier somnambule'}</h2><p style="color:var(--dim)">Tu as <b style="color:#d8ff7a">${J.luc}</b> lucioles. Ce qui est équipement se met dans l’onglet Équipe.</p>`+
+   liste.map(k=>{const o=OBJETS[k]||EQUIP[k];const eq=!!EQUIP[k]&&!OBJETS[k];const n=eq?(J.equip[k]||0)+J.equipe.filter(m=>m.eq.tenue===k||m.eq.fetiche===k).length:(J.sac[k]||0);
+    return `<div class="it"><div><b>${esc(o.nom)}</b>${eq?` <span style="color:var(--dim);font-size:13px">(${o.t==='tenue'?'tenue':'fétiche'} : ${bonusTxt(o.b)})</span>`:''}<div class="d">${esc(o.d)}${n?' · tu en as '+n:''}</div></div><button class="b small" data-k="${k}" type="button" ${J.luc<o.prix?'disabled':''}><span class="pr">${o.prix}</span> lucioles</button></div>`}).join('')+
+   `<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b" id="shopFin" type="button">Merci, au revoir</button></div></div>`;
+   p.querySelector('.x').onclick=fin;p.querySelector('#shopFin').onclick=fin;
+   p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=OBJETS[k]||EQUIP[k];if(J.luc<o.prix)return;J.luc-=o.prix;if(EQUIP[k]&&!OBJETS[k])J.equip[k]=(J.equip[k]||0)+1;else J.sac[k]=(J.sac[k]||0)+1;sfx('objet');majHud();rendu()})}
+  function fin(){PANEL_BLOQUE=false;p.hidden=true;p.innerHTML='';sauver();res()}
+  rendu()})}
+function bonusTxt(b){const N={apl:'Aplomb',cour:'Courage',dou:'Douceur',flam:'Flamme',viv:'Vivacité'};return Object.entries(b).map(([k,v])=>'+'+v+' '+N[k]).join(', ')}
+async function voyage(){if(TMP.arrivee)return;
+ const bosses=['r0boss','r1boss','r2boss','r3boss','r4boss','fin'];
+ const opts=[],dest=[];
+ if(J.reg<REGIONS.length-1){if(J.f[bosses[J.reg]]){opts.push('Remonter vers '+REGIONS[J.reg+1].nom);dest.push(J.reg+1)}}
+ for(let i=J.reg-1;i>=0;i--){opts.push('Redescendre jusqu’à '+REGIONS[i].nom);dest.push(i)}
+ for(let i=J.reg+2;i<=J.regMax;i++){opts.push('Remonter jusqu’à '+REGIONS[i].nom);dest.push(i)}
+ opts.push('Rester ici');
+ const c=await choix(J.reg<REGIONS.length-1&&!J.f[bosses[J.reg]]?'La Patiente attend. Odile dit qu’on ne peut pas remonter plus haut tant que les rêves restent coincés ici.':'La Patiente est prête. Où allez-vous ?',opts);
+ if(c>=dest.length)return;await naviguer(dest[c])}
+async function naviguer(r){fermerDlg();const dep=J.reg;MODE='voyage';VOY={de:dep,a:r,t0:performance.now()};$('#strip').hidden=true;
+ $('#hint').innerHTML=r>dep?'La Lente remonte, la nuit. Pas besoin de ramer.':'Le jour, la Lente redescend.';
+ await dormir(3200);J.reg=r;J.regMax=Math.max(J.regMax,r);J.noeud=REGIONS[r].depart;vu(r,J.noeud);pos=null;decoCache=null;MODE='carte';majHud();majStrip();sauver();
+ if(!J.f['arr_'+REGIONS[r].id]){J.f['arr_'+REGIONS[r].id]=1;await dire('narr',REGIONS[r].intro);TMP.arrivee=1;try{await noeud(J.noeud).ev(G(J.noeud))}finally{TMP.arrivee=0}
+  if(r===1&&!J.tutos.route){J.tutos.route=1}}
+ else toast(`<b>${esc(REGIONS[r].nom)}</b>`)}
+let VOY=null;
+function dessinerVoyage(t){const k=Math.min(1,(performance.now()-VOY.t0)/3200);const A=REGIONS[VOY.de],B=REGIONS[VOY.a];const F=(k<.5?A:B).fond;
+ const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,F[0]);gr.addColorStop(1,F[2]);cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+ lune(W*.8,H*.18,Math.min(W,H)*.05);
+ const sens=VOY.a>VOY.de?1:-1;
+ for(let l=0;l<3;l++){cx.fillStyle=`rgba(0,0,0,${.15+l*.12})`;cx.beginPath();cx.moveTo(0,H*.62);for(let x=0;x<=W+40;x+=40)cx.lineTo(x,H*(.55+l*.03)-Math.abs(Math.sin((x+t*40*sens*(l+1))*.01+l))*H*.12);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill()}
+ cx.fillStyle='#1e3e64';cx.fillRect(0,H*.64,W,H*.36);
+ cx.strokeStyle='rgba(200,230,255,.3)';cx.lineWidth=1.5;for(let i=0;i<30;i++){const x=((i*97-t*80*sens)%W+W)%W,y=H*.66+(i*37%100)/100*H*.3;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+20,y);cx.stroke()}
+ // la barque
+ const bx=W*.5,by=H*.7+Math.sin(t*2)*3;cx.save();cx.translate(bx,by);cx.scale(sens,1);cx.fillStyle='#5a3a22';cx.beginPath();cx.moveTo(-70,-6);cx.lineTo(70,-6);cx.quadraticCurveTo(60,16,40,18);cx.lineTo(-50,18);cx.quadraticCurveTo(-68,14,-70,-6);cx.fill();
+ cx.strokeStyle='#3a2414';cx.lineWidth=3;cx.beginPath();cx.moveTo(-50,-6);cx.lineTo(-58,-56);cx.stroke();
+ const gl=cx.createRadialGradient(-58,-60,1,-58,-60,30);gl.addColorStop(0,'rgba(255,220,140,.8)');gl.addColorStop(1,'rgba(255,220,140,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(-58,-60,30,0,7);cx.fill();cx.fillStyle='#ffd27a';cx.fillRect(-63,-66,10,12);
+ const silh=[[-30,'#2a5a5a',20],[-5,'#3a3a5a',18],[18,'#8a5ac8',14],[36,'#e88a3a',9],[52,'#d8b060',9]].slice(0,2+J.equipe.length);
+ silh.forEach(([x,c,h])=>{cx.fillStyle=c;cx.beginPath();cx.arc(x,-6-h-6,6,0,7);cx.fill();cx.fillRect(x-6,-6-h,12,h)});cx.restore();
+ cx.fillStyle='#efe3c6';cx.textAlign='center';cx.font=`${Math.min(42,W*.07)}px 'IM Fell French Canon',Georgia`;cx.globalAlpha=Math.min(1,k*3)*(k>.85?(1-k)/.15:1);cx.fillText(B.nom,W/2,H*.3);cx.font="italic 18px 'EB Garamond',Georgia";cx.fillStyle='#c8c0a8';cx.fillText(B.sous,W/2,H*.3+30);cx.globalAlpha=1}
+
+// ============================================================
+//  PANNEAUX : équipe, sac, quêtes, carnet, aide
+// ============================================================
+let PANEL_BLOQUE=false,ONGLET='equipe';
+function ouvrir(o){if(!J||PANEL_BLOQUE)return;if(MODE==='combat'&&o!=='aide'&&o!=='carnet')return;ONGLET=o;const p=$('#panel');p.hidden=false;rendrePanel()}
+function fermerPanel(){$('#panel').hidden=true;$('#panel').innerHTML='';majStrip();sauver()}
+function rendrePanel(){const p=$('#panel');const tabs=[['equipe','Équipe'],['sac','Sac'],['quetes','Quêtes'],['carnet','Carnet des Égarements'],['aide','Comment jouer']];
+ let h=`<div class="card"><button class="x" type="button" aria-label="Fermer">×</button><div class="tabs">${tabs.map(([k,t])=>`<button type="button" data-o="${k}" class="${k===ONGLET?'on':''}" ${MODE==='combat'&&k!=='aide'&&k!=='carnet'?'disabled':''}>${t}</button>`).join('')}</div>`;
+ if(ONGLET==='equipe'){h+=J.equipe.map((m,i)=>{const s=stats(m),P=PERSOS[m.id];const dispo=t=>Object.keys(J.equip).filter(k=>J.equip[k]>0&&EQUIP[k].t===t);
+  const sel=t=>`<select data-m="${i}" data-t="${t}"><option value="">— rien —</option>${[...new Set([m.eq[t],...dispo(t)].filter(Boolean))].map(k=>`<option value="${k}" ${m.eq[t]===k?'selected':''}>${esc(EQUIP[k].nom)} (${bonusTxt(EQUIP[k].b)})</option>`).join('')}</select>`;
+  return `<div class="mb"><svg class="po" viewBox="0 0 80 80">${(m.id==='toi'?portToi():portrait(m.id)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><div><h3 style="margin:0">${esc(nomDe(m.id))} <small style="font-family:'EB Garamond';color:var(--dim);font-size:15px">${esc(P.role)} · niveau ${m.niv}</small></h3>
+  <div class="bar x" style="width:160px" title="Souvenirs avant le prochain niveau"><i style="width:${100*m.xp/besoin(m.niv)}%"></i></div><div class="stats" style="margin:2px 0 4px"><span>Souvenirs <b>${m.xp}/${besoin(m.niv)}</b></span></div>
+  <div class="stats"><span>Courage <b>${m.cour}/${s.cour}</b></span><span>Flamme <b>${m.flam}/${s.flam}</b></span><span>Douceur <b>${s.dou}</b></span><span>Aplomb <b>${s.apl}</b></span><span>Vivacité <b>${s.viv}</b></span></div>
+  <p style="font-size:15px;color:var(--dim);margin:6px 0">${esc(T(P.bio))}</p>
+  <div class="row" style="font-size:15px">Tenue ${sel('tenue')} Fétiche ${sel('fetiche')}</div>
+  <div class="ges">${P.gestes.map(([n,g])=>{const Gs=GESTES[g];return `<div class="${m.niv>=n?'':'no'}"><b>${esc(Gs.nom)}</b>${Gs.a?` <span style="color:${APPROCHES[Gs.a].coul}">(${APPROCHES[Gs.a].nom})</span>`:''} · ${Gs.c?Gs.c+' Flamme':'gratuit'}${m.niv>=n?'':' · au niveau '+n} : ${esc(T(Gs.d))}</div>`}).join('')}</div></div></div>`}).join('')}
+ if(ONGLET==='sac'){const ks=Object.keys(J.sac).filter(k=>J.sac[k]>0);h+=`<h2>Le sac</h2>`+(ks.length?ks.map(k=>{const O=OBJETS[k];return `<div class="it"><div><b>${esc(O.nom)}</b> ×${J.sac[k]}<div class="d">${esc(O.d)}</div></div>${O.quete||O.deg?'':`<div class="row">${(O.cible==='allies'?[null]:J.equipe).map(m=>`<button class="b small" type="button" data-u="${k}" data-m="${m?m.id:''}">${m?esc(nomDe(m.id)):'Tout le monde'}</button>`).join('')}</div>`}</div>`}).join(''):'<p>Le sac est vide. Les boutiques et les coffres le rempliront.</p>')}
+ if(ONGLET==='quetes'){h+=`<h2>Quêtes</h2>`+Object.entries(J.quetes).sort((a,b)=>(QUETES[b[0]].principale?1:0)-(QUETES[a[0]].principale?1:0)).map(([k,e])=>{const Q=QUETES[k];const fini=e>=Q.etapes.length-1&&(!Q.principale||J.f.fin);return `<div class="qt ${fini?'ok':''}"><b>${fini?'✓ ':''}${esc(Q.t)}</b><div class="d">${esc(Q.etapes[e])}</div></div>`}).join('')+(Object.keys(J.quetes).length?'':'<p>Pas encore de quête. Va voir le Gardien, sur le Chemin de la Porte.</p>')}
+ if(ONGLET==='carnet'){const ks=Object.keys(J.carnet);h+=`<h2>Carnet des Égarements</h2><p style="color:var(--dim)">${ks.length} sur ${Object.keys(EGAREMENTS).length} rencontrés · ${J.apaises} apaisés en tout.</p>`+ks.map(k=>{const D=EGAREMENTS[k];const C=D.coeurs?null:COEURS[D.coeur];return `<div class="eg"><canvas data-f="${k}" width="140" height="140"></canvas><div><b>${esc(D.nom)}</b> · ${C?`<span class="coeur" style="color:${C.coul}">cœur de ${C.nom}</span> (faible face au ${APPROCHES[C.faible].nom}, résiste au ${APPROCHES[C.resiste].nom})`:'<span class="coeur">cœur changeant</span>'} · apaisé ${J.carnet[k]} fois<div class="d" style="font-size:15px;color:var(--dim)">${esc(D.d)}</div></div></div>`}).join('')}
+ if(ONGLET==='aide')h+=aide();
+ p.innerHTML=h+'</div>';
+ p.querySelector('.x').onclick=fermerPanel;
+ p.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ONGLET=b.dataset.o;rendrePanel()});
+ p.querySelectorAll('select').forEach(s=>s.onchange=()=>{const m=J.equipe[+s.dataset.m],t=s.dataset.t,av=m.eq[t],nv=s.value||null;const s0=stats(m);if(av)J.equip[av]=(J.equip[av]||0)+1;if(nv)J.equip[nv]--;m.eq[t]=nv;const s1=stats(m);m.cour=clamp(m.cour+s1.cour-s0.cour,1,s1.cour);m.flam=clamp(m.flam+s1.flam-s0.flam,0,s1.flam);sfx('objet');rendrePanel()});
+ p.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const k=b.dataset.u,O=OBJETS[k];const cs=b.dataset.m?[J.equipe.find(m=>m.id===b.dataset.m)]:J.equipe;cs.forEach(c=>{const s=stats(c);if(O.reveil&&c.cour<=0)c.cour=Math.round(s.cour*O.reveil);if(O.soin)c.cour=Math.min(s.cour,c.cour+O.soin);if(O.flam)c.flam=Math.min(s.flam,c.flam+O.flam)});J.sac[k]--;sfx('soin');rendrePanel()});
+ p.querySelectorAll('canvas[data-f]').forEach(c=>{const g=c.getContext('2d'),D=EGAREMENTS[c.dataset.f];g.translate(70,118);const sv=cx;creature(g,D.forme,80/Math.max(1,(D.taille||1)*.7),1,D.coul,null)})}
+function aide(){return `<h2>Comment jouer</h2>
+ <h3>Le but</h3><p>Remonter la Lente, de Brumeuil jusqu’à la Source, pour découvrir ce qui retient les rêves de la ville. Chaque région a un grand Égarement à apaiser ; ensuite, la barque d’Odile peut remonter plus haut.</p>
+ <h3>La carte</h3><p>Touche un lieu voisin (cerclé d’or) pour y aller, ou un lieu déjà visité : l’équipe s’y rend toute seule. Touche le lieu où tu es pour y revenir. Les chemins en pointillés serrés traversent la brume : on y croise parfois des Égarements. Un lieu grisé avec une coche est terminé.</p>
+ <table class="tb"><tr><th>Lieu</th><th>Ce qu’on y fait</th></tr><tr><td style="color:${COUL_T.quai}">Barque</td><td>voyager entre les régions</td></tr><tr><td style="color:${COUL_T.camp}">Feu</td><td>se reposer, sauvegarder, parler entre amis</td></tr><tr><td style="color:${COUL_T.boutique}">Boutique</td><td>acheter avec les lucioles</td></tr><tr><td style="color:${COUL_T.pnj}">Personnage</td><td>parler, recevoir des quêtes</td></tr><tr><td style="color:${COUL_T.combat}">Yeux</td><td>des Égarements à apaiser</td></tr><tr><td style="color:${COUL_T.mystere}">?</td><td>une épreuve ou un choix</td></tr><tr><td style="color:${COUL_T.boss}">Grands yeux</td><td>le grand Égarement de la région</td></tr></table>
+ <h3>Les veillées</h3><p>Ici, on ne se bat pas : on <b>apaise</b>. Chacun joue à son tour (les plus vifs d’abord). Choisis un <b>geste</b>, puis à qui il s’adresse. Quand le <b>Trouble</b> d’un Égarement tombe à zéro, il est apaisé. Quand le <b>Courage</b> d’un ami tombe à zéro, il s’endort : on peut le réveiller. Si toute l’équipe s’endort, elle se réveille au dernier feu de camp, un peu moins riche en lucioles.</p>
+ <p>Les gestes gratuits ne coûtent rien ; les autres coûtent de la <b>Flamme</b>. « Garder » protège et rend un peu de Flamme.</p>
+ <h3>Les cœurs</h3><p>Chaque Égarement a un cœur. Chaque geste a une approche. La bonne approche compte presque double ; la mauvaise, moitié moins. Dans la veillée, les bons gestes sont <b style="color:#8fe08a">en vert</b>.</p>
+ <table class="tb"><tr><th>Cœur</th><th>Très efficace</th><th>Peu efficace</th></tr>${Object.values(COEURS).map(c=>`<tr><td style="color:${c.coul}">${c.nom}</td><td>${APPROCHES[c.faible].nom}</td><td>${APPROCHES[c.resiste].nom}</td></tr>`).join('')}</table>
+ <h3>Progresser</h3><p>Chaque Égarement apaisé donne des <b>souvenirs</b> (pour monter de niveau et apprendre des gestes) et des <b>lucioles</b> (la monnaie). Équipe une tenue et un fétiche à chacun dans l’onglet Équipe.</p>
+ <p style="color:var(--dim)">La partie se sauvegarde toute seule dans ce navigateur, à chaque lieu visité.</p>`}
+async function tuto(k){if(J.tutos[k])return;J.tutos[k]=1;
+ const txt={carte:['La carte','Touche un lieu voisin, cerclé d’or, pour t’y rendre. Les points d’interrogation sont des lieux pas encore visités. Les chemins en pointillés serrés traversent la brume : on peut y croiser des Égarements. Tout en haut, « Comment jouer » rappelle toutes les règles.'],
+  combat:['Ta première veillée','Les Égarements ne sont pas des monstres : on les apaise. Chacun joue à son tour. Choisis un geste en bas, puis l’Égarement à qui tu t’adresses. Sous chaque Égarement, son cœur (ici : Peur) et sa barre de Trouble. Quand le Trouble est vide, il est apaisé. Ta barre à toi, c’est le Courage : à zéro, on s’endort. Contre la Peur, rien ne vaut la Lumière : « Lever la lanterne ».'],
+  coeurs:['Les quatre cœurs','Chaque Égarement a un cœur, et chaque geste une approche. Peur ← Lumière. Chagrin ← Récit. Colère ← Chant. Solitude ← Câlin. Iris raconte (Récit), toi tu portes la lanterne (Lumière). Les gestes les plus efficaces s’affichent en vert pendant les veillées.']}[k];
+ if(!txt)return;return new Promise(res=>{PANEL_BLOQUE=true;const p=$('#panel');p.hidden=false;p.innerHTML=`<div class="card" style="max-width:560px"><h2>${txt[0]}</h2><p>${esc(T(txt[1]))}</p><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b gold" type="button" id="tutOk">J’ai compris</button></div></div>`;
+  const b=$('#tutOk');b.focus({preventScroll:true});b.onclick=()=>{PANEL_BLOQUE=false;p.hidden=true;p.innerHTML='';res()}})}
+$('#bEq').onclick=()=>ouvrir('equipe');$('#bSac').onclick=()=>ouvrir('sac');$('#bQu').onclick=()=>ouvrir('quetes');$('#bCa').onclick=()=>ouvrir('carnet');$('#bAi').onclick=()=>ouvrir('aide');
+$('#bSon').onclick=()=>{ac();SON=!SON;majSon()};
+$('#panel').addEventListener('click',e=>{if(e.target.id==='panel'&&!PANEL_BLOQUE)fermerPanel()});
+
+// ============================================================
+//  DÉFAITE, FINALE
+// ============================================================
+async function apresDefaite(){DEFAITE=false;const perte=Math.floor(J.luc*.25);J.luc-=perte;J.reg=J.camp.reg;J.noeud=J.camp.noeud;vu(J.reg,J.noeud);pos=null;decoCache=null;MODE='carte';
+ J.equipe.forEach(m=>{const s=stats(m);m.cour=s.cour;m.flam=s.flam;m.et={}});majHud();majStrip();sauver();
+ await dire('narr',`Toute l’équipe s’est endormie. Quand vous rouvrez les yeux, vous êtes au coin du feu, ${esc(noeud(J.noeud).nom)}, et quelqu’un vous a couverts d’une couverture. ${perte?perte+' lucioles se sont envolées pendant votre sommeil.':''}`);fermerDlg()}
+async function finale(){const g=G();
+ await dire('narr','Le Grand Éveillé s’est tu. Il vous regarde, les yeux grands ouverts, et il ne bouge plus. Il attend. Il n’a plus peur, il n’est plus triste, il n’est plus seul. Mais il ne sait pas comment on fait pour dormir.');
+ await dire('iris','Il faut lui raconter quelque chose. Pas un rêve de quelqu’un d’autre. Quelque chose de vrai, à lui. Qu’est-ce qu’on lui raconte, {nom} ?');
+ const opts=['Le voyage : la Héronne, le Vent, le Cerf, l’Écho','Brumeuil, ses portes jamais fermées et ses fenêtres entrebâillées','Le réverbère '+(J.f.reverbere||'sans nom')+', aux Prés-Bas, qui attend qu’on rentre'];
+ const c=await choix('Que racontes-tu au Grand Éveillé ?',opts);
+ const rec=[[['toi','Il y avait une Héronne qui avait avalé un rêve pour ne pas oublier. Un Vent qui voulait souffler une fois vers le haut. Un Cerf qui avait peur du noir, et un Écho qui ne savait plus rien dire de neuf.'],['toi','Ils ne voulaient pas mal faire. Ils étaient seuls, ou tristes, ou en colère, ou ils avaient peur. Comme toi. Et maintenant, ils dorment.']],
+  [['toi','En bas, il y a une ville où personne ne ferme sa porte. Même la nuit. Une fente, une chatière, une fenêtre entrebâillée. Ce qui a besoin d’entrer doit pouvoir entrer.'],['toi','Ce soir, la ville a laissé toutes ses fenêtres entrouvertes. Pour nous. Et pour toi aussi, si tu veux.']],
+  [['toi','Aux Prés-Bas, il y a un réverbère tout neuf. Il s’appelle '+(J.f.reverbere||'comme tu voudras')+'. Il veille toute la nuit pour que les autres dorment.'],['toi','C’est ça, un veilleur. Quelqu’un qui reste debout pour que les autres puissent dormir. Mais même les veilleurs ont le droit de passer le relais.']]][c];
+ for(const [q,t] of rec)await dire(q,t);
+ await dire('minute','Et le relais, je le prends. Une horloge ne dort jamais. Je veillerai la Source cette nuit. Tic. Tac. Dors.');
+ await dire('geant','… Tic… tac… C’est… très régulier…');
+ await dire('narr','Les paupières du Grand Éveillé tremblent, se baissent, se relèvent, se baissent encore. Il pose sa tête sur l’oreiller, et pour la première fois depuis mille ans, il ferme les yeux.');
+ await dire('narr','Il rêve. Son premier rêve. On ne sait pas de quoi : il sourit. Le rêve s’envole de sa tête, tout neuf, et c’est le plus beau duvet qu’on ait jamais vu.');
+ await dire('lavandiere','Enfin. Au travail. Tous ces rêves à laver… Vous m’aiderez, la prochaine fois ? Non, ce soir, rentrez. La Lente vous attend.');
+ J.sac.duvet=1;
+ await dire('narr','Minute reste là-haut, perchée sur la tête de lit, à faire tic-tac. Elle redescendra au matin, quand la Lavandière aura fini. Elle a promis.');
+ // la descente
+ MODE='voyage';VOY={de:5,a:0,t0:performance.now()};$('#strip').hidden=true;fermerDlg();await dormir(3200);
+ J.reg=0;J.noeud='ponton';pos=null;decoCache=null;J.f.descendu=1;MODE='carte';majHud();
+ await dire('narr','Au matin, la Lente redescend. La Patiente glisse sur un tapis de duvet blanc, si épais qu’on dirait de la neige qui flotte. Derrière elle, toute la rivière est blanche.');
+ await dire('navette','Le voilà ! Le duvet ! Mes enfants, mes enfants. Ce soir, Brumeuil aura sa brume. Une brume toute neuve, filée avec le premier rêve d’un géant. Je n’ai jamais tissé ça.');
+ if(J.sac.brume){delete J.sac.brume;quete('brume',1);await dire('navette','Et ça… c’est une de mes petites brumes ! Partie il y a des années ! Elle a grandi. Viens, viens, rentre au métier.');}
+ await dire('gardien','La Porte a vu passer la barque, ce matin. Elle a fait sa note de flûte, le la, comme d’habitude. Mais un peu plus longue. Je crois qu’elle vous disait merci.');
+ if(J.f.reverbere)await dire('narr',J.f.reverbere+', le réverbère des Prés-Bas, brille encore alors qu’il fait jour. Personne n’ose lui dire d’éteindre.');
+ delete J.sac.duvet;
+ // Minute redescend ; l'équipe reste complète pour continuer à explorer
+ J.f.fini=Date.now();sauver();
+ return ecranFin()}
+function ecranFin(){return new Promise(res=>{PANEL_BLOQUE=true;const p=$('#panel');p.hidden=false;const min=Math.round((J.tJeu||0)/60000);
+ p.innerHTML=`<div class="card fin"><h1>Fin</h1><p style="font-style:italic;color:var(--dim)">La Remontée de la Lente</p>
+ <p>Ce soir, Brumeuil a sa brume, tissée avec le premier rêve d’un géant.</p>
+ <p>Tu as apaisé <b>${J.apaises}</b> Égarements, rencontré <b>${Object.keys(J.carnet).length}</b> sortes sur ${Object.keys(EGAREMENTS).length}, et mené ton équipe jusqu’au niveau <b>${J.equipe[0].niv}</b>${min?`, en ${min} minutes de jeu`:''}.</p>
+ <p>${Object.keys(QUETES).filter(k=>J.quetes[k]>=QUETES[k].etapes.length-1).length} quêtes accomplies sur ${Object.keys(QUETES).length}.</p>
+ <p style="font-size:16px;color:var(--dim)">La gazette de La Porte Ouverte, L’Écho de la Brume, raconte la suite au dernier numéro.</p>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="b gold" type="button" id="finOk">Continuer à explorer</button></div></div>`;
+ $('#finOk').onclick=()=>{PANEL_BLOQUE=false;p.hidden=true;p.innerHTML='';majStrip();res()}})}
+
+// ============================================================
+//  ÉCRAN TITRE
+// ============================================================
+function titre(){MODE='titre';$('#strip').hidden=true;const sv=charger();const t=$('#titre');t.hidden=false;
+ let saga='';try{const s=JSON.parse(localStorage.getItem('brumeuil.saga')||'{}');if(s.fin)saga='<p style="color:#d8ff7a;font-size:15.5px">Tu as rouvert la Porte. Voici ce qui s’est passé ensuite.</p>'}catch(e){}
+ t.innerHTML=`<div class="card"><h1>La Remontée de la Lente</h1><p class="sous">un jeu de rôle à Brumeuil · après la Seconde de la Porte</p>
+ <p>Chaque nuit, la Lente remonte et emporte les rêves de la ville jusqu’à la Source, où on les lave. Chaque matin, elle redescend avec le duvet des rêves propres, que les Tisserandes filent pour faire la brume. Depuis trois matins, elle redescend vide.</p>${saga}
+ <div id="tNouv" ${sv?'hidden':''}><p style="margin-top:14px">Comment t’appelles-tu ?</p><input class="nom" id="tNom" maxlength="16" placeholder="Ton prénom" autocomplete="off">
+ <div class="choixg" style="justify-content:center"><button class="b on" type="button" data-g="m">Veilleur</button><button class="b" type="button" data-g="f">Veilleuse</button></div></div>
+ <div class="acts">${sv?`<button class="b gold" type="button" id="tCont">Continuer · ${esc(sv.nom)}, ${esc(REGIONS[sv.reg].nom)}</button><button class="b" type="button" id="tNew">Nouvelle partie</button>`:`<button class="b gold" type="button" id="tGo">Partir</button>`}</div>
+ <p class="pied">Une quinzaine de veillées par région, six régions, une équipe de quatre. Compte deux à trois heures pour tout voir. La partie se sauvegarde toute seule.</p></div>`;
+ let genre='m';t.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{genre=b.dataset.g;t.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
+ const go=async()=>{ac();const nom=($('#tNom').value||'').trim()||(genre==='f'?'Lune':'Lou');nouvelle(nom,genre);t.hidden=true;await intro()};
+ if($('#tGo'))$('#tGo').onclick=go;
+ if($('#tNom'))$('#tNom').onkeydown=e=>{if(e.key==='Enter')go()};
+ if($('#tCont'))$('#tCont').onclick=()=>{ac();J=sv;J._t=Date.now();t.hidden=true;demarrer()};
+ if($('#tNew'))$('#tNew').onclick=()=>{const n=$('#tNouv');if(n.hidden){n.hidden=false;$('#tNew').textContent='Effacer et partir';$('#tNom').focus();return}go()}}
+function demarrer(){MODE='carte';pos=null;decoCache=null;majHud();majStrip();indice(null);if(!J.f.fini&&J.f.fin){}}
+async function intro(){demarrer();OCC=true;
+ await dire('narr','Trois matins après la nuit où la Porte s’est rouverte, Brumeuil s’est réveillée avec un drôle de goût dans la bouche : celui d’une ville qui a trop rêvé.');
+ await dire('narr','Au Faubourg, la Mère Navette a regardé la Lente descendre, comme chaque matin. Elle attendait le duvet des rêves lavés, qu’on file pour tisser la brume. La rivière est arrivée vide.');
+ await dire('narr','Le Gardien sans clé t’a fait porter un mot : « Viens aux Prés-Bas, au bout du Chemin de la Porte. Apporte ta lanterne. » Te voilà.');
+ fermerDlg();OCC=false;await evenement('chemin')}
+
+// ============================================================
+//  BOUCLE
+// ============================================================
+function boucle(ts){const t=ts/1000;if(!W)taille();
+ if(MODE==='carte'&&J)dessinerCarte(t);else if(MODE==='combat')dessinerCombat(t);else if(MODE==='voyage')dessinerVoyage(t);else dessinerTitre(t);
+ musique();requestAnimationFrame(boucle)}
+function dessinerTitre(t){const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b1428');gr.addColorStop(1,'#1e3a4a');cx.fillStyle=gr;cx.fillRect(0,0,W,H);const rn=graine(11);for(let i=0;i<120;i++){cx.fillStyle=`rgba(255,250,230,${.2+.5*rn()*(.6+.4*Math.sin(t*2+i))})`;cx.fillRect(rn()*W,rn()*H*.6,1.5,1.5)}
+ lune(W*.82,H*.15,Math.min(W,H)*.05);cx.fillStyle='#132436';cx.beginPath();cx.moveTo(0,H*.7);for(let x=0;x<=W;x+=30)cx.lineTo(x,H*.66-Math.abs(Math.sin(x*.008))*H*.1);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+ cx.fillStyle='#26507a';cx.fillRect(0,H*.8,W,H*.2);cx.strokeStyle='rgba(200,230,255,.3)';for(let i=0;i<24;i++){const x=((i*131+t*30)%W),y=H*.82+(i*29%100)/100*H*.16;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+18,y);cx.stroke()}
+ for(let i=0;i<30;i++){const x=((i*97+t*(14+i%5*3))%W),y=H*.8+(i*53%100)/100*H*.18-Math.sin(t+i)*3;cx.fillStyle=`rgba(255,250,240,${.5+.3*Math.sin(t*2+i)})`;cx.beginPath();cx.ellipse(x,y,5,2.4,0,0,7);cx.fill()}}
+
+taille();majSon();titre();requestAnimationFrame(boucle);
+</script>
+<script src="../appli.js" data-racine="../" defer></script></body>
+</html>

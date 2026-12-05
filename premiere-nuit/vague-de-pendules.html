@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="../icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="../icones/favicon.png">
+<title>Vague de pendules</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a quiet physics toy
+   IDEA une rangée de pendules de longueurs différentes, lâchés ensemble : ils se désaccordent, dessinent des vagues, puis se retrouvent
+   PICTURE the pendulums seen from above, bobs leaving light trails, a cycle bar showing when they'll realign
+   COLOUR deep ink #0e1420, bobs along a warm-to-cool spectrum, brass accent #d9a441
+   TYPE DM Serif Display + DM Sans
+   LAYOUT header + controls, canvas fills the rest, cycle bar beneath */
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:#0e1420;color:#e8ecf4;font:16px/1.5 'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 8px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{font:400 clamp(28px,4vw,40px)/1.05 'DM Serif Display',Georgia,serif;margin:0}
+.sub{color:#a9b3c6;font-size:15px;margin:0;flex:1 1 280px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.ctl label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.ctl input{accent-color:#d9a441;width:120px;height:28px}
+.ctl output{font-weight:400;color:#a9b3c6;font-variant-numeric:tabular-nums;min-width:2ch}
+button{font:700 14px 'DM Sans',sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid #3a4660;background:transparent;color:#e8ecf4}
+button:hover{border-color:#fff}
+.stage{position:relative;flex:1;min-height:260px;margin:0 max(4vw,16px)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.cyc{display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px) max(14px,env(safe-area-inset-bottom,0px));font-size:14px;color:#a9b3c6;font-variant-numeric:tabular-nums}
+.track{flex:1;height:8px;border-radius:4px;background:#1f2940;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:#d9a441;border-radius:4px}
+</style>
+<header><h1>Vague de pendules</h1><p class="sub">Chaque pendule est un peu plus court que son voisin. Lâchés ensemble, ils se désaccordent, dessinent des serpents et des tresses, puis se retrouvent alignés à la fin du cycle.</p>
+<div class="ctl"><label>Pendules <input type="range" id="n" min="6" max="30" value="18"><output id="no">18</output></label><label>Vitesse <input type="range" id="sp" min="1" max="6" value="1"><output id="spo">×1</output></label><button id="rs">Lâcher à nouveau</button></div></header>
+<div class="stage" id="st"><canvas id="c"></canvas></div>
+<div class="cyc"><span>Cycle</span><div class="track"><i id="tr"></i></div><span id="tt">0 s / 60 s</span></div>
+<script>
+{
+const st=document.getElementById('st'),cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H,N=18,SPD=1,t=0,last=0;const T=60,BASE=40;
+function size(){const d=devicePixelRatio||1;W=st.clientWidth;H=st.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+const hue=i=>`hsl(${20+i/(N-1)*200} 85% 62%)`;
+function draw(){
+ x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.09)';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+ const top=24,bot=H-24,gap=(bot-top)/(N-1||1),cx=W/2,A=Math.min(W*.42,520);
+ x.strokeStyle='rgba(217,164,65,.5)';x.lineWidth=2;x.beginPath();x.moveTo(cx,top-14);x.lineTo(cx,bot+14);x.stroke();
+ for(let i=0;i<N;i++){const f=(BASE+i)/T,px=cx+A*Math.sin(2*Math.PI*f*t)*.95,py=top+i*gap;
+  x.strokeStyle='rgba(200,210,230,.18)';x.lineWidth=1;x.beginPath();x.moveTo(cx,py);x.lineTo(px,py);x.stroke();
+  const r=Math.max(4,Math.min(11,gap*.32));x.fillStyle=hue(i);x.shadowColor=hue(i);x.shadowBlur=14;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.shadowBlur=0}
+ const ph=t%T;document.getElementById('tr').style.width=(ph/T*100)+'%';document.getElementById('tt').textContent=`${Math.floor(ph)} s / ${T} s`}
+function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;for(let k=0;k<3;k++){t+=dt*SPD/3;draw()}requestAnimationFrame(loop)}
+const $=id=>document.getElementById(id);
+$('n').oninput=e=>{N=+e.target.value;$('no').textContent=N;t=0};
+$('sp').oninput=e=>{SPD=+e.target.value;$('spo').textContent='×'+SPD};
+$('rs').onclick=()=>{t=0};
+new ResizeObserver(size).observe(st);size();t=7;requestAnimationFrame(loop);
+}
+</script>
+<script src="../appli.js" data-racine="../" defer></script>
