@@ -4,6 +4,7 @@
 <meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1024"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Porte Ouverte"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><link rel="icon" type="image/png" href="icones/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Porte Ouverte</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1024'/%3E%3Cpath d='M9 28V14a7 7 0 0 1 14 0v14z' fill='%23ffcf6a'/%3E%3Cpath d='M9 28V14l6 1.6V27z' fill='%230b1024'/%3E%3Cpath d='M6 28.5h20' stroke='%23d9b46a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +47,8 @@ section.grp>h2 small{font-family:'EB Garamond';font-style:italic;font-size:16px;
 #pensee .m{font-family:'IM Fell French Canon';font-size:24px;color:var(--gold)}
 #pensee p{margin:6px 0 0;font-style:italic;color:#cfc4a8}
 #pensee button{margin-top:10px;background:none;border:1px solid var(--line);color:var(--dim);border-radius:16px;padding:4px 12px;font:inherit;font-size:15px;cursor:pointer}
-footer{text-align:center;color:#6a6a88;font-size:14px;padding:10px 16px 30px}
+footer{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--dim);font-size:15px;font-style:italic;padding:18px 16px 34px;border-top:1px solid var(--line);max-width:1060px;margin:0 auto}
+footer .po-pied-sceau{width:22px;height:26px;color:var(--gold)}
 .where{font-size:14px;color:var(--dim);text-align:center;margin-top:6px}
 
 #hero[data-moment=jour] #heroTxt p{color:#26304a}#hero[data-moment=jour] #heroTxt h1{text-shadow:0 2px 16px #3a465a}
@@ -190,7 +192,7 @@ footer{text-align:center;color:#6a6a88;font-size:14px;padding:10px 16px 30px}
  <p class="where" id="where"></p>
 </main>
 <div id="chambre" hidden role="dialog" aria-modal="true" aria-label="La Chambre du Fil"><canvas id="chCv"></canvas><div id="chNoeuds"></div><div class="ch-txt"><h2 id="chT">La Chambre du Fil</h2><p id="chP"></p><div id="chVers"></div><div id="chPoeme"></div><div class="ch-bt"><button id="chCopie" type="button" hidden>Recopier mon poème</button><button id="chRe" type="button" hidden>Renouer autrement</button><button id="chFerme" type="button">Revenir sous la Porte</button></div></div></div>
-<footer>Brumeuil, le monde de la Porte Ouverte. Toutes ces pages fonctionnent hors ligne.</footer>
+<footer><svg class="po-pied-sceau" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 23V10l6 1.5V22z" fill="currentColor"/></svg><span>Brumeuil, le monde de la Porte Ouverte. Toutes ces pages fonctionnent hors ligne.</span></footer>
 <script>
 // ============================================================
 //  BRUMEUIL — le monde de la Porte Ouverte
@@ -1034,5 +1036,5 @@ function nuitColline(){const ov=document.createElement('div');ov.id='nuit';ov.in
 gazette(false);
 if(location.hash==='#gazette')setTimeout(()=>$('#gazette').scrollIntoView(),300);
 </script>
-<script src="appli.js" data-racine="" data-portail defer></script></body>
+<!--po-charte--><style>:root{--po-nuit:#0b1024;--po-velours:#121a36;--po-trait:#2a3560;--po-or:#d9b46a;--po-flamme:#ffcf6a;--po-parchemin:#efe3c6;--po-brume:#a9a08a;--po-titre:'IM Fell French Canon',Georgia,serif;--po-texte:'EB Garamond',Georgia,serif;--po-main:Caveat,cursive}::selection{background:var(--po-or);color:#1a1408}.po-sceau{position:fixed;left:0;top:max(calc(env(safe-area-inset-top,0px) + 8px),calc(34% - 58px));z-index:2147483000;width:38px;height:46px;display:grid;place-items:center;padding:0;border:1px solid var(--po-or);border-left:0;border-radius:0 14px 14px 0;background:rgba(18,26,54,.9);color:var(--po-flamme);cursor:pointer;box-shadow:3px 4px 14px rgba(0,0,0,.45);opacity:.72;transition:opacity .2s,width .2s;-webkit-tap-highlight-color:transparent}.po-sceau:hover,.po-sceau:focus-visible,.po-sceau[aria-expanded=true]{opacity:1;width:44px}.po-sceau:focus-visible,.po-volet a:focus-visible,.po-volet button:focus-visible{outline:2px solid var(--po-flamme);outline-offset:2px}.po-sceau svg{width:20px;height:24px}.po-volet{position:fixed;left:52px;top:max(calc(env(safe-area-inset-top,0px) + 8px),calc(34% - 58px));z-index:2147483001;width:min(300px,calc(100vw - 68px));box-sizing:border-box;background:var(--po-velours);color:var(--po-parchemin);border:1px solid var(--po-or);border-radius:16px;padding:16px 16px 14px;font:16px/1.45 var(--po-texte);box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:left}.po-volet[hidden]{display:none}.po-volet .po-marque{display:flex;align-items:center;gap:10px;font:22px/1.1 var(--po-titre);color:var(--po-or);margin:0 0 4px}.po-volet .po-marque svg{width:26px;height:30px;flex:none}.po-volet .po-fil{margin:0 0 12px;color:var(--po-brume);font-size:15px}.po-volet .po-fil b{color:var(--po-parchemin);font-weight:600}.po-volet .po-ici{margin:0 0 12px;font:21px/1.2 var(--po-main);color:var(--po-flamme)}.po-volet a.po-bt{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border-radius:22px;padding:0 18px;border:1px solid var(--po-or);background:var(--po-or);color:#1a1408;text-decoration:none;font:600 17px var(--po-texte)}.po-volet a.po-bt:hover{background:var(--po-flamme)}.po-volet .po-pied{margin:12px 0 0;font-size:13px;color:var(--po-brume);font-style:italic}.po-volet .po-x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;color:var(--po-brume);font:22px/1 sans-serif;cursor:pointer;border-radius:50%}@media (max-width:520px){.po-sceau{width:30px;height:40px}.po-sceau svg{width:16px;height:20px}.po-sceau:hover,.po-sceau:focus-visible,.po-sceau[aria-expanded=true]{width:36px}.po-volet{left:42px}}@media print{.po-sceau,.po-volet{display:none!important}}</style><!--/po-charte--><script src="appli.js" data-racine="" data-portail defer></script></body>
 </html>

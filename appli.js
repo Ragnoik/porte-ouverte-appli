@@ -16,7 +16,7 @@
  document.head.appendChild(css);
  var PORTE='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 23V10l6 1.5V22z" fill="currentColor"/></svg>';
  // Dans l'appli installée, il n'y a pas de bouton « retour » du navigateur : un petit onglet ramène à la Porte.
- if(appli&&!PORTAIL){
+ if(appli&&!PORTAIL&&!document.querySelector('.po-sceau')){
   var a=document.createElement('a');a.className='po-porte';a.href=R+'la-porte-ouverte.html';a.title='Revenir à la Porte';a.setAttribute('aria-label','Revenir à la Porte');a.innerHTML=PORTE;
   document.body.appendChild(a);
  }
