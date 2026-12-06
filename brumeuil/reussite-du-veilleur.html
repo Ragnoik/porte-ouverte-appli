@@ -252,9 +252,17 @@ const CANON={
   {date:'2 novembre',nom:'La Nuit des Choses Rendues',texte:'Le Bureau des Objets Perdus ouvre ses portes en grand. Ce qui n’a pas été réclamé de l’année est offert au premier qui raconte une belle histoire.'},
   {date:'Le soir le plus long',nom:'La Veillée',texte:'Tout le monde reste éveillé jusqu’à l’aube autour du Feu du Parc. Gaspard raconte la Nuit de trois jours.'},
   {date:'24 décembre',nom:'La Nuit des Fenêtres',texte:'Chaque maison pose une bougie à sa fenêtre entrebâillée, pour ceux qui marchent tard. Les chats font la tournée des bougies.'},
+  {date:'2 février',nom:'La Nuit des Lunes Rondes',texte:'Marcel fait sauter ses crêpes si haut, par la cheminée du fournil, qu’on les confond avec la lune. Il faut en attraper une avant minuit.'},
+  {date:'1er avril',nom:'La Sortie des Poissons-lecteurs',texte:'Une fois l’an, les Poissons-lecteurs quittent la Bibliothèque Inondée et nagent dans la brume, à hauteur des fenêtres. Ils lisent par-dessus les épaules.'},
+  {date:'22 septembre',nom:'La Nuit Égale',texte:'Le jour et la nuit font la même longueur. Les Horloges sauvages s’arrêtent une seconde pour vérifier, puis repartent en se disputant.'},
+  {date:'31 octobre',nom:'La Nuit des Masques de Brume',texte:'Les Tisserandes tissent des masques de brume. On les porte pour aller dire bonsoir aux Ombres sans qu’elles aient peur.'},
+  {date:'6 décembre',nom:'La Tournée des Sabots',texte:'Les enfants posent un sabot sous l’arche de la Porte. Au matin, chacun y trouve un petit rouage doré de l’Horlogerie Pendule, qui fait tic-tac pour de rire.'},
+  {date:'31 décembre',nom:'La Dernière Seconde',texte:'Sur la Place du Carillon, on guette la dernière seconde de l’année. Augustin la sonne si doucement que toute la ville retient son souffle.'},
   {date:'1er janvier',nom:'Le Fil Neuf',texte:'Au premier matin de l’année, la Mère Navette noue un fil neuf au métier du Faubourg. On dit que toute l’année tiendra à ce nœud-là.'},
  ],
  lexique:[
+  {mot:'Signer le Registre',def:'Écrire son nom dans le gros registre posé sous l’arche de la Porte. Ensuite, toute la ville s’en souvient. Par extension : arriver pour de bon.'},
+  {mot:'Accrocher une lanterne',def:'Laisser un mot à quelqu’un qu’on aime bien, sans attendre de réponse.'},
   {mot:'Laisser la porte ouverte',def:'Être accueillant. Par extension : ne pas finir une dispute.'},
   {mot:'Avoir une lanterne dans la poche',def:'Garder espoir, même quand il fait très noir.'},
   {mot:'Ratisser large',def:'Penser à beaucoup de choses en même temps, comme Basile.'},
@@ -498,6 +506,12 @@ var ALMANACH=(function(){
   {m:10,j:2,nom:'La Nuit des Choses Rendues',txt:'Le Bureau des Objets Perdus ouvre grand ses portes. Ce qui n’a pas été réclamé est offert à qui raconte une belle histoire.'},
   {m:11,j:21,nom:'La Veillée',txt:'Le soir le plus long : tout le monde reste éveillé autour du Feu du Parc, et Gaspard raconte la Nuit de trois jours.'},
   {m:11,j:24,nom:'La Nuit des Fenêtres',txt:'Chaque maison pose une bougie à sa fenêtre entrebâillée, pour ceux qui marchent tard. Les chats font la tournée des bougies.'},
+  {m:1,j:2,nom:'La Nuit des Lunes Rondes',txt:'Marcel fait sauter ses crêpes si haut, par la cheminée du fournil, qu’on les confond avec la lune. Il faut en attraper une avant minuit.'},
+  {m:3,j:1,nom:'La Sortie des Poissons-lecteurs',txt:'Une fois l’an, les Poissons-lecteurs quittent la Bibliothèque Inondée et nagent dans la brume, à hauteur des fenêtres. Ils lisent par-dessus les épaules.'},
+  {m:8,j:22,nom:'La Nuit Égale',txt:'Le jour et la nuit font exactement la même longueur. Les Horloges sauvages s’arrêtent une seconde pour vérifier, puis repartent en se disputant.'},
+  {m:9,j:31,nom:'La Nuit des Masques de Brume',txt:'Les Tisserandes tissent des masques de brume. On les porte pour aller dire bonsoir aux Ombres sans qu’elles aient peur.'},
+  {m:11,j:6,nom:'La Tournée des Sabots',txt:'Les enfants posent un sabot sous l’arche de la Porte. Au matin, chacun y trouve un petit rouage doré de l’Horlogerie Pendule, qui fait tic-tac pour de rire.'},
+  {m:11,j:31,nom:'La Dernière Seconde',txt:'Sur la Place du Carillon, on guette la dernière seconde de l’année. Augustin la sonne si doucement que toute la ville retient son souffle pour l’entendre.'},
   {m:0,j:1,nom:'Le Fil Neuf',txt:'Au premier matin de l’année, la Mère Navette noue un fil neuf au métier du Faubourg. On dit que toute l’année tiendra à ce nœud-là.'}
  ];
  function fetesDu(d){var r=[],l=lune(d);
@@ -934,5 +948,439 @@ var aide=null;function fermerAide(){if(aide){aide.remove();aide=null}}
 })();
 
 </script>
-<!--po-charte--><style>:root{--po-nuit:#0b1024;--po-velours:#121a36;--po-trait:#2a3560;--po-or:#d9b46a;--po-flamme:#ffcf6a;--po-parchemin:#efe3c6;--po-brume:#a9a08a;--po-titre:'IM Fell French Canon',Georgia,serif;--po-texte:'EB Garamond',Georgia,serif;--po-main:Caveat,cursive}::selection{background:var(--po-or);color:#1a1408}.po-sceau{position:fixed;left:0;top:max(calc(env(safe-area-inset-top,0px) + 8px),calc(34% - 58px));z-index:2147483000;width:38px;height:46px;display:grid;place-items:center;padding:0;border:1px solid var(--po-or);border-left:0;border-radius:0 14px 14px 0;background:rgba(18,26,54,.9);color:var(--po-flamme);cursor:pointer;box-shadow:3px 4px 14px rgba(0,0,0,.45);opacity:.72;transition:opacity .2s,width .2s;-webkit-tap-highlight-color:transparent}.po-sceau:hover,.po-sceau:focus-visible,.po-sceau[aria-expanded=true]{opacity:1;width:44px}.po-sceau:focus-visible,.po-volet a:focus-visible,.po-volet button:focus-visible{outline:2px solid var(--po-flamme);outline-offset:2px}.po-sceau svg{width:20px;height:24px}.po-volet{position:fixed;left:52px;top:max(calc(env(safe-area-inset-top,0px) + 8px),calc(34% - 58px));z-index:2147483001;width:min(300px,calc(100vw - 68px));box-sizing:border-box;background:var(--po-velours);color:var(--po-parchemin);border:1px solid var(--po-or);border-radius:16px;padding:16px 16px 14px;font:16px/1.45 var(--po-texte);box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:left}.po-volet[hidden]{display:none}.po-volet .po-marque{display:flex;align-items:center;gap:10px;font:22px/1.1 var(--po-titre);color:var(--po-or);margin:0 0 4px}.po-volet .po-marque svg{width:26px;height:30px;flex:none}.po-volet .po-fil{margin:0 0 12px;color:var(--po-brume);font-size:15px}.po-volet .po-fil b{color:var(--po-parchemin);font-weight:600}.po-volet .po-ici{margin:0 0 12px;font:21px/1.2 var(--po-main);color:var(--po-flamme)}.po-volet a.po-bt{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border-radius:22px;padding:0 18px;border:1px solid var(--po-or);background:var(--po-or);color:#1a1408;text-decoration:none;font:600 17px var(--po-texte)}.po-volet a.po-bt:hover{background:var(--po-flamme)}.po-volet .po-pied{margin:12px 0 0;font-size:13px;color:var(--po-brume);font-style:italic}.po-volet .po-x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;color:var(--po-brume);font:22px/1 sans-serif;cursor:pointer;border-radius:50%}@media (max-width:520px){.po-sceau{width:30px;height:40px}.po-sceau svg{width:16px;height:20px}.po-sceau:hover,.po-sceau:focus-visible,.po-sceau[aria-expanded=true]{width:36px}.po-volet{left:42px}}@media print{.po-sceau,.po-volet{display:none!important}}</style><script>(function(){if(window.__poCharte)return;window.__poCharte=1;var LOCAL=(location.protocol==='file:'||location.hostname.indexOf('claude')<0);var hub=LOCAL?'../la-porte-ouverte.html':'https://claude.ai/artifact/DFtNi91TVBifMrVo5JFaNq';function go(){if(!document.querySelector('link[rel~="icon"]')){var l=document.createElement('link');l.rel='icon';l.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1024'/%3E%3Cpath d='M9 28V14a7 7 0 0 1 14 0v14z' fill='%23ffcf6a'/%3E%3Cpath d='M9 28V14l6 1.6V27z' fill='%230b1024'/%3E%3Cpath d='M6 28.5h20' stroke='%23d9b46a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E";document.head.appendChild(l)}var b=document.createElement('button');b.type='button';b.className='po-sceau';b.setAttribute('aria-label','La Porte Ouverte : revenir au portail');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 23V10l6 1.5V22z" fill="currentColor"/></svg>';var v=document.createElement('div');v.className='po-volet';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-label','La Porte Ouverte');v.innerHTML='<button type="button" class="po-x" aria-label="Fermer">×</button><p class="po-marque">'+'<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 23V10l6 1.5V22z" fill="currentColor"/></svg>'+'La Porte Ouverte</p>'+'<p class="po-fil">'+'<b>La Porte Ouverte</b> › Brumeuil'+'</p><p class="po-ici">'+'La Réussite du Veilleur'+'</p>'+'<a class="po-bt" href="'+hub+'"'+(LOCAL?'':' target="_blank" rel="noopener"')+'>Revenir sous la Porte</a>'+'<p class="po-pied">Brumeuil et la Porte Ouverte · tout fonctionne hors ligne.</p>';function ouvre(o){v.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o)v.querySelector('a').focus()}b.onclick=function(e){e.stopPropagation();ouvre(v.hidden)};v.querySelector('.po-x').onclick=function(){ouvre(false);b.focus()};v.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();ouvre(false);b.focus()}});v.addEventListener('pointerdown',function(e){e.stopPropagation()});v.addEventListener('click',function(e){e.stopPropagation()});document.addEventListener('pointerdown',function(e){if(!v.hidden&&e.target!==b&&!b.contains(e.target))ouvre(false)},true);document.body.appendChild(b);document.body.appendChild(v)}if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();</script><!--/po-charte--><script src="../appli.js" data-racine="../" defer></script></body>
+<!--po-charte--><style>:root{--po-nuit:#0b1024;--po-velours:#121a36;--po-trait:#2a3560;--po-or:#d9b46a;--po-flamme:#ffcf6a;--po-parchemin:#efe3c6;--po-brume:#a9a08a;--po-titre:'IM Fell French Canon',Georgia,serif;--po-texte:'EB Garamond',Georgia,serif;--po-main:Caveat,cursive}::selection{background:var(--po-or);color:#1a1408}.po-sceau{position:fixed;left:0;top:max(calc(env(safe-area-inset-top,0px) + 8px),calc(34% - 58px));z-index:2147483000;width:38px;height:46px;display:grid;place-items:center;padding:0;border:1px solid var(--po-or);border-left:0;border-radius:0 14px 14px 0;background:rgba(18,26,54,.9);color:var(--po-flamme);cursor:pointer;box-shadow:3px 4px 14px rgba(0,0,0,.45);opacity:.72;transition:opacity .2s,width .2s;-webkit-tap-highlight-color:transparent}.po-sceau:hover,.po-sceau:focus-visible,.po-sceau[aria-expanded=true]{opacity:1;width:44px}.po-sceau:focus-visible,.po-volet a:focus-visible,.po-volet button:focus-visible{outline:2px solid var(--po-flamme);outline-offset:2px}.po-sceau svg{width:20px;height:24px}.po-volet{position:fixed;left:52px;top:max(calc(env(safe-area-inset-top,0px) + 8px),calc(34% - 58px));z-index:2147483001;width:min(300px,calc(100vw - 68px));box-sizing:border-box;background:var(--po-velours);color:var(--po-parchemin);border:1px solid var(--po-or);border-radius:16px;padding:16px 16px 14px;font:16px/1.45 var(--po-texte);box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:left}.po-volet[hidden]{display:none}.po-volet .po-marque{display:flex;align-items:center;gap:10px;font:22px/1.1 var(--po-titre);color:var(--po-or);margin:0 0 4px}.po-volet .po-marque svg{width:26px;height:30px;flex:none}.po-volet .po-fil{margin:0 0 12px;color:var(--po-brume);font-size:15px}.po-volet .po-fil b{color:var(--po-parchemin);font-weight:600}.po-volet .po-ici{margin:0 0 12px;font:21px/1.2 var(--po-main);color:var(--po-flamme)}.po-volet a.po-bt{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border-radius:22px;padding:0 18px;border:1px solid var(--po-or);background:var(--po-or);color:#1a1408;text-decoration:none;font:600 17px var(--po-texte)}.po-volet a.po-bt:hover{background:var(--po-flamme)}.po-volet .po-pied{margin:12px 0 0;font-size:13px;color:var(--po-brume);font-style:italic}.po-volet .po-x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;color:var(--po-brume);font:22px/1 sans-serif;cursor:pointer;border-radius:50%}@media (max-width:520px){.po-sceau{width:30px;height:40px}.po-sceau svg{width:16px;height:20px}.po-sceau:hover,.po-sceau:focus-visible,.po-sceau[aria-expanded=true]{width:36px}.po-volet{left:42px}}@media print{.po-sceau,.po-volet{display:none!important}}</style><script>(function(){if(window.__poCharte)return;window.__poCharte=1;var LOCAL=(location.protocol==='file:'||location.hostname.indexOf('claude')<0);var hub=LOCAL?'../la-porte-ouverte.html':'https://claude.ai/artifact/DFtNi91TVBifMrVo5JFaNq';function go(){if(!document.querySelector('link[rel~="icon"]')){var l=document.createElement('link');l.rel='icon';l.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1024'/%3E%3Cpath d='M9 28V14a7 7 0 0 1 14 0v14z' fill='%23ffcf6a'/%3E%3Cpath d='M9 28V14l6 1.6V27z' fill='%230b1024'/%3E%3Cpath d='M6 28.5h20' stroke='%23d9b46a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E";document.head.appendChild(l)}var b=document.createElement('button');b.type='button';b.className='po-sceau';b.setAttribute('aria-label','La Porte Ouverte : revenir au portail');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 23V10l6 1.5V22z" fill="currentColor"/></svg>';var v=document.createElement('div');v.className='po-volet';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-label','La Porte Ouverte');v.innerHTML='<button type="button" class="po-x" aria-label="Fermer">×</button><p class="po-marque">'+'<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 23V10l6 1.5V22z" fill="currentColor"/></svg>'+'La Porte Ouverte</p>'+'<p class="po-fil">'+'<b>La Porte Ouverte</b> › Brumeuil'+'</p><p class="po-ici">'+'La Réussite du Veilleur'+'</p>'+'<a class="po-bt" href="'+hub+'"'+(LOCAL?'':' target="_blank" rel="noopener"')+'>Revenir sous la Porte</a>'+'<p class="po-pied">Brumeuil et la Porte Ouverte · tout fonctionne hors ligne.</p>';function ouvre(o){v.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o)v.querySelector('a').focus()}b.onclick=function(e){e.stopPropagation();ouvre(v.hidden)};v.querySelector('.po-x').onclick=function(){ouvre(false);b.focus()};v.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();ouvre(false);b.focus()}});v.addEventListener('pointerdown',function(e){e.stopPropagation()});v.addEventListener('click',function(e){e.stopPropagation()});document.addEventListener('pointerdown',function(e){if(!v.hidden&&e.target!==b&&!b.contains(e.target))ouvre(false)},true);document.body.appendChild(b);document.body.appendChild(v)}if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();</script><script>window.__PO_CFG={"rel": "brumeuil/reussite-du-veilleur.html", "portail": false, "titre": "La Réussite du Veilleur", "appli": "https://ragnoik.github.io/porte-ouverte-appli/"};</script><script>// La Porte commune : ce qui relie toutes les pages de la Porte Ouverte.
+// Injecté au build par charte.py, après le sceau. Configuration : window.__PO_CFG={rel,portail,titre,hub}.
+//  1. Le Registre (ton nom, demandé une fois) et le Coffre (sauvegarde unique, à emporter d'un appareil à l'autre)
+//  2. Le premier soir (parcours de première visite, sur le portail)
+//  3. Les fêtes de Brumeuil au vrai calendrier (décor et ruban sur chaque page ces jours-là)
+//  4. Le Souffle de la Porte (ambiance sonore commune, générée en direct)
+//  5. Les Lanternes (livre d'or : un ami écrit une lanterne, elle voyage en petit code)
+(function(){
+if(window.PORTE)return;
+var CFG=window.__PO_CFG||{rel:'',portail:false,titre:'',hub:'la-porte-ouverte.html'};
+var LOCAL=(location.protocol==='file:'||location.hostname.indexOf('claude')<0);
+var PORTAIL=!!CFG.portail;
+function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ls(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function lj(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sj(k,v){ls(k,JSON.stringify(v))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function el(t,cl,h){var e=document.createElement(t);if(cl)e.className=cl;if(h!=null)e.innerHTML=h;return e}
+var REDUIT=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ------------------------------------------------------------------ 1. Registre
+var K_PROFIL='porte.profil';
+function profil(){var p=lj(K_PROFIL,null);return p&&p.nom?p:null}
+function nom(){var p=profil();return p?p.nom:''}
+function setProfil(n,g){n=String(n||'').trim().slice(0,22);if(!n)return null;var p=profil()||{depuis:Date.now()};p.nom=n;p.genre=g==='f'?'f':'m';sj(K_PROFIL,p);majNom();return p}
+function accord(m,f){var p=profil();return p&&p.genre==='f'?f:m}
+function salut(){var h=new Date().getHours();return h>=5&&h<18?'Bonjour':'Bonsoir'}
+var nomListeners=[];function majNom(){nomListeners.forEach(function(f){try{f()}catch(e){}})}
+
+// Visites : chaque page note qu'on y est passé (sert au premier soir, hors ligne et dans l'appli)
+(function(){if(!CFG.rel||PORTAIL)return;var v=lj('porte.visites',{});v[CFG.rel]=Date.now();sj('porte.visites',v)})();
+
+// ------------------------------------------------------------------ 1b. Le Coffre
+var PREFIXES=['porte.','brumeuil','bop.','boul.','cauch.','contes.','metier.','ombres.','radio.','reussite.','toits.','brumeneuve','veilleur-de-minuit','carnet-kept','lanterne-best'];
+var NOMS={'porte.':'la Porte (ton nom, tes lanternes)','brumeuil.fil':'le Fil d’Argent','brumeuil.carnet':'le Carnet de voyage','brumeuil.saga':'La Seconde de la Porte','brumeuil.rpg':'La Remontée de la Lente','brumeuil-bd':'Minute et les Horloges sauvages','brumeuil-cloches':'Les Cloches d’Augustin','brumeuil.saison':'les réglages des saisons','bop.':'Le Bureau des Objets Perdus','boul.':'Le Grimoire de la Boulangerie','cauch.':'Les Attrapeurs de Cauchemars','contes.':'les Contes','metier.':'Le Métier des Tisserandes','ombres.':'Le Théâtre des Ombres','radio.':'Radio Brumeuil','reussite.':'La Réussite du Veilleur','toits.':'Les Élections des Toits','brumeneuve':'Brumeneuve','veilleur-de-minuit':'Le Veilleur de Minuit','carnet-kept':'le Carnet de nuit','lanterne-best':'La Lanterne du Marais'};
+function aNous(k){for(var i=0;i<PREFIXES.length;i++)if(k.indexOf(PREFIXES[i])===0)return true;return false}
+function quoi(k){var best='',n='';for(var p in NOMS)if(k.indexOf(p)===0&&p.length>best.length){best=p;n=NOMS[p]}return n||k}
+function cles(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(aNous(k)&&k!=='porte.appli.aide')o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function contenu(o){var s={};Object.keys(o).forEach(function(k){s[quoi(k)]=1});return Object.keys(s)}
+function coffre(){return {porte:'coffre',v:1,date:new Date().toISOString(),nom:nom(),depuis:LOCAL?'appareil':'en ligne',cles:cles()}}
+function b64(u8){var s='';for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function deb64(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function flux(u8,C){return new Response(new Blob([u8]).stream().pipeThrough(new C('deflate-raw'))).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+function versCode(obj,pre){var u=new TextEncoder().encode(JSON.stringify(obj));
+ if(window.CompressionStream)return flux(u,CompressionStream).then(function(z){return pre+'1.'+b64(z)}).catch(function(){return pre+'0.'+b64(u)});
+ return Promise.resolve(pre+'0.'+b64(u))}
+function depuisCode(code,pre){code=String(code||'').replace(/\s+/g,'');var i=code.indexOf(pre);if(i<0)return Promise.reject(new Error('code'));code=code.slice(i+pre.length);
+ var z=code[0]==='1',u;try{u=deb64(code.slice(2))}catch(e){return Promise.reject(e)}
+ var p=z?(window.DecompressionStream?flux(u,DecompressionStream):Promise.reject(new Error('dz'))):Promise.resolve(u);
+ return p.then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+function lireCoffre(texte){texte=String(texte||'').trim();
+ if(texte[0]==='{'){try{var o=JSON.parse(texte);if(o&&o.porte==='coffre')return Promise.resolve(o)}catch(e){}return Promise.reject(new Error('json'))}
+ return depuisCode(texte,'COFFRE').then(function(o){if(!o||o.porte!=='coffre')throw new Error('pas un coffre');return o})}
+function ouvrirCoffre(o,fusion){var n=0;if(!fusion){Object.keys(cles()).forEach(function(k){if(k!=='porte.appli.aide')ls(k,null)})}
+ Object.keys(o.cles||{}).forEach(function(k){if(aNous(k)){ls(k,o.cles[k]);n++}});return n}
+function nomFichier(){var d=new Date();return 'coffre-porte-ouverte-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json'}
+function emporter(){var blob=new Blob([JSON.stringify(coffre())],{type:'application/json'}),nf=nomFichier();
+ try{var f=new File([blob],nf,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/.test(navigator.userAgent))return navigator.share({files:[f],title:'Mon coffre de la Porte Ouverte'}).then(function(){return 'partage'}).catch(function(){return telecharge(blob,nf)})}catch(e){}
+ return Promise.resolve(telecharge(blob,nf))}
+function telecharge(blob,nf){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nf;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return 'fichier'}
+function copier(t,ta){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true}).catch(function(){return sel(ta)});return Promise.resolve(sel(ta))}
+function sel(ta){if(!ta)return false;ta.focus();ta.select();try{return document.execCommand('copy')}catch(e){return false}}
+
+// ------------------------------------------------------------------ styles communs
+var CSS=
+'.po-mod{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;background:rgba(5,8,20,.72);padding:16px;box-sizing:border-box;font:17px/1.5 var(--po-texte,Georgia,serif);color:var(--po-parchemin,#efe3c6)}'+
+'.po-mod[hidden]{display:none}'+
+'.po-boite{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:var(--po-velours,#121a36);border:1px solid var(--po-or,#d9b46a);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.7);text-align:left}'+
+'.po-boite h2{font:28px/1.15 var(--po-titre,Georgia,serif);color:var(--po-or,#d9b46a);margin:0 0 8px;font-weight:400}'+
+'.po-boite h3{font:20px/1.2 var(--po-titre,Georgia,serif);color:var(--po-or,#d9b46a);margin:16px 0 6px;font-weight:400}'+
+'.po-boite p{margin:0 0 10px}.po-boite .po-doux{color:var(--po-brume,#a9a08a);font-size:15px}'+
+'.po-boite .po-main{font:24px/1.2 var(--po-main,cursive);color:var(--po-flamme,#ffcf6a)}'+
+'.po-x2{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--po-brume,#a9a08a);font:24px/1 sans-serif;cursor:pointer;border-radius:50%}'+
+'.po-rang{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px;align-items:center}'+
+'.po-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;box-sizing:border-box;border-radius:22px;padding:0 18px;border:1px solid var(--po-or,#d9b46a);background:none;color:var(--po-or,#d9b46a);font:600 16px var(--po-texte,Georgia,serif);cursor:pointer;text-decoration:none}'+
+'.po-b:hover{color:var(--po-flamme,#ffcf6a);border-color:var(--po-flamme,#ffcf6a)}'+
+'.po-b.plein{background:var(--po-or,#d9b46a);color:#1a1408}.po-b.plein:hover{background:var(--po-flamme,#ffcf6a);color:#1a1408}'+
+'.po-b:disabled{opacity:.45;cursor:default}'+
+'.po-b:focus-visible,.po-x2:focus-visible,.po-choix:focus-visible{outline:2px solid var(--po-flamme,#ffcf6a);outline-offset:2px}'+
+'.po-champ{display:block;width:100%;box-sizing:border-box;background:#0b1024;color:var(--po-parchemin,#efe3c6);border:1px solid var(--po-trait,#2a3560);border-radius:12px;padding:10px 12px;font:16px/1.4 var(--po-texte,Georgia,serif)}'+
+'.po-champ:focus{outline:none;border-color:var(--po-or,#d9b46a)}'+
+'textarea.po-champ{min-height:84px;resize:vertical;font:13px/1.35 ui-monospace,monospace;word-break:break-all}'+
+'.po-signe{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:2px solid var(--po-or,#d9b46a);background:none;color:var(--po-flamme,#ffcf6a);font:34px/1.2 var(--po-main,cursive);padding:4px 2px;margin:6px 0 4px;text-align:center}'+
+'.po-signe:focus{outline:none;border-color:var(--po-flamme,#ffcf6a)}.po-signe::placeholder{color:#a9a08a77}'+
+'.po-choix{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 14px;border-radius:14px;border:1px solid var(--po-trait,#2a3560);background:#0e1530;color:var(--po-parchemin,#efe3c6);font:17px/1.35 var(--po-texte,Georgia,serif);cursor:pointer}'+
+'.po-choix small{display:block;color:var(--po-brume,#a9a08a);font-size:14.5px}.po-choix:hover,.po-choix.on{border-color:var(--po-or,#d9b46a);background:#151f44}'+
+'.po-pas{display:flex;gap:6px;margin:0 0 12px}.po-pas i{flex:1;height:3px;border-radius:2px;background:var(--po-trait,#2a3560)}.po-pas i.on{background:var(--po-or,#d9b46a)}'+
+'.po-ok{color:#9fe0a0}.po-err{color:#ff9a7a}'+
+'.po-ruban{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-140%);z-index:2147483050;max-width:min(520px,calc(100vw - 80px));box-sizing:border-box;background:rgba(18,26,54,.94);border:1px solid var(--po-or,#d9b46a);border-radius:16px;padding:8px 40px 9px 14px;color:var(--po-parchemin,#efe3c6);font:15px/1.35 var(--po-texte,Georgia,serif);box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer;text-align:left}'+
+'.po-ruban.on{transform:translate(-50%,0)}.po-ruban b{display:block;font:19px/1.2 var(--po-titre,Georgia,serif);color:var(--po-flamme,#ffcf6a);font-weight:400}.po-ruban small{color:var(--po-brume,#a9a08a);font-style:italic}'+
+'.po-ruban span.t{display:none}.po-ruban.long span.t{display:block;margin-top:4px}'+
+'.po-ruban .po-x2{width:34px;height:34px;right:2px;top:2px;font-size:20px}'+
+'#po-decor{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147482500}'+
+'.po-volet .po-salut{margin:-6px 0 10px;font:21px/1.2 var(--po-main,cursive);color:var(--po-parchemin,#efe3c6)}'+
+'.po-volet .po-outils{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}'+
+'.po-volet .po-outils button{min-height:40px;border-radius:20px;border:1px solid var(--po-trait,#2a3560);background:#0e1530;color:var(--po-parchemin,#efe3c6);font:15px var(--po-texte,Georgia,serif);cursor:pointer;padding:0 10px}'+
+'.po-volet .po-outils button:hover,.po-volet .po-outils button[aria-pressed=true]{border-color:var(--po-or,#d9b46a);color:var(--po-flamme,#ffcf6a)}'+
+'.po-volet .po-fete{margin:0 0 12px;padding:8px 10px;border-left:2px solid var(--po-flamme,#ffcf6a);font-size:14.5px;color:var(--po-brume,#a9a08a)}.po-volet .po-fete b{color:var(--po-flamme,#ffcf6a);font-weight:400;font-family:var(--po-titre,Georgia,serif);font-size:17px}'+
+'.po-lant{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:10px 0}'+
+'.po-lant figure{margin:0;width:112px;text-align:center;cursor:pointer}.po-lant svg{width:56px;height:78px;display:block;margin:0 auto;animation:po-balance 5s ease-in-out infinite;transform-origin:50% 0}'+
+'.po-lant figcaption{font:19px/1.1 var(--po-main,cursive);color:var(--po-flamme,#ffcf6a);margin-top:2px;overflow-wrap:anywhere}'+
+'@keyframes po-balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}'+
+'.po-coul{display:flex;gap:10px;margin:6px 0 10px}.po-coul button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer}.po-coul button.on{border-color:var(--po-parchemin,#efe3c6)}'+
+'@media (prefers-reduced-motion:reduce){.po-lant svg{animation:none}.po-ruban{transition:none}}'+
+'@media print{.po-mod,.po-ruban,#po-decor{display:none!important}}';
+function styles(){if(document.getElementById('po-commun-css'))return;var s=el('style');s.id='po-commun-css';s.textContent=CSS+(PORTAIL?CSS_LOGE:'');document.head.appendChild(s)}
+
+// boîte modale générique
+function modale(html,opts){opts=opts||{};var m=el('div','po-mod'),b=el('div','po-boite',html);m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+ if(opts.label)m.setAttribute('aria-label',opts.label);
+ if(!opts.sansX){var x=el('button','po-x2','×');x.type='button';x.setAttribute('aria-label','Fermer');x.onclick=function(){ferme()};b.appendChild(x)}
+ m.appendChild(b);var avant=document.activeElement;
+ function ferme(){m.remove();document.removeEventListener('keydown',kd,true);if(avant&&avant.focus)try{avant.focus()}catch(e){}if(opts.onclose)opts.onclose()}
+ function kd(e){if(e.key==='Escape'&&!opts.sansX){e.stopPropagation();e.preventDefault();ferme()}else e.stopPropagation()}
+ document.addEventListener('keydown',kd,true);['keyup','keypress','pointerdown','click','wheel','touchstart'].forEach(function(t){m.addEventListener(t,function(e){e.stopPropagation()})});
+ if(!opts.sansX)m.addEventListener('click',function(e){if(e.target===m)ferme()});
+ document.body.appendChild(m);setTimeout(function(){var f=b.querySelector('input,textarea,.plein,button');if(f)f.focus()},30);
+ return {m:m,b:b,ferme:ferme}}
+
+// ------------------------------------------------------------------ Registre (fenêtre)
+function registre(apres,opts){opts=opts||{};var p=profil()||{};var g=p.genre||'m';
+ var d=modale('<h2>Le Registre de la Porte</h2>'+
+  '<p>'+(opts.premier?'Sous l’arche, un gros registre est posé sur un lutrin, ouvert à une page neuve. Chaque personne qui passe la Porte y écrit son nom : ensuite, tout Brumeuil s’en souvient, du Bureau des Objets Perdus jusqu’à la barque d’Odile.':'Le registre garde ton nom pour toute la ville. Tu peux le récrire ici.')+'</p>'+
+  '<label class="po-doux" for="po-nom">Écris ton nom</label><input id="po-nom" class="po-signe" maxlength="22" autocomplete="nickname" placeholder="ton prénom" value="'+esc(p.nom||'')+'">'+
+  '<div class="po-rang" style="justify-content:center"><button type="button" class="po-b" data-g="m" aria-pressed="false">Veilleur</button><button type="button" class="po-b" data-g="f" aria-pressed="false">Veilleuse</button></div>'+
+  '<p class="po-doux" style="text-align:center">On t’appellera ainsi dans les jeux qui te demandaient ton nom.</p>'+
+  '<div class="po-rang" style="justify-content:center"><button type="button" class="po-b plein" id="po-signer">Signer le Registre</button></div>',{label:'Le Registre de la Porte',sansX:!!opts.premier&&!opts.annulable});
+ var gb=d.b.querySelectorAll('[data-g]');function mg(){gb.forEach(function(x){var on=x.dataset.g===g;x.classList.toggle('plein',on);x.setAttribute('aria-pressed',on?'true':'false')})}mg();
+ gb.forEach(function(x){x.onclick=function(){g=x.dataset.g;mg()}});
+ var inp=d.b.querySelector('#po-nom'),bt=d.b.querySelector('#po-signer');
+ function maj(){bt.disabled=!inp.value.trim()}maj();inp.oninput=maj;
+ inp.onkeydown=function(e){if(e.key==='Enter'&&inp.value.trim())signe()};
+ function signe(){setProfil(inp.value,g);Son.motif();d.ferme();if(apres)apres()}
+ bt.onclick=signe;return d}
+
+// ------------------------------------------------------------------ Coffre (fenêtre)
+function fenetreCoffre(){var c=cles(),liste=contenu(c),n=Object.keys(c).length;
+ var d=modale('<h2>Le Coffre de la Porte</h2>'+
+  '<p>Tout ce que tu as fait sous la Porte tient dans ce coffre : ton nom, tes nœuds du Fil d’Argent, ta place dans la Seconde, tes parties en cours. Emporte-le pour retrouver tout ça sur un autre appareil, du PC au téléphone et retour.</p>'+
+  (LOCAL?'':'<p class="po-doux">Ici, en ligne, chaque création garde sa mémoire à part : ce coffre ne contient que celle-ci. Dans l’appli ou sur ton PC, il contient toute la Porte.</p>')+
+  '<p class="po-doux">'+(n?'Dedans, en ce moment : '+esc(liste.join(', '))+'.':'Le coffre est encore vide.')+'</p>'+
+  '<h3>Emporter</h3><div class="po-rang"><button type="button" class="po-b plein" id="po-emp"'+(n?'':' disabled')+'>Emporter mon coffre</button><button type="button" class="po-b" id="po-code"'+(n?'':' disabled')+'>Montrer le code</button></div>'+
+  '<p class="po-doux" id="po-empi">Un petit fichier à garder ou à envoyer à ton téléphone. Le code fait la même chose, à copier-coller.</p>'+
+  '<div id="po-codebox" hidden><textarea class="po-champ" id="po-codet" readonly></textarea><div class="po-rang"><button type="button" class="po-b" id="po-copie">Copier le code</button><span class="po-doux" id="po-copiei"></span></div></div>'+
+  '<h3>Ouvrir un coffre</h3><p class="po-doux">Choisis le fichier du coffre, ou colle son code.</p>'+
+  '<div class="po-rang"><label class="po-b" for="po-fic" style="cursor:pointer">Choisir le fichier</label><input type="file" id="po-fic" accept=".json,application/json,text/plain" hidden></div>'+
+  '<textarea class="po-champ" id="po-colle" placeholder="COFFRE1.…"></textarea>'+
+  '<div id="po-apercu"></div>',{label:'Le Coffre de la Porte'});
+ var B=d.b,q=function(s){return B.querySelector(s)};
+ q('#po-emp').onclick=function(){emporter().then(function(r){q('#po-empi').innerHTML='<span class="po-ok">'+(r==='partage'?'Coffre envoyé.':'Coffre téléchargé : '+esc(nomFichier())+'.')+'</span> Sur l’autre appareil, ouvre le sceau de la Porte, puis « Mon coffre ».'})};
+ q('#po-code').onclick=function(){versCode(coffre(),'COFFRE').then(function(t){q('#po-codebox').hidden=false;q('#po-codet').value=t;q('#po-copiei').textContent=Math.ceil(t.length/1000)+'000 signes environ'})};
+ q('#po-copie').onclick=function(){copier(q('#po-codet').value,q('#po-codet')).then(function(ok){q('#po-copiei').innerHTML=ok?'<span class="po-ok">Copié.</span>':'Sélectionne le texte et copie-le.'})};
+ function apercu(o){var ks=Object.keys(o.cles||{}).filter(aNous),l=contenu(o.cles||{});var dt=o.date?new Date(o.date):null;
+  q('#po-apercu').innerHTML='<p style="margin-top:10px">Coffre'+(o.nom?' de <b class="po-main" style="font-size:22px">'+esc(o.nom)+'</b>':'')+(dt?', fermé le '+dt.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+'.</p>'+
+  '<p class="po-doux">'+(l.length?'Il contient : '+esc(l.join(', '))+'.':'Il est vide.')+'</p>'+
+  (ks.length?'<p class="po-doux">Ouvrir ce coffre remplace ce qui est gardé sur cet appareil.</p><div class="po-rang"><button type="button" class="po-b plein" id="po-ouvre">Ouvrir ce coffre ici</button><button type="button" class="po-b" id="po-fus">Ajouter sans rien effacer</button></div>':'');
+  if(!ks.length)return;
+  var go=function(f){var n=ouvrirCoffre(o,f);q('#po-apercu').innerHTML='<p class="po-ok">'+n+' souvenirs rangés. La page se recharge…</p>';setTimeout(function(){location.reload()},1200)};
+  q('#po-ouvre').onclick=function(){go(false)};q('#po-fus').onclick=function(){go(true)}}
+ function erreur(){q('#po-apercu').innerHTML='<p class="po-err">Ce n’est pas un coffre de la Porte, ou le code est incomplet.</p>'}
+ q('#po-fic').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(lireCoffre).then(apercu).catch(erreur)};
+ q('#po-colle').oninput=function(){var t=this.value.trim();if(t.length<10){q('#po-apercu').innerHTML='';return}lireCoffre(t).then(apercu).catch(erreur)};
+ return d}
+
+// ------------------------------------------------------------------ 3. Fêtes de Brumeuil (vrai calendrier)
+// Même liste que l'Almanach (brumeuil/tools/fil-commun.js) et le canon : garder les trois d'accord.
+var FETES=[
+ {m:0,j:1,id:'filneuf',nom:'Le Fil Neuf',txt:'Au premier matin de l’année, la Mère Navette noue un fil neuf au métier du Faubourg. On dit que toute l’année tiendra à ce nœud-là.'},
+ {m:1,j:2,id:'crepes',nom:'La Nuit des Lunes Rondes',txt:'Marcel fait sauter ses crêpes si haut, par la cheminée du fournil, qu’on les confond avec la lune. Il faut en attraper une avant minuit.'},
+ {m:2,j:21,id:'soupirs',nom:'L’Envol des Soupirs',txt:'Les soupirs quittent le Pont des Soupirs-Légers tous ensemble. On ne travaille pas, par respect.'},
+ {m:3,j:1,id:'poissons',nom:'La Sortie des Poissons-lecteurs',txt:'Une fois l’an, les Poissons-lecteurs quittent la Bibliothèque Inondée et nagent dans la brume, à hauteur des fenêtres. Ils lisent par-dessus les épaules.'},
+ {m:5,j:21,id:'lanternes',nom:'La Fête des Lanternes',txt:'Toute la ville descend au Marais avec une lanterne de papier. Les grenouilles chantent en mineur.'},
+ {m:7,j:12,id:'recensement',nom:'Le Grand Recensement',txt:'Les chats comptent les étoiles, les humains comptent les chats. Personne ne trouve le même nombre.'},
+ {m:8,j:22,id:'egale',nom:'La Nuit Égale',txt:'Le jour et la nuit font exactement la même longueur. Les Horloges sauvages s’arrêtent une seconde pour vérifier, puis repartent en se disputant.'},
+ {m:9,j:31,id:'masques',nom:'La Nuit des Masques de Brume',txt:'Les Tisserandes tissent des masques de brume. On les porte pour aller dire bonsoir aux Ombres sans qu’elles aient peur.'},
+ {m:10,j:2,id:'rendues',nom:'La Nuit des Choses Rendues',txt:'Le Bureau des Objets Perdus ouvre grand ses portes. Ce qui n’a pas été réclamé est offert à qui raconte une belle histoire.'},
+ {m:11,j:6,id:'sabots',nom:'La Tournée des Sabots',txt:'Les enfants posent un sabot sous l’arche de la Porte. Au matin, chacun y trouve un petit rouage doré de l’Horlogerie Pendule, qui fait tic-tac pour de rire.'},
+ {m:11,j:21,id:'veillee',nom:'La Veillée',txt:'Le soir le plus long : tout le monde reste éveillé autour du Feu du Parc, et Gaspard raconte la Nuit de trois jours.'},
+ {m:11,j:24,id:'fenetres',nom:'La Nuit des Fenêtres',txt:'Chaque maison pose une bougie à sa fenêtre entrebâillée, pour ceux qui marchent tard. Les chats font la tournée des bougies.'},
+ {m:11,j:31,id:'seconde',nom:'La Dernière Seconde',txt:'Sur la Place du Carillon, on guette la dernière seconde de l’année. Augustin la sonne si doucement que toute la ville retient son souffle pour l’entendre.'}
+];
+var LUNES={pleine:{id:'pleine',nom:'L’Élection des Toits',txt:'Pleine lune : les chats élisent leur président au ronron, sur la cheminée de la boulangerie.'},
+ nouvelle:{id:'marche',nom:'Le Marché des Choses Perdues',txt:'Nouvelle lune : sous les arcades des Quais, de minuit à l’aube, on paie en souvenirs.'}};
+var SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+function ageLune(d){var a=((d-REF)/864e5)%SYN;return a<0?a+SYN:a}
+function fetesDu(d){var r=[];FETES.forEach(function(f){if(f.m===d.getMonth()&&f.j===d.getDate())r.push(f)});
+ var a=ageLune(new Date(d.getFullYear(),d.getMonth(),d.getDate(),22));if(a<1.2||a>SYN-1.2)r.push(LUNES.nouvelle);else if(a>=13.8&&a<15.8)r.push(LUNES.pleine);return r}
+function parId(id){for(var i=0;i<FETES.length;i++)if(FETES[i].id===id)return FETES[i];for(var k in LUNES)if(LUNES[k].id===id)return LUNES[k];return null}
+function apercuDemande(){var m=(location.hash+'&'+location.search).match(/[#?&]fete=([a-z]+)/);return m?parId(m[1]):null}
+function feteDuJour(){var a=apercuDemande();if(a)return {f:a,apercu:true};var f=fetesDu(new Date());return f.length?{f:f[0],apercu:false}:null}
+function prochaines(n){var r=[],d=new Date(),vus={};for(var i=1;i<400&&r.length<n;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);fetesDu(x).forEach(function(f){if(r.length<n&&!(f.id in vus&&f.id!=='pleine'&&f.id!=='marche')){if((f.id==='pleine'||f.id==='marche')&&vus[f.id])return;vus[f.id]=1;r.push({f:f,d:x,dans:i})}})}return r}
+function decorActif(){return lg('porte.fetes')!=='non'}
+
+// Le décor des fêtes : un calque léger, sans clic, surtout sur les bords de l'écran.
+var Decor=(function(){var cv,cx,W,H,P=[],type,t0,raf,dpr=1,stat=false;
+ function R(a,b){return a+Math.random()*(b-a)}
+ function taille(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+ var N={sabots:22,crepes:9,soupirs:16,poissons:6,lanternes:14,recensement:60,egale:7,masques:7,rendues:12,veillee:40,fenetres:10,filneuf:1,seconde:6,pleine:1,marche:9};
+ function neuf(i,init){var p={i:i,x:R(0,W),y:init?R(0,H):H+40,v:R(.3,1),a:R(0,6.28),s:R(.6,1.3),h:R(0,1)};
+  if(type==='sabots'){p.y=init?R(-H,H):-30;p.v=R(.25,.7)}
+  if(type==='crepes'){p.y=H+60;p.vy=-R(5.5,8.5);p.x=R(W*.1,W*.9);p.r=R(16,28)}
+  if(type==='poissons'){p.y=R(H*.15,H*.85);p.dir=Math.random()<.5?1:-1;p.x=init?R(0,W):(p.dir>0?-80:W+80);p.v=R(.3,.8)}
+  if(type==='fenetres'){var bord=i%4;p.bord=bord;p.k=R(.1,.9)}
+  if(type==='recensement'){p.x=R(0,W);p.y=R(0,H*.45);p.ph=R(0,6.28)}
+  if(type==='egale'){p.x=R(0,W);p.y=R(0,H);p.r=R(18,36)}
+  if(type==='masques'||type==='rendues'){p.y=init?R(0,H):H+50;p.v=R(.15,.4);p.k=Math.floor(R(0,4))}
+  if(type==='veillee'){p.x=R(0,W);p.y=init?R(H*.5,H):H+5;p.v=R(.5,1.4);p.vie=R(.5,1)}
+  if(type==='seconde'){p.t=init?R(0,4):0;p.x=R(W*.1,W*.9);p.y=R(H*.1,H*.5)}
+  if(type==='marche'){p.x=(i+.5)*W/9;p.y=H-R(6,24)}
+  return p}
+ function etoile(x,y,r,c,al){cx.globalAlpha=al;cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+ function rouage(x,y,r,a){cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle='#d9b46a';cx.beginPath();for(var k=0;k<16;k++){var rr=k%2?r:r*1.28,an=k*Math.PI/8;cx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}cx.closePath();cx.fill();cx.fillStyle='#0b1024';cx.beginPath();cx.arc(0,0,r*.38,0,7);cx.fill();cx.restore()}
+ function lanterne(x,y,s,c,flam){cx.save();cx.translate(x,y);cx.scale(s,s);var g=cx.createRadialGradient(0,0,2,0,0,34);g.addColorStop(0,'rgba(255,207,106,.45)');g.addColorStop(1,'rgba(255,207,106,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,34,0,7);cx.fill();
+  cx.fillStyle=c;cx.beginPath();cx.ellipse(0,0,11,15,0,0,7);cx.fill();cx.fillStyle='rgba(255,240,200,'+(.5+.4*flam)+')';cx.beginPath();cx.ellipse(0,2,4,6,0,0,7);cx.fill();cx.fillStyle='#3a2a1e';cx.fillRect(-6,-17,12,3);cx.fillRect(-5,14,10,3);cx.restore()}
+ function poisson(x,y,s,dir){cx.save();cx.translate(x,y);cx.scale(s*dir,s);cx.fillStyle='rgba(169,200,230,.55)';cx.beginPath();cx.ellipse(0,0,22,9,0,0,7);cx.fill();cx.beginPath();cx.moveTo(-18,0);cx.lineTo(-34,-10);cx.lineTo(-34,10);cx.fill();cx.fillStyle='#0b1024';cx.beginPath();cx.arc(12,-2,2,0,7);cx.fill();
+  cx.fillStyle='rgba(239,227,198,.7)';cx.fillRect(24,-8,10,8);cx.restore()}
+ function masque(x,y,s,a){cx.save();cx.translate(x,y);cx.rotate(Math.sin(a)*.2);cx.scale(s,s);cx.fillStyle='rgba(220,225,240,.42)';cx.beginPath();cx.moveTo(-26,-6);cx.quadraticCurveTo(0,-20,26,-6);cx.quadraticCurveTo(22,14,6,10);cx.quadraticCurveTo(0,4,-6,10);cx.quadraticCurveTo(-22,14,-26,-6);cx.fill();
+  cx.globalCompositeOperation='destination-out';cx.beginPath();cx.ellipse(-11,-3,6,3.5,0,0,7);cx.ellipse(11,-3,6,3.5,0,0,7);cx.fill();cx.restore()}
+ function chose(x,y,s,k,a){cx.save();cx.translate(x,y);cx.rotate(a*.3);cx.scale(s,s);cx.strokeStyle='rgba(217,180,106,.7)';cx.fillStyle='rgba(217,180,106,.5)';cx.lineWidth=2.5;
+  if(k===0){cx.beginPath();cx.arc(-8,0,7,0,7);cx.moveTo(-1,0);cx.lineTo(16,0);cx.moveTo(11,0);cx.lineTo(11,6);cx.stroke()}
+  else if(k===1){cx.beginPath();cx.arc(0,0,9,0,7);cx.fill();cx.fillStyle='#0b1024';[[-3,-3],[3,-3],[-3,3],[3,3]].forEach(function(q){cx.beginPath();cx.arc(q[0],q[1],1.4,0,7);cx.fill()})}
+  else if(k===2){cx.beginPath();cx.arc(0,0,10,0,7);cx.stroke();cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-7);cx.moveTo(0,0);cx.lineTo(5,2);cx.stroke()}
+  else{cx.beginPath();cx.moveTo(-10,8);cx.lineTo(-10,-6);cx.quadraticCurveTo(0,-14,10,-6);cx.lineTo(10,8);cx.closePath();cx.stroke()}
+  cx.restore()}
+ function chat(x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);cx.fillStyle='rgba(5,8,20,.85)';cx.beginPath();cx.ellipse(0,-12,11,13,0,0,7);cx.fill();cx.beginPath();cx.arc(0,-30,8,0,7);cx.fill();cx.beginPath();cx.moveTo(-7,-34);cx.lineTo(-5,-44);cx.lineTo(-1,-36);cx.moveTo(7,-34);cx.lineTo(5,-44);cx.lineTo(1,-36);cx.fill();
+  cx.strokeStyle='rgba(5,8,20,.85)';cx.lineWidth=3;cx.beginPath();cx.moveTo(9,-4);cx.quadraticCurveTo(22,-4,18,-20);cx.stroke();cx.restore()}
+ function image(t){cx.clearRect(0,0,W,H);var s=t/1000;cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  if(type==='fenetres'){P.forEach(function(p){var fl=.75+.25*Math.sin(s*7+p.i*3)*Math.sin(s*3.1+p.i),x,y;if(p.bord===0){x=p.k*W;y=H-14}else if(p.bord===1){x=10;y=H*(.35+p.k*.6)}else if(p.bord===2){x=W-10;y=H*(.35+p.k*.6)}else{x=p.k*W;y=H-14}
+    var g=cx.createRadialGradient(x,y,1,x,y,70);g.addColorStop(0,'rgba(255,190,90,'+(.38*fl)+')');g.addColorStop(1,'rgba(255,190,90,0)');cx.fillStyle=g;cx.fillRect(x-70,y-70,140,140);
+    cx.fillStyle='rgba(255,235,190,.9)';cx.beginPath();cx.ellipse(x,y-6,2.4,5*fl,0,0,7);cx.fill();cx.fillStyle='rgba(239,227,198,.65)';cx.fillRect(x-3,y-1,6,10)});return}
+  if(type==='pleine'){var x=W-70,y=70,g=cx.createRadialGradient(x,y,10,x,y,150);g.addColorStop(0,'rgba(244,236,208,.42)');g.addColorStop(1,'rgba(244,236,208,0)');cx.fillStyle=g;cx.fillRect(x-160,y-160,320,320);etoile(x,y,24,'#f4ecd0',.85);
+    for(var i=0;i<3;i++)chat(W*(.12+i*.07),H,.8+i*.08);return}
+  if(type==='filneuf'){var y0=H*.22,ph=s*.4;cx.globalAlpha=.55;cx.strokeStyle='#cfd8ff';cx.lineWidth=1.4;cx.beginPath();for(var x2=0;x2<=W;x2+=8)cx.lineTo(x2,y0+Math.sin(x2/120+ph)*18+Math.sin(x2/47-ph*1.6)*5);cx.stroke();
+    for(var k=0;k<6;k++){var xx=((s*60+k*W/6)%W);etoile(xx,y0+Math.sin(xx/120+ph)*18+Math.sin(xx/47-ph*1.6)*5,2.2,'#ffffff',.9)}cx.globalAlpha=1;return}
+  if(type==='marche'){P.forEach(function(p){lanterne(p.x,p.y-20+Math.sin(s+p.i)*2,.55,'rgba(180,120,200,.75)',Math.sin(s*5+p.i)*.5+.5)});
+    var v=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(3,4,12,.35)');cx.fillStyle=v;cx.fillRect(0,0,W,H);return}
+  P.forEach(function(p,i){
+   if(type==='sabots'){p.y+=p.v;p.x+=Math.sin(s+p.i)*.25;p.a+=.01*p.v;cx.globalAlpha=.55;rouage(p.x,p.y,5*p.s+2,p.a);if(p.y>H+20)P[i]=neuf(i)}
+   else if(type==='crepes'){p.y+=p.vy;p.vy+=.06;p.a+=.08;cx.save();cx.translate(p.x,p.y);cx.scale(1,Math.abs(Math.cos(p.a))*.9+.1);cx.globalAlpha=.6;var gg=cx.createRadialGradient(0,0,2,0,0,p.r);gg.addColorStop(0,'#ffe3a0');gg.addColorStop(1,'#d9a050');cx.fillStyle=gg;cx.beginPath();cx.arc(0,0,p.r,0,7);cx.fill();cx.restore();if(p.y>H+80&&p.vy>0)P[i]=neuf(i)}
+   else if(type==='soupirs'){p.y-=p.v*.6;p.x+=Math.sin(s*.8+p.i)*.5;cx.globalAlpha=.22;cx.fillStyle='#dfe6ff';cx.beginPath();cx.ellipse(p.x,p.y,10*p.s,18*p.s,Math.sin(s+p.i)*.3,0,7);cx.fill();if(p.y<-40)P[i]=neuf(i)}
+   else if(type==='poissons'){p.x+=p.v*p.dir;p.y+=Math.sin(s*1.2+p.i)*.3;cx.globalAlpha=1;poisson(p.x,p.y,p.s*.9,p.dir);if(p.x<-100||p.x>W+100)P[i]=neuf(i)}
+   else if(type==='lanternes'){p.y-=p.v*.5;p.x+=Math.sin(s*.5+p.i)*.3;cx.globalAlpha=.8;lanterne(p.x,p.y,p.s*.8,'rgba(230,120,70,.8)',Math.sin(s*6+p.i)*.5+.5);if(p.y<-50)P[i]=neuf(i)}
+   else if(type==='recensement'){etoile(p.x,p.y,1+p.s,'#fff6d8',.3+.5*Math.max(0,Math.sin(s*1.3+p.ph)))}
+   else if(type==='egale'){p.a+=.004*(p.i%2?1:-1);cx.globalAlpha=.28;cx.strokeStyle='#d9b46a';cx.lineWidth=1.5;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.stroke();cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+Math.cos(p.a)*p.r*.8,p.y+Math.sin(p.a)*p.r*.8);cx.moveTo(p.x,p.y);cx.lineTo(p.x+Math.cos(p.a*12)*p.r*.55,p.y+Math.sin(p.a*12)*p.r*.55);cx.stroke();p.y-=.12;if(p.y<-40){p.y=H+40}}
+   else if(type==='masques'){p.y-=p.v;p.x+=Math.sin(s*.4+p.i)*.4;p.a+=.01;cx.globalAlpha=1;masque(p.x,p.y,p.s,p.a);if(p.y<-40)P[i]=neuf(i)}
+   else if(type==='rendues'){p.y-=p.v;p.a+=.01;cx.globalAlpha=.8;chose(p.x,p.y,p.s,p.k,p.a);if(p.y<-30)P[i]=neuf(i)}
+   else if(type==='veillee'){p.y-=p.v;p.x+=Math.sin(s*2+p.i)*.6;p.vie-=.003;etoile(p.x,p.y,1.6*p.s,p.h<.5?'#ffb050':'#ffdd88',Math.max(0,p.vie)*.8);if(p.vie<=0||p.y<H*.3)P[i]=neuf(i)}
+   else if(type==='seconde'){p.t+=.016;var r=p.t*45;if(p.t<2.2){for(var k=0;k<14;k++){var an=k*Math.PI/7;etoile(p.x+Math.cos(an)*r,p.y+Math.sin(an)*r+p.t*p.t*6,1.8,'#dfe8ff',Math.max(0,.7-p.t*.32))}}if(p.t>4)P[i]=neuf(i)}
+  });cx.globalAlpha=1}
+ function boucle(t){image(t-t0);if(!stat)raf=requestAnimationFrame(boucle)}
+ function lance(id){arrete();if(!id)return;type=id;cv=document.getElementById('po-decor')||el('canvas');cv.id='po-decor';cv.setAttribute('aria-hidden','true');cx=cv.getContext('2d');if(!cv.parentNode)document.body.appendChild(cv);taille();
+  P=[];for(var i=0;i<(N[id]||10);i++)P.push(neuf(i,true));t0=performance.now();stat=REDUIT;
+  if(stat){for(var k=0;k<3;k++)image(1000*k)}else raf=requestAnimationFrame(boucle);addEventListener('resize',taille)}
+ function arrete(){cancelAnimationFrame(raf);var c=document.getElementById('po-decor');if(c)c.remove();removeEventListener('resize',taille)}
+ document.addEventListener('visibilitychange',function(){if(!type||stat)return;if(document.hidden)cancelAnimationFrame(raf);else if(document.getElementById('po-decor'))raf=requestAnimationFrame(boucle)});
+ return {lance:lance,arrete:arrete}})();
+
+function ruban(fd){if(PORTAIL&&!fd.apercu)return;
+ // les pages du Fil d'Argent ont déjà le bandeau de l'Almanach, qui annonce la fête : pas de doublon
+ if(!fd.apercu&&'FIL_ID' in window)return;var cle='porte.fete.vu',jour=new Date().toDateString(),vu=lj(cle,{});
+ if(!fd.apercu&&vu.j===jour&&vu.p&&vu.p.indexOf(CFG.rel)>=0)return;
+ if(!fd.apercu){if(vu.j!==jour)vu={j:jour,p:[]};vu.p.push(CFG.rel);sj(cle,vu)}
+ var h=new Date().getHours(),quand=fd.apercu?'Aperçu de fête':(h>=17||h<5?'Ce soir à Brumeuil':'Aujourd’hui à Brumeuil');
+ var r=el('div','po-ruban','<small>'+quand+'</small><b>'+esc(fd.f.nom)+'</b><span class="t">'+esc(fd.f.txt)+'</span>');r.setAttribute('role','status');
+ var x=el('button','po-x2','×');x.type='button';x.setAttribute('aria-label','Fermer');r.appendChild(x);
+ var tm;function part(){clearTimeout(tm);r.classList.remove('on');setTimeout(function(){r.remove()},700)}
+ x.onclick=function(e){e.stopPropagation();part()};r.onclick=function(){r.classList.toggle('long');clearTimeout(tm);tm=setTimeout(part,14000)};
+ document.body.appendChild(r);setTimeout(function(){r.classList.add('on')},REDUIT?0:500);tm=setTimeout(part,9000)}
+
+// ------------------------------------------------------------------ 4. Le Souffle de la Porte
+// Une brise dans l'arche (qui chante en la, dit le canon), le crépitement d'une lanterne, et parfois le motif de la Porte.
+var PAGES_SONORES=['radio-brumeuil','les-cloches-d-augustin','la-remontee-de-la-lente','veilleur-de-minuit','musique-de-minuit','carillon-de-minuit','minute-et-les-horloges-sauvages','les-attrapeurs-de-cauchemars','theatre-des-ombres'];
+var Son=(function(){var ac=null,maitre=null,on=false,timers=[],nodes=[];
+ var ici=PAGES_SONORES.some(function(p){return (CFG.rel||'').indexOf(p)>=0});
+ function voulu(){return lg('porte.son')==='oui'}
+ function vol(){var v=parseFloat(lg('porte.son.vol'));return isNaN(v)?.6:v}
+ function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();maitre=ac.createGain();maitre.gain.value=0;maitre.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+ function bruit(){var b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<d.length;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}var s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
+ function demarre(){if(on||!ctx())return;on=true;var t=ac.currentTime,fete=feteDuJour(),hiver=[11,0,1].indexOf(new Date().getMonth())>=0;
+  // la brise : bruit filtré, filtre qui respire
+  var n=bruit(),bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=480;bp.Q.value=.9;var gv=ac.createGain();gv.gain.value=hiver?.5:.36;
+  var lfo=ac.createOscillator(),lg2=ac.createGain();lfo.frequency.value=.07;lg2.gain.value=260;lfo.connect(lg2);lg2.connect(bp.frequency);
+  var lfo2=ac.createOscillator(),lg3=ac.createGain();lfo2.frequency.value=.041;lg3.gain.value=.18;lfo2.connect(lg3);lg3.connect(gv.gain);
+  n.connect(bp);bp.connect(gv);gv.connect(maitre);n.start();lfo.start();lfo2.start();nodes.push(n,lfo,lfo2);
+  // l'arche qui chante en la : la, mi, la (très doux), avec un battement lent
+  [[110,.05],[164.81,.03],[220,.022],[220.6,.018]].forEach(function(q){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=q[0];g.gain.value=q[1];
+   var tr=ac.createOscillator(),tg=ac.createGain();tr.frequency.value=.05+Math.random()*.08;tg.gain.value=q[1]*.7;tr.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(maitre);o.start();tr.start();nodes.push(o,tr)});
+  maitre.gain.cancelScheduledValues(t);maitre.gain.setValueAtTime(maitre.gain.value,t);maitre.gain.linearRampToValueAtTime(vol()*.5,t+4);
+  crepite();var cl=function(){if(!on)return;cloche(fete?.7:.45);timers.push(setTimeout(cl,(fete?25:45)*1000+Math.random()*40000))};timers.push(setTimeout(cl,12000))}
+ function crepite(){if(!on)return;var t=ac.currentTime,s=bruit(),h=ac.createBiquadFilter(),g=ac.createGain();h.type='highpass';h.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12+Math.random()*.1,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.05+Math.random()*.06);
+  s.connect(h);h.connect(g);g.connect(maitre);s.start(t,Math.random()*3);s.stop(t+.2);timers.push(setTimeout(crepite,200+Math.random()*(Math.random()<.2?300:2400)))}
+ function note(f,t,d,g0,dest){var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.76;var g2=ac.createGain();g2.gain.value=.25;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+.01);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(dest||maitre);o.start(t);o2.start(t);o.stop(t+d+.1);o2.stop(t+d+.1)}
+ // Le motif de la Porte : la, mi, do dièse, puis la grave. Il signe chaque ouverture du sceau.
+ var MOTIF=[[440,0],[659.25,.22],[554.37,.44],[220,.8]];
+ function cloche(g){if(!ac)return;var t=ac.currentTime+.05;MOTIF.forEach(function(m,i){note(m[0],t+m[1]*1.6,i===3?4:2.4,.09*g)})}
+ function motif(){if(!voulu())return;if(!ctx())return;var t=ac.currentTime+.03,d=ac.createGain();d.gain.value=Math.max(.15,vol())*.8;d.connect(ac.destination);MOTIF.forEach(function(m,i){note(m[0],t+m[1],i===3?2.6:1.5,.12,d)})}
+ function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];var t=ac.currentTime;maitre.gain.cancelScheduledValues(t);maitre.gain.setValueAtTime(maitre.gain.value,t);maitre.gain.linearRampToValueAtTime(0,t+1.2);
+  var ns=nodes;nodes=[];setTimeout(function(){ns.forEach(function(x){try{x.stop()}catch(e){}})},1400)}
+ function regle(oui){ls('porte.son',oui?'oui':'non');if(oui){demarre();if(ac)setTimeout(function(){cloche(.8)},1500)}else stop();maj()}
+ function volume(v){ls('porte.son.vol',String(v));if(on&&ac){maitre.gain.setTargetAtTime(v*.5,ac.currentTime,.3)}}
+ var ecouteurs=[];function maj(){ecouteurs.forEach(function(f){f()})}
+ // démarrage au premier geste (les navigateurs l'exigent), sauf sur les pages qui ont leur propre musique
+ if(voulu()&&!ici){var g1=function(){removeEventListener('pointerdown',g1,true);removeEventListener('keydown',g1,true);if(voulu())demarre()};addEventListener('pointerdown',g1,true);addEventListener('keydown',g1,true)}
+ document.addEventListener('visibilitychange',function(){if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
+ return {regle:regle,volume:volume,vol:vol,actif:function(){return on},voulu:voulu,ici:ici,motif:motif,demarre:demarre,stop:stop,surMaj:function(f){ecouteurs.push(f)}}})();
+
+// ------------------------------------------------------------------ 5. Les Lanternes (livre d'or sans serveur)
+var K_LANT='porte.lanternes';
+var COULEURS={rouge:'#d9603a',or:'#e0a83a',bleu:'#5a86c8',vert:'#5aa07a',rose:'#c86a9a'};
+function lanternes(){return lj(K_LANT,[])}
+function svgLanterne(c){c=COULEURS[c]||COULEURS.or;return '<svg viewBox="0 0 56 78" aria-hidden="true"><path d="M28 0v10" stroke="#a9a08a" stroke-width="1.5"/><circle cx="28" cy="44" r="27" fill="'+c+'" opacity=".14"/>'+
+ '<rect x="19" y="10" width="18" height="5" rx="1.5" fill="#3a2a1e"/><ellipse cx="28" cy="40" rx="17" ry="24" fill="'+c+'"/><path d="M28 16v48M17 28q11 4 22 0M15 42q13 4 26 0M17 54q11 4 22 0" stroke="#1a1408" stroke-opacity=".25" fill="none"/>'+
+ '<ellipse cx="28" cy="44" rx="6" ry="9" fill="#fff3cf" opacity=".85"/><rect x="21" y="63" width="14" height="5" rx="1.5" fill="#3a2a1e"/><path d="M28 68v9" stroke="'+c+'" stroke-width="2"/></svg>'}
+function lienLanterne(code){var base=CFG.appli||'https://ragnoik.github.io/porte-ouverte-appli/';return base+'la-porte-ouverte.html#lanterne='+code}
+function accrocher(o){if(!o||!o.mot)return false;var L=lanternes();var id=o.id||(o.nom+'|'+o.date);if(L.some(function(x){return (x.id||(x.nom+'|'+x.date))===id}))return 'deja';
+ L.push({id:id,nom:String(o.nom||'Quelqu’un').slice(0,24),mot:String(o.mot).slice(0,240),c:COULEURS[o.c]?o.c:'or',date:o.date||Date.now(),recu:Date.now()});sj(K_LANT,L);return true}
+function fenetreEcrire(){var c='or';
+ var d=modale('<h2>Laisser une lanterne</h2><p>Écris un petit mot pour quelqu’un qui aime la Porte. Ta lanterne devient un lien : envoie-le, et elle ira s’accrocher chez cette personne.</p>'+
+  '<label class="po-doux" for="po-lnom">Signé</label><input id="po-lnom" class="po-champ" maxlength="24" value="'+esc(nom())+'" placeholder="ton prénom">'+
+  '<label class="po-doux" for="po-lmot" style="display:block;margin-top:10px">Ton mot</label><textarea id="po-lmot" class="po-champ" maxlength="240" style="font:17px/1.4 var(--po-texte,Georgia,serif);min-height:96px" placeholder="Merci pour la Porte…"></textarea>'+
+  '<p class="po-doux" style="margin:8px 0 0">La couleur du papier</p><div class="po-coul">'+Object.keys(COULEURS).map(function(k){return '<button type="button" data-c="'+k+'" aria-label="'+k+'" style="background:'+COULEURS[k]+'"></button>'}).join('')+'</div>'+
+  '<div class="po-rang"><button type="button" class="po-b plein" id="po-lgo" disabled>Allumer la lanterne</button></div><div id="po-lres"></div>',{label:'Laisser une lanterne'});
+ var B=d.b,q=function(s){return B.querySelector(s)};
+ function mc(){B.querySelectorAll('[data-c]').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)})}mc();B.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){c=b.dataset.c;mc()}});
+ q('#po-lmot').oninput=function(){q('#po-lgo').disabled=!this.value.trim()};
+ q('#po-lgo').onclick=function(){var o={nom:q('#po-lnom').value.trim()||'Quelqu’un',mot:q('#po-lmot').value.trim(),c:c,date:Date.now()};
+  versCode(o,'LANT').then(function(code){var lien=lienLanterne(code);
+   q('#po-lres').innerHTML='<div class="po-lant"><figure>'+svgLanterne(c)+'<figcaption>'+esc(o.nom)+'</figcaption></figure></div><p>Ta lanterne est allumée. Envoie ce lien (par message, par mail) :</p><textarea class="po-champ" id="po-llien" readonly></textarea>'+
+   '<div class="po-rang"><button type="button" class="po-b plein" id="po-lcop">Copier le lien</button>'+(navigator.share?'<button type="button" class="po-b" id="po-lpart">Envoyer…</button>':'')+'<span class="po-doux" id="po-lci"></span></div>'+
+   '<p class="po-doux">Rien ne part sur internet : le mot voyage dans le lien lui-même, et ne s’accroche que chez qui l’ouvre.</p>';
+   q('#po-llien').value=lien;q('#po-lcop').onclick=function(){copier(lien,q('#po-llien')).then(function(ok){q('#po-lci').innerHTML=ok?'<span class="po-ok">Copié.</span>':'Sélectionne le lien et copie-le.'})};
+   if(q('#po-lpart'))q('#po-lpart').onclick=function(){navigator.share({title:'Une lanterne pour la Porte Ouverte',text:o.nom+' t’a laissé une lanterne sous la Porte Ouverte.',url:lien}).catch(function(){})}})};
+ return d}
+function fenetreRecue(o,code){var d=modale('<h2>Une lanterne pour toi</h2><div class="po-lant"><figure>'+svgLanterne(o.c)+'<figcaption>'+esc(o.nom)+'</figcaption></figure></div>'+
+  '<p class="po-main" style="text-align:center;font-size:25px">« '+esc(o.mot)+' »</p><p class="po-doux" style="text-align:center">'+esc(o.nom)+' t’a laissé cette lanterne'+(o.date?', le '+new Date(o.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'')+'.</p>'+
+  '<div class="po-rang" style="justify-content:center"><button type="button" class="po-b plein" id="po-acc">L’accrocher sous la Porte</button></div>',{label:'Une lanterne pour toi'});
+ d.b.querySelector('#po-acc').onclick=function(){var r=accrocher(o);d.b.querySelector('.po-rang').innerHTML='<p class="po-ok" style="text-align:center;width:100%">'+(r==='deja'?'Elle était déjà accrochée.':'Accrochée. Elle brille avec les autres, dans la Loge de la Porte.')+'</p>';Son.motif();if(window.__poLoge)window.__poLoge()}}
+function fenetreColler(){var d=modale('<h2>Accrocher une lanterne reçue</h2><p>Colle ici le lien qu’on t’a envoyé.</p><textarea class="po-champ" id="po-lcol" placeholder="https://…#lanterne=LANT1.…"></textarea><div id="po-lcr"></div>',{label:'Accrocher une lanterne'});
+ d.b.querySelector('#po-lcol').oninput=function(){var t=this.value;if(t.indexOf('LANT')<0){d.b.querySelector('#po-lcr').innerHTML='';return}depuisCode(t.slice(t.indexOf('LANT')),'LANT').then(function(o){d.ferme();fenetreRecue(o)}).catch(function(){d.b.querySelector('#po-lcr').innerHTML='<p class="po-err">Ce lien est incomplet.</p>'})}}
+function lanterneDansLien(){var m=location.hash.match(/lanterne=(LANT[0-9.A-Za-z_-]+)/);if(!m)return;depuisCode(m[1],'LANT').then(function(o){
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(function(){fenetreRecue(o)},PORTAIL?900:300)}).catch(function(){})}
+
+// ------------------------------------------------------------------ Le volet du sceau : on y ajoute ton nom, le coffre, le souffle, la fête
+function enrichirVolet(){var v=document.querySelector('.po-volet');if(!v||v.__po)return;v.__po=1;var bt=v.querySelector('.po-bt');if(!bt)return;
+ var s=el('p','po-salut');v.insertBefore(s,bt);
+ function ms(){var n=nom();s.textContent=n?salut()+', '+n+'.':'';s.hidden=!n}ms();nomListeners.push(ms);
+ var fd=feteDuJour();if(fd){var f=el('p','po-fete','<b>'+esc(fd.f.nom)+'</b><br>'+esc(fd.f.txt));v.insertBefore(f,bt)}
+ var o=el('div','po-outils');o.innerHTML='<button type="button" data-a="coffre">Mon coffre</button><button type="button" data-a="son" aria-pressed="false"></button>'+(nom()?'':'<button type="button" data-a="nom">Écrire mon nom</button>')+(fd?'<button type="button" data-a="decor" aria-pressed="false"></button>':'');v.insertBefore(o,bt);
+ function mo(){var b=o.querySelector('[data-a=son]');b.textContent=Son.voulu()?'Souffle : allumé':'Souffle : éteint';b.setAttribute('aria-pressed',Son.voulu()?'true':'false');
+  var d=o.querySelector('[data-a=decor]');if(d){d.textContent=decorActif()?'Décor de fête : oui':'Décor de fête : non';d.setAttribute('aria-pressed',decorActif()?'true':'false')}}mo();Son.surMaj(mo);
+ o.onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;
+  if(a==='coffre')fenetreCoffre();else if(a==='nom')registre(function(){b.remove()},{});else if(a==='son'){Son.regle(!Son.voulu())}else if(a==='decor'){ls('porte.fetes',decorActif()?'non':'oui');if(decorActif()&&fd)Decor.lance(fd.f.id);else Decor.arrete();mo()}};
+ var sc=document.querySelector('.po-sceau');if(sc)sc.addEventListener('click',function(){if(sc.getAttribute('aria-expanded')==='true')Son.motif()})}
+
+// ------------------------------------------------------------------ 2. Le portail : la Loge et le premier soir
+var CSS_LOGE=
+'#po-loge{max-width:1060px;margin:10px auto 34px;padding:0 4px;box-sizing:border-box;color:var(--po-parchemin,#efe3c6);font-family:var(--po-texte,Georgia,serif)}'+
+'#po-loge>h2{font:30px/1.15 var(--po-titre,Georgia,serif);color:var(--po-or,#d9b46a);font-weight:400;margin:0 0 4px;text-align:center}'+
+'#po-loge>.sous{text-align:center;color:var(--po-brume,#a9a08a);font-style:italic;margin:0 0 18px}'+
+'#po-loge .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}'+
+'#po-loge .case{background:var(--po-velours,#121a36);border:1px solid var(--po-trait,#2a3560);border-radius:16px;padding:16px;box-sizing:border-box}'+
+'#po-loge .case h3{font:21px/1.2 var(--po-titre,Georgia,serif);color:var(--po-or,#d9b46a);font-weight:400;margin:0 0 8px}'+
+'#po-loge .case p{margin:0 0 10px;font-size:16px;line-height:1.45}#po-loge .doux{color:var(--po-brume,#a9a08a);font-size:15px}'+
+'#po-loge .case p.nom{font:30px/1.1 var(--po-main,cursive);color:var(--po-flamme,#ffcf6a)}'+
+'#po-loge .po-b{min-height:40px;padding:0 14px;font-size:15px}'+
+'#po-loge input[type=range]{width:100%;accent-color:#d9b46a}'+
+'#po-loge ul.fetes{list-style:none;margin:0 0 8px;padding:0}#po-loge ul.fetes li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--po-trait,#2a3560);font-size:15.5px}'+
+'#po-loge ul.fetes li button{background:none;border:0;color:var(--po-parchemin,#efe3c6);font:inherit;text-align:left;cursor:pointer;padding:0}#po-loge ul.fetes li button:hover{color:var(--po-flamme,#ffcf6a)}#po-loge ul.fetes small{color:var(--po-brume,#a9a08a);white-space:nowrap}'+
+'#po-loge .case.large{grid-column:1/-1}'+
+'#po-soir{margin:0 0 16px;border:1px solid var(--po-or,#d9b46a);border-radius:18px;padding:16px;background:linear-gradient(135deg,#151f44,#0e1530)}'+
+'#po-soir h3{font:22px/1.2 var(--po-titre,Georgia,serif);color:var(--po-or,#d9b46a);margin:0 0 4px;font-weight:400}#po-soir>p{margin:0 0 12px;color:var(--po-brume,#a9a08a)}'+
+'#po-soir .trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}'+
+'#po-soir a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--po-parchemin,#efe3c6);border:1px solid var(--po-trait,#2a3560);border-radius:14px;padding:10px;background:#0b1024;transition:.2s}'+
+'#po-soir a:hover{border-color:var(--po-or,#d9b46a);transform:translateY(-2px)}#po-soir a svg{width:52px;height:52px;flex:none}#po-soir a b{display:block;font-weight:600}#po-soir a small{color:var(--po-brume,#a9a08a);font-size:14px}'+
+'#po-soir a .coche{margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--po-or,#d9b46a);display:grid;place-items:center;color:#1a1408;flex:none;font:600 15px sans-serif}#po-soir a.fait .coche{background:var(--po-or,#d9b46a)}'+
+'#po-soir .fin{font:22px/1.25 var(--po-main,cursive);color:var(--po-flamme,#ffcf6a);margin:12px 0 0}';
+
+var ENVIES=[
+ {id:'histoire',t:'Qu’on me raconte une histoire',s:'des contes, une bande dessinée, la radio de la nuit',f:['brumeuil/contes-de-la-porte-ouverte.html','brumeuil/minute-et-les-horloges-sauvages.html','brumeuil/radio-brumeuil.html']},
+ {id:'jeu',t:'Jouer à un vrai jeu',s:'avec des règles expliquées pas à pas',f:['brumeuil/bureau-des-objets-perdus.html','brumeuil/les-cloches-d-augustin.html','brumeuil/brumeneuve.html']},
+ {id:'creer',t:'Fabriquer quelque chose de mes mains',s:'tisser, pétrir, mettre en scène',f:['brumeuil/metier-des-tisserandes.html','brumeuil/grimoire-de-la-boulangerie.html','brumeuil/theatre-des-ombres.html']},
+ {id:'flaner',t:'Flâner sans but',s:'regarder la ville et les petites merveilles de la première nuit',f:['brumeuil/atlas-de-brumeuil.html','premiere-nuit/galerie-de-minuit.html','brumeuil/radio-brumeuil.html']}
+];
+function carteDe(f){try{for(var i=0;i<GROUPS.length;i++)for(var j=0;j<GROUPS[i].items.length;j++){var it=GROUPS[i].items[j];if(it[2]===f)return {t:it[0],d:it[1],f:it[2],u:it[3],ic:it[4]}}}catch(e){}return null}
+function icone(ic){try{return ICON[ic]||''}catch(e){return ''}}
+function premierSoir(apres){var d=modale('<div class="po-pas"><i class="on"></i><i class="on"></i></div><h2>Ton premier soir</h2><p>'+esc(salut())+', <span class="po-main">'+esc(nom())+'</span>. La Porte donne sur toute une ville. Pour commencer, de quoi as-tu envie ?</p>'+
+  ENVIES.map(function(e){return '<button type="button" class="po-choix" data-e="'+e.id+'">'+esc(e.t)+'<small>'+esc(e.s)+'</small></button>'}).join('')+
+  '<p class="po-doux" style="text-align:center;margin-top:8px"><button type="button" class="po-b" id="po-connais">Je connais déjà la Porte</button></p>',{label:'Ton premier soir'});
+ d.b.querySelector('#po-connais').onclick=function(){sj('porte.parcours',{fini:true,passe:true});d.ferme();if(apres)apres()};
+ d.b.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){var e=ENVIES.filter(function(x){return x.id===b.dataset.e})[0];sj('porte.parcours',{envie:e.id,f:e.f,faits:{},debut:Date.now()});d.ferme();if(apres)apres();
+  var s=document.getElementById('po-soir');if(s)setTimeout(function(){s.scrollIntoView({behavior:REDUIT?'auto':'smooth',block:'center'})},200)}})}
+function accueil(){registre(function(){premierSoir(function(){if(window.__poLoge)window.__poLoge()})},{premier:true})}
+
+function loge(){var monde=document.getElementById('monde');if(!monde)return;var avant=document.getElementById('groups');var s=document.getElementById('po-loge');
+ if(!s){s=el('section');s.id='po-loge';s.setAttribute('aria-label','La Loge de la Porte');monde.insertBefore(s,avant||null)}
+ function rendu(){var p=profil(),pc=lj('porte.parcours',null),vis=lj('porte.visites',{}),L=lanternes(),c=cles(),nc=contenu(c).length,pr=prochaines(4),fd=feteDuJour();
+  var h='<h2>La Loge de la Porte</h2><p class="sous">ce que la Porte garde pour toi'+(p?', '+esc(p.nom):'')+'</p>';
+  if(pc&&pc.f&&!pc.fini){var faits=0;h+='<div id="po-soir"><h3>Ton premier soir</h3><p>Trois portes pour commencer. Chacune se coche quand tu y es passé'+accord('','e')+'.</p><div class="trois">'+
+   pc.f.map(function(f){var c2=carteDe(f);if(!c2)return '';var ok=pc.faits[f]||vis[f];if(ok)faits++;return '<a href="'+esc(LOCAL?c2.f:c2.u)+'" target="_blank" rel="noopener" data-f="'+esc(f)+'" class="'+(ok?'fait':'')+'"><svg viewBox="0 0 74 74" aria-hidden="true">'+icone(c2.ic)+'</svg><span><b>'+esc(c2.t)+'</b><small>'+esc(c2.d.split(/[.:]/)[0])+'</small></span><span class="coche">'+(ok?'✓':'')+'</span></a>'}).join('')+'</div>'+
+   (faits>=3?'<p class="fin">Tu connais le chemin. La Porte te laissera toujours entrer.</p><p style="margin:6px 0 0"><button type="button" class="po-b" data-a="soirfini">Ranger le premier soir</button></p>':'<p class="doux" style="margin:10px 0 0">Ensuite, une gazette t’attend plus bas : elle raconte l’histoire qui relie toute la ville.</p>')+'</div>'}
+  h+='<div class="grille">'+
+   '<div class="case"><h3>Le Registre</h3>'+(p?'<p class="nom">'+esc(p.nom)+'</p><p class="doux">'+(p.genre==='f'?'Veilleuse':'Veilleur')+' de Brumeuil'+(p.depuis?', inscrit'+accord('','e')+' le '+new Date(p.depuis).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'')+'.</p><button type="button" class="po-b" data-a="nom">Récrire mon nom</button>':'<p>Ton nom n’est pas encore dans le registre.</p><button type="button" class="po-b plein" data-a="nom">Signer le Registre</button>')+'</div>'+
+   '<div class="case"><h3>Le Coffre</h3><p>'+(nc?'Il garde '+nc+' souvenir'+(nc>1?'s':'')+' : '+esc(contenu(c).slice(0,3).join(', '))+(nc>3?'…':'.'):'Il est encore vide.')+'</p><p class="doux">À emporter du PC au téléphone, et retour.</p><button type="button" class="po-b" data-a="coffre">Ouvrir le coffre</button></div>'+
+   '<div class="case"><h3>Le Souffle de la Porte</h3><p>La brise dans l’arche, qui chante en la, et le crépitement d’une lanterne. Il te suit de page en page.</p><div class="po-rang" style="margin:0 0 8px"><button type="button" class="po-b'+(Son.voulu()?'':' plein')+'" data-a="son">'+(Son.voulu()?'Éteindre le souffle':'Allumer le souffle')+'</button></div>'+
+    '<label class="doux">Volume<input type="range" min="0.1" max="1" step="0.05" value="'+Son.vol()+'" data-a="vol"></label></div>'+
+   '<div class="case"><h3>Les fêtes qui viennent</h3>'+(fd&&!fd.apercu?'<p><b style="color:var(--po-flamme,#ffcf6a)">'+(new Date().getHours()>=17?'Ce soir':'Aujourd’hui')+' : '+esc(fd.f.nom)+'.</b> Toutes les pages sont en fête.</p>':'')+
+    '<ul class="fetes">'+pr.map(function(x){return '<li><button type="button" data-fete="'+x.f.id+'" title="Voir la fête">'+esc(x.f.nom)+'</button><small>'+(x.dans===1?'demain':x.d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+'</small></li>'}).join('')+'</ul>'+
+    '<p class="doux">Ces jours-là, les pages changent. Touche une fête pour la voir avant l’heure.</p><button type="button" class="po-b" data-a="decor">'+(decorActif()?'Ne pas décorer les pages':'Décorer les pages les jours de fête')+'</button></div>'+
+   '<div class="case large"><h3>Les Lanternes des amis</h3><p>Le livre d’or de la Porte. Quelqu’un qui aime la Porte écrit une lanterne et t’envoie son lien ; en l’ouvrant, elle s’accroche ici. Rien ne passe par internet.</p>'+
+    (L.length?'<div class="po-lant">'+L.slice().reverse().map(function(l,i){return '<figure data-l="'+(L.length-1-i)+'" title="'+esc(l.mot)+'">'+svgLanterne(l.c)+'<figcaption>'+esc(l.nom)+'</figcaption></figure>'}).join('')+'</div>':'<p class="doux">Aucune lanterne n’est encore accrochée.</p>')+
+    '<div class="po-rang"><button type="button" class="po-b plein" data-a="ecrire">Laisser une lanterne</button><button type="button" class="po-b" data-a="coller">J’ai reçu un lien</button></div></div>'+
+  '</div>';
+  s.innerHTML=h}
+ rendu();window.__poLoge=rendu;nomListeners.push(rendu);Son.surMaj(rendu);
+ s.addEventListener('click',function(e){var a=e.target.closest('[data-a],[data-fete],[data-f],[data-l]');if(!a)return;
+  if(a.dataset.f){var pc=lj('porte.parcours',null);if(pc&&pc.faits){pc.faits[a.dataset.f]=1;sj('porte.parcours',pc);setTimeout(rendu,400)}return}
+  if(a.dataset.fete){var f=parId(a.dataset.fete);if(f){Decor.lance(f.id);ruban({f:f,apercu:true});setTimeout(function(){var fd=feteDuJour();if(fd&&decorActif())Decor.lance(fd.f.id);else Decor.arrete()},20000)}return}
+  if(a.dataset.l){var l=lanternes()[+a.dataset.l];if(l)fenetreRecue(l);return}
+  var k=a.dataset.a;if(k==='nom')registre(rendu,{});else if(k==='coffre')fenetreCoffre();else if(k==='son')Son.regle(!Son.voulu());else if(k==='decor'){ls('porte.fetes',decorActif()?'non':'oui');var fd=feteDuJour();if(fd&&decorActif())Decor.lance(fd.f.id);else Decor.arrete();rendu()}
+  else if(k==='ecrire')fenetreEcrire();else if(k==='coller')fenetreColler();else if(k==='soirfini'){var p2=lj('porte.parcours',{});p2.fini=true;sj('porte.parcours',p2);rendu()}});
+ s.addEventListener('input',function(e){if(e.target.dataset.a==='vol')Son.volume(parseFloat(e.target.value))});
+ addEventListener('focus',function(){rendu()});document.addEventListener('visibilitychange',function(){if(!document.hidden)rendu()});
+ // première visite : le Registre s'ouvre quand on passe sous la Porte
+ if(!profil()){var en=document.getElementById('enter');if(en&&!location.hash){var fait=false;en.addEventListener('click',function(){if(fait)return;fait=true;setTimeout(accueil,1700)})}else setTimeout(accueil,800)}}
+
+// ------------------------------------------------------------------ démarrage
+function go(){styles();
+ var fd=feteDuJour();if(fd&&(decorActif()||fd.apercu)){Decor.lance(fd.f.id);ruban(fd)}
+ if(PORTAIL)loge();else setTimeout(enrichirVolet,0);
+ lanterneDansLien()}
+window.PORTE={profil:profil,nom:nom,setProfil:setProfil,accord:accord,coffre:coffre,fenetreCoffre:fenetreCoffre,registre:registre,fetesDu:fetesDu,prochaines:prochaines,Son:Son,Decor:Decor,lanternes:lanternes};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script><!--/po-charte--><script src="../appli.js" data-racine="../" defer></script></body>
 </html>
