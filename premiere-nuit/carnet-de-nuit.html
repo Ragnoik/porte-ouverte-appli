@@ -264,15 +264,15 @@ function fenetreCoffre(){var c=cles(),liste=contenu(c),n=Object.keys(c).length;
   '<p>Tout ce que tu as fait sous la Porte tient dans ce coffre : ton nom, tes nœuds du Fil d’Argent, ta place dans la Seconde, tes parties en cours. Emporte-le pour retrouver tout ça sur un autre appareil, du PC au téléphone et retour.</p>'+
   (LOCAL?'':'<p class="po-doux">Ici, en ligne, chaque création garde sa mémoire à part : ce coffre ne contient que celle-ci. Dans l’appli ou sur ton PC, il contient toute la Porte.</p>')+
   '<p class="po-doux">'+(n?'Dedans, en ce moment : '+esc(liste.join(', '))+'.':'Le coffre est encore vide.')+'</p>'+
-  '<h3>Emporter</h3><div class="po-rang"><button type="button" class="po-b plein" id="po-emp"'+(n?'':' disabled')+'>Emporter mon coffre</button><button type="button" class="po-b" id="po-code"'+(n?'':' disabled')+'>Montrer le code</button></div>'+
-  '<p class="po-doux" id="po-empi">Un petit fichier à garder ou à envoyer à ton téléphone. Le code fait la même chose, à copier-coller.</p>'+
+  '<h3>Emporter</h3><div class="po-rang">'+(LOCAL?'<button type="button" class="po-b plein" id="po-emp"'+(n?'':' disabled')+'>Emporter mon coffre</button>':'')+'<button type="button" class="po-b'+(LOCAL?'':' plein')+'" id="po-code"'+(n?'':' disabled')+'>Montrer le code</button></div>'+
+  '<p class="po-doux" id="po-empi">'+(LOCAL?'Un petit fichier à garder ou à envoyer à ton téléphone. Le code fait la même chose, à copier-coller.':'Copie ce code et colle-le dans « Ouvrir un coffre » sur l’autre appareil.')+'</p>'+
   '<div id="po-codebox" hidden><textarea class="po-champ" id="po-codet" readonly></textarea><div class="po-rang"><button type="button" class="po-b" id="po-copie">Copier le code</button><span class="po-doux" id="po-copiei"></span></div></div>'+
   '<h3>Ouvrir un coffre</h3><p class="po-doux">Choisis le fichier du coffre, ou colle son code.</p>'+
   '<div class="po-rang"><label class="po-b" for="po-fic" style="cursor:pointer">Choisir le fichier</label><input type="file" id="po-fic" accept=".json,application/json,text/plain" hidden></div>'+
   '<textarea class="po-champ" id="po-colle" placeholder="COFFRE1.…"></textarea>'+
   '<div id="po-apercu"></div>',{label:'Le Coffre de la Porte'});
  var B=d.b,q=function(s){return B.querySelector(s)};
- q('#po-emp').onclick=function(){emporter().then(function(r){q('#po-empi').innerHTML='<span class="po-ok">'+(r==='partage'?'Coffre envoyé.':'Coffre téléchargé : '+esc(nomFichier())+'.')+'</span> Sur l’autre appareil, ouvre le sceau de la Porte, puis « Mon coffre ».'})};
+ if(q('#po-emp'))q('#po-emp').onclick=function(){emporter().then(function(r){q('#po-empi').innerHTML='<span class="po-ok">'+(r==='partage'?'Coffre envoyé.':'Coffre téléchargé : '+esc(nomFichier())+'.')+'</span> Sur l’autre appareil, ouvre le sceau de la Porte, puis « Mon coffre ».'})};
  q('#po-code').onclick=function(){versCode(coffre(),'COFFRE').then(function(t){q('#po-codebox').hidden=false;q('#po-codet').value=t;q('#po-copiei').textContent=Math.ceil(t.length/1000)+'000 signes environ'})};
  q('#po-copie').onclick=function(){copier(q('#po-codet').value,q('#po-codet')).then(function(ok){q('#po-copiei').innerHTML=ok?'<span class="po-ok">Copié.</span>':'Sélectionne le texte et copie-le.'})};
  function apercu(o){var ks=Object.keys(o.cles||{}).filter(aNous),l=contenu(o.cles||{});var dt=o.date?new Date(o.date):null;
